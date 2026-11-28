@@ -370,9 +370,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   font-size:14.5px;
   font-weight:700;
   color:var(--ink);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  line-height:1.25;
+  overflow-wrap:anywhere;
 }
 .gcard.done .gopp-sm span{font-weight:500;color:var(--muted);font-size:13px}
 .done-actions{
@@ -1415,3 +1414,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
   color:var(--ink);font:700 22px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:4px}
 .pin-hint{margin:0;color:var(--muted);font-size:13px}
 .pin-msg{margin:0;min-height:1.2em;color:#d93b2f;font-weight:700}
+
+/* Eigenes Team in der Paarung (Spielplan-Reihenfolge) */
+.me-name{color:var(--accent);font-weight:800}
+.gcard.done .gopp-sm .me-name{color:var(--accent)}

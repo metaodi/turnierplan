@@ -715,6 +715,12 @@ function tigGames(){
   tigFinal().path.forEach(e=>gs.push(e.g));
   return gs;
 }
+/* Beide Teams in Spielplan-Reihenfolge (erstgenanntes zuerst), eigenes Team hervorgehoben */
+function matchupHtml(g){
+  const side = mySide(g);
+  const name = s => s===side ? `<b class="me-name">${esc(TEAM_SHORT)}</b>` : esc(labelOf(g,s));
+  return `${name("a")} <span>vs.</span> ${name("b")}`;
+}
 function hint(g){
   const side = mySide(g);
   if(!side) return "";
@@ -782,8 +788,6 @@ function renderList(){
       const s = st[g.id];
       const r = RES[g.id];
       const isFinished = !!(r && r.saved) || s === "done";
-      const sw = isTigSecond(g);
-      const opp = sw ? labelOf(g,"a") : labelOf(g,"b");
       let a="–",b="–",scls="",ssub=tr("timerGoals");
       if(r){a=r.a;b=r.b;scls=r.saved?"saved":"draft";ssub=r.saved?(r.a===r.b&&r.pen?(LANG==="en"?"pens":"n. P."):tr("saved")):"live"}
 
@@ -793,10 +797,10 @@ function renderList(){
         <div class="gcard glass done">
           <button class="gmain-done" data-lineup="${g.id}" title="Aufstellung ansehen">
             <span class="gtime-sm">${g.t}</span>
-            <span class="gopp-sm">${esc(TEAM_SHORT)} <span>vs.</span> ${esc(opp)}</span>
+            <span class="gopp-sm">${matchupHtml(g)}</span>
           </button>
           <div class="done-actions">
-            <span class="done-score ${r&&r.saved?"":"muted"}">${sw?b:a} : ${sw?a:b}${penTag}</span>
+            <span class="done-score ${r&&r.saved?"":"muted"}">${a} : ${b}${penTag}</span>
             <button class="done-edit" data-score="${g.id}" aria-label="Resultat Spiel ${g.nr} anpassen" title="Resultat anpassen">✏️</button>
           </div>
         </div>`;
@@ -819,11 +823,11 @@ function renderList(){
           </div>
           <div class="gcard-body">
             <button class="gmain" data-lineup="${g.id}">
-              <div class="gopp"><span>vs.</span> ${esc(opp)}</div>
+              <div class="gopp">${matchupHtml(g)}</div>
               <div class="ghint">${hint(g)}</div>
             </button>
             <button class="score-pill ${scls}" data-score="${g.id}" aria-label="Torzähler & Timer Spiel ${g.nr}">
-              ${sw?b:a} : ${sw?a:b}
+              ${a} : ${b}
               <small>${ssub}</small>
             </button>
           </div>
@@ -2163,15 +2167,13 @@ function renderNextCountdown(){
   }
 
   if(liveGame){
-    const sw = isTigSecond(liveGame);
-    const opp = sw ? labelOf(liveGame, "a") : labelOf(liveGame, "b");
     const remMs = Math.max(0, toDate(liveGame.t).getTime() + GAMEMS - now.getTime());
     const cd = formatCountdown(remMs);
     box.innerHTML = `
       <button type="button" class="next-cd glass live-now" data-cd-gid="${liveGame.id}">
         <div class="next-cd-left">
           <div class="next-cd-kicker">🔴 ${esc(tr("cdLiveNow"))} · ${tr("field")} ${liveGame.f}</div>
-          <div class="next-cd-opp">${esc(gameLabel(liveGame))} <span>vs.</span> ${esc(opp)}</div>
+          <div class="next-cd-opp">${esc(gameLabel(liveGame))} · ${matchupHtml(liveGame)}</div>
         </div>
         <div class="next-cd-pill">${cd.main}<small>${LANG==="en"?"left":"Restzeit"}</small></div>
       </button>`;
@@ -2180,8 +2182,6 @@ function renderNextCountdown(){
   }
 
   if(nextGame){
-    const sw = isTigSecond(nextGame);
-    const opp = sw ? labelOf(nextGame, "a") : labelOf(nextGame, "b");
     const start = toDate(nextGame.t);
     const diffMs = start.getTime() - now.getTime();
     const isSoon = diffMs > 0 && diffMs <= 5 * 60000;
@@ -2191,7 +2191,7 @@ function renderNextCountdown(){
       <button type="button" class="next-cd glass ${isSoon?"soon":""}" data-cd-gid="${nextGame.id}">
         <div class="next-cd-left">
           <div class="next-cd-kicker">${esc(kicker)}</div>
-          <div class="next-cd-opp">${nextGame.t}${tr("clockSuffix")} · ${tr("field")} ${nextGame.f} <span>vs.</span> ${esc(opp)}</div>
+          <div class="next-cd-opp">${nextGame.t}${tr("clockSuffix")} · ${tr("field")} ${nextGame.f} · ${matchupHtml(nextGame)}</div>
         </div>
         <div class="next-cd-pill">${cd.main}<small>${esc(cd.sub)}</small></div>
       </button>`;
