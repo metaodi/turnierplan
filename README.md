@@ -89,6 +89,7 @@ npm run build          # Typecheck + Build nach dist/ (VITE_BASE für Unterpfad,
 npm run seed           # supabase/seed.sql aus src/data/seed-tournaments.json neu erzeugen
 ```
 
+
 ## Deployment
 
 Jeder Push auf `main` startet `.github/workflows/deploy.yml`: Tests, Build und Veröffentlichung auf GitHub Pages
