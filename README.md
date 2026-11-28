@@ -27,8 +27,13 @@ Ein Turnier besteht aus Kopfdaten (Turnier, Team, Datum, Ort …) und einer Konf
 Spielzeit, Blockaufteilungen, Teams und Gruppen, Gruppenspiele, K.o.-Spiele (Teams aus Gruppenrang oder als
 Sieger/Verlierer eines anderen Spiels), Hallenplan und Texte (Deutsch, optional Englisch).
 
-Resultate, Aufstellungen und Timer speichert die App weiterhin **nur im Browser** (localStorage), getrennt pro
-Turnier über den «Speicher-Präfix».
+**Resultate** (inkl. Penalty-Entscheide in der Tabelle) werden in Supabase gespeichert und sind für alle sichtbar,
+die das Turnier öffnen (Abgleich alle 15 Sekunden). **Eintragen** kann nur, wer in der App den **Resultat-PIN** des
+Turniers eingibt, oder ein angemeldeter Admin. Der PIN wird im Admin pro Turnier gesetzt. Ohne Verbindung bleiben
+Änderungen auf dem Handy und werden nachgeschickt.
+
+Aufstellungen, Wechselpläne und Timer bleiben **nur im Browser** (localStorage), getrennt pro Turnier über den
+«Speicher-Präfix».
 
 ## Supabase einrichten
 
@@ -36,7 +41,8 @@ Es kann ein bestehendes Projekt verwendet werden (z. B. dasjenige der halloween-
 Namen (`tournaments`, `turnier_admins`).
 
 1. **Projekt anlegen** (oder bestehendes verwenden) auf supabase.com.
-2. **Schema einspielen:** Im Dashboard unter *SQL Editor* den Inhalt von `supabase/migrations/20261128000000_init.sql` ausführen.
+2. **Schema einspielen:** Im Dashboard unter *SQL Editor* die Dateien in `supabase/migrations/` der Reihe nach ausführen
+   (`20261128000000_init.sql`, dann `20261129000000_results.sql`).
 3. **Bestehende Turniere einspielen (optional):** Inhalt von `supabase/seed.sql` im SQL Editor ausführen.
 4. **Registrierung deaktivieren:** *Authentication → Sign In / Providers → «Allow new users to sign up»* ausschalten.
 5. **Admin-User anlegen:** *Authentication → Users → Add user* (E-Mail + Passwort, «Auto Confirm User» aktivieren).
@@ -61,6 +67,11 @@ Admin-Interface ist deaktiviert.
 - Ohne Login sind nur **veröffentlichte** Turniere lesbar (RLS-Policy `tournaments_public_read`); schreiben ist nicht möglich.
 - Admins (`auth.uid()` steht in `turnier_admins`) dürfen alles. Die Prüfung läuft in der Datenbank, nicht im Client.
 - Unveröffentlichte Turniere sieht nur ein angemeldeter Admin, auch über den Vorschau-Link der App.
+- Resultate (`tournament_results`) sind lesbar, wenn das Turnier veröffentlicht ist. Schreiben geht nur über die
+  RPC `set_result`, die den PIN prüft (Admins ohne PIN). Der PIN liegt nur als bcrypt-Hash in `tournament_pins`,
+  das ohne Login nicht lesbar ist. Nach 10 Fehlversuchen in 10 Minuten wird jede PIN-Prüfung abgelehnt.
+- Gelöschte bzw. zurückgesetzte Resultate bleiben als Löscheintrag (`value = null`) stehen, damit Geräte mit altem
+  Stand sie nicht wieder hochladen.
 - Der *anon key* darf im Frontend stehen; die Daten schützt RLS.
 - **Achtung Datenschutz:** Der Kader (Vornamen der Kinder) ist Teil des Turniers und damit für alle sichtbar,
   die den Link eines veröffentlichten Turniers kennen.
