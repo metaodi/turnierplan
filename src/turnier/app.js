@@ -605,7 +605,7 @@ function groupStats(gk,only){
   const rows={};(only||GROUPS[gk].map(k=>TEAMS[k])).forEach(n=>rows[n]={n,sp:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
   GAMES.forEach(g=>{if(g.grp!==gk||!rows[g.a]||!rows[g.b])return;const r=RES[g.id];if(!r||!r.saved)return;
     const A=rows[g.a],B=rows[g.b];A.sp++;B.sp++;A.gf+=r.a;A.ga+=r.b;B.gf+=r.b;B.ga+=r.a;
-    if(r.a>r.b){A.w++;B.l++;A.pts+=3}else if(r.a<r.b){B.w++;A.l++;A.pts+=3}else{A.d++;B.d++;A.pts++;B.pts++}});
+    if(r.a>r.b){A.w++;B.l++;A.pts+=3}else if(r.a<r.b){B.w++;A.l++;B.pts+=3}else{A.d++;B.d++;A.pts++;B.pts++}});
   return Object.values(rows);
 }
 const key3=r=>[r.pts,r.gf-r.ga,r.gf];
