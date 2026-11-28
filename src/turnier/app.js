@@ -4,7 +4,7 @@
  * Turnier entstanden; alle turnierspezifischen Daten kommen jetzt aus der
  * Konfiguration (D = toAppData(T), siehe src/lib/tournament.ts).
  */
-export function startApp(D, T){
+export function startApp(D, T, S){
 const P = T.storage_prefix;
 const TIG = D.team;
 const TEAM_SHORT = D.teamShort;
@@ -46,9 +46,54 @@ let TIM = load(P+"_tim");
 let PEN = load(P+"_pen");
 // LIN v2 structure: { g3: { split: "5-5", blocks: [ {...}, {...} ] } }
 let LIN = load(P+"_lin2");
-const saveRes=()=>store(P+"_res",RES);
+/* Geteilte Resultate (Supabase, siehe src/turnier/sync.ts): Spiele als "g<nr>",
+   Penalty-Entscheide einer Gruppe als "pen:<Gruppe>". Ohne Supabase bleibt alles lokal. */
+const SHARED = !!(S && S.enabled);
+const canEditRes = () => !SHARED || S.canEdit();
+let SYNCED = {}; // Schlüssel → JSON des zuletzt bekannten Serverstands
+function sharedState(){
+  const o = {};
+  Object.keys(RES).forEach(k=>o[k]=RES[k]);
+  Object.keys(PEN).forEach(g=>o["pen:"+g]=PEN[g]);
+  return o;
+}
+function pushChanges(){
+  if(!SHARED || !S.canEdit()) return;
+  const cur = sharedState();
+  new Set([...Object.keys(cur), ...Object.keys(SYNCED)]).forEach(k=>{
+    const v = cur[k] ?? null, j = JSON.stringify(v);
+    if(j !== SYNCED[k]){ SYNCED[k] = j; S.push(k, v); }
+  });
+}
+/* Serverstand übernehmen; gibt true zurück, wenn sich etwas geändert hat */
+function applyRemote(state){
+  let changed = false;
+  state.forEach((v,k)=>{
+    if(S.isPending(k)) return;
+    const j = JSON.stringify(v ?? null);
+    SYNCED[k] = j;
+    const isPen = k.startsWith("pen:"), obj = isPen ? PEN : RES, key = isPen ? k.slice(4) : k;
+    if(JSON.stringify(obj[key] ?? null) !== j){
+      changed = true;
+      if(v == null) delete obj[key]; else obj[key] = v;
+    }
+  });
+  // Lokale Einträge, die der Server nicht kennt: mit Berechtigung hochladen, sonst verwerfen
+  if(!S.canEdit()){
+    Object.keys(sharedState()).forEach(k=>{
+      if(state.has(k) || S.isPending(k)) return;
+      changed = true;
+      if(k.startsWith("pen:")) delete PEN[k.slice(4)]; else delete RES[k];
+    });
+  }
+  store(P+"_res",RES); store(P+"_pen",PEN);
+  pushChanges();
+  return changed;
+}
+if(SHARED && S.initial) applyRemote(S.initial);
+const saveRes=()=>{ store(P+"_res",RES); pushChanges(); };
 const saveTim=()=>store(P+"_tim",TIM);
-const savePen=()=>store(P+"_pen",PEN);
+const savePen=()=>{ store(P+"_pen",PEN); pushChanges(); };
 const saveLin=()=>store(P+"_lin2",LIN);
 let CAR = load(P+"_car");
 const saveCar=()=>store(P+"_car",CAR);
@@ -820,6 +865,13 @@ function renderList(){
   L.querySelectorAll("[data-score]").forEach(b=>b.onclick=()=>openCounter(b.dataset.score));
   L.querySelectorAll("[data-pen]").forEach(b=>b.onclick=()=>{const[gk,n]=JSON.parse(b.dataset.pen);(PEN[gk]=PEN[gk]||[]).push(n);savePen();renderList()});
   L.querySelectorAll("[data-penreset]").forEach(b=>b.onclick=()=>{delete PEN[b.dataset.penreset];savePen();renderList()});
+  const mPin = document.getElementById("morePinBtn");
+  if(mPin) mPin.onclick = async ()=>{
+    if(S.isAdmin()) return;
+    if(canEditRes()){
+      if(await ask(LANG==="en" ? "Lock result entry on this device?" : "Resultat-Eingabe auf diesem Gerät sperren?", LANG==="en" ? "Lock" : "Sperren")){ S.lock(); renderList(); }
+    } else openPinDialog(()=>renderList());
+  };
   const mPlan = document.getElementById("morePlanBtn");
   if(mPlan) mPlan.onclick = ()=>mapdlg.showModal();
   const mCoach = document.getElementById("moreCoachBtn");
@@ -837,6 +889,18 @@ function moreTabHtml(){
   return `
     <div class="sec-head"><h2>${LANG==="en"?"Coach & Info":"Coach & Infos"}</h2><span>${LANG==="en"?"Tools & Rules":"Tools & Reglement"}</span></div>
     <div class="more-grid">
+      ${SHARED ? `<button type="button" class="more-card glass" id="morePinBtn">
+        <div class="more-card-left">
+          <div class="more-ico">${canEditRes() ? "🔓" : "🔒"}</div>
+          <div>
+            <b>${LANG==="en" ? "Enter results" : "Resultate eintragen"}</b>
+            <span>${S.isAdmin() ? (LANG==="en" ? "Unlocked as admin" : "Freigeschaltet als Admin")
+              : canEditRes() ? (LANG==="en" ? "Unlocked on this device · tap to lock" : "Auf diesem Gerät freigeschaltet · Tippen zum Sperren")
+              : (LANG==="en" ? "Results are shared with everyone · PIN required" : "Resultate sehen alle · Eintragen nur mit PIN")}</span>
+          </div>
+        </div>
+        <span class="more-chev">›</span>
+      </button>` : ""}
       <button type="button" class="more-card glass" id="morePlanBtn">
         <div class="more-card-left">
           <div class="more-ico">📍</div>
@@ -904,12 +968,14 @@ function tableHtml(){
       h += `<tr class="${r.n===TIG?"me":""}"><td class="rk">${i+1}.</td><td class="tn">${esc(r.n)}</td><td>${r.sp}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}:${r.ga}</td><td>${d>0?"+"+d:d}</td><td class="pk">${r.pts}</td></tr>`;
     });
     h += `</tbody></table>`;
-    if(t.done && t.pending.length){
+    if(t.done && t.pending.length && !canEditRes()){
+      h += `<div class="penbox"><b>${tr("penTie")}</b><p class="ro-note">${esc(roNote())}</p></div>`;
+    } else if(t.done && t.pending.length){
       t.pending.forEach(p=>{
         h += `<div class="penbox"><b>${tr("penTie")}</b><div class="penbtns">${p.map(n=>`<button data-pen='${esc(JSON.stringify([gk,n]))}'>${esc(n)}</button>`).join("")}</div></div>`;
       });
     }
-    if(PEN[gk] && PEN[gk].length){
+    if(PEN[gk] && PEN[gk].length && canEditRes()){
       h += `<button class="subtle-reset" data-penreset="${esc(gk)}">${tr("penReset")} ${esc(gk)} ${tr("penResetSuffix")}</button>`;
     }
     h += `</div>`;
@@ -1941,7 +2007,8 @@ function drawCounter(){
     </div>`;
   }
 
-  const pen = needPen ? `
+  const ro = !canEditRes();
+  const pen = needPen && !ro ? `
     <div class="penpick">
       <p>${tr("penPickQ")}</p>
       <div class="penbtns">${[leftSide,rightSide].map(s=>`<button data-ps="${s}" aria-pressed="${cur.pen===s}">${esc(shortenTeam(labelOf(cg,s)))}</button>`).join("")}</div>
@@ -1957,16 +2024,19 @@ function drawCounter(){
           <div class="cteam">
             <div class="cname" title="${esc(labelOf(cg,s))}">${sideLabel(s)}</div>
             <div class="cnum">${cur[s]}</div>
-            <div class="score-btns">
+            ${ro ? "" : `<div class="score-btns">
               <button class="plus" data-s="${s}">${tr("plusGoal")}</button>
               <button class="minus" data-s="${s}" ${cur[s]?"":"disabled"}>−1</button>
-            </div>
+            </div>`}
           </div>`).join("")}
       </div>
       ${pen}
+      ${ro ? `<p class="cstate">${r ? (r.saved ? (LANG==="en"?"Final result":"Schlussresultat") : (LANG==="en"?"Live score":"Live-Spielstand")) : (LANG==="en"?"No result yet":"Noch kein Resultat")}${r && r.saved && r.a===r.b && r.pen ? (LANG==="en"?" · after penalties":" · nach Penaltyschiessen") : ""}</p>
+      <p class="ro-note">${esc(roNote())}</p>
+      <button class="btn-clear pin-open" type="button">🔒 ${LANG==="en"?"Enter PIN":"PIN eingeben"}</button>` : `
       <p class="cstate">${state}</p>
       <button class="btn-save" id="cntSave" ${needPen&&!cur.pen?"disabled":""}>${tr("saveRes")}</button>
-      ${r ? `<button class="delbtn" id="cntDel">${tr("delRes")}</button>` : ""}
+      ${r ? `<button class="delbtn" id="cntDel">${tr("delRes")}</button>` : ""}`}
     </div>
   `;
 
@@ -2010,7 +2080,11 @@ function drawCounter(){
 
   cnt.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>{ cur.pen = b.dataset.ps; drawCounter(); });
 
-  document.getElementById("cntSave").onclick = ()=>{
+  const pinOpen = cnt.querySelector(".pin-open");
+  if(pinOpen) pinOpen.onclick = ()=>openPinDialog(()=>{ if(cnt.open && cg) openCounter(cg.id); });
+
+  const cntSaveBtn = document.getElementById("cntSave");
+  if(cntSaveBtn) cntSaveBtn.onclick = ()=>{
     RES[cg.id] = {a:cur.a, b:cur.b, saved:true};
     if(!cg.grp && cur.a===cur.b) RES[cg.id].pen = cur.pen;
     if(TIM[cg.id]){
@@ -3091,13 +3165,80 @@ coachDlg.addEventListener("click", e=>{ if(e.target===coachDlg) coachDlg.close()
 /* Reset All Data */
 async function resetAllTournamentData(){
   if(await ask(tr("askResetAll"),tr("askResetAllBtn"))){
-    RES={}; TIM={}; PEN={}; LIN={}; CAR={}; PLAN_GAME_MODE={}; CAR_GAME_SCHED={};
-    saveRes(); saveTim(); savePen(); saveLin(); saveCar(); savePlanGameMode(); saveCarGameSched();
+    // Geteilte Resultate bleiben bestehen (zurücksetzen nur im Admin)
+    if(!SHARED){ RES={}; PEN={}; saveRes(); savePen(); }
+    TIM={}; LIN={}; CAR={}; PLAN_GAME_MODE={}; CAR_GAME_SCHED={};
+    saveTim(); saveLin(); saveCar(); savePlanGameMode(); saveCarGameSched();
     renderList();
   }
 };
 
+/* =========================================================
+   GETEILTE RESULTATE: PIN-DIALOG & STATUS
+   ========================================================= */
+function roNote(){
+  return LANG==="en"
+    ? "Results are entered by the coaches. Enter the tournament PIN to record results."
+    : "Resultate tragen die Trainer ein. Mit dem Turnier-PIN kannst du selbst eintragen.";
+}
+
+function openPinDialog(onSuccess){
+  const dlg = document.getElementById("pinDlg");
+  const form = document.getElementById("pinForm");
+  const input = document.getElementById("pinInput");
+  const msg = document.getElementById("pinMsg");
+  dlg.querySelector("h2").textContent = LANG==="en" ? "Enter results" : "Resultate eintragen";
+  document.getElementById("pinLbl").textContent = LANG==="en" ? "Tournament PIN" : "Turnier-PIN";
+  document.getElementById("pinHint").textContent = LANG==="en"
+    ? "You get the PIN from the tournament admin. It is stored on this device."
+    : "Den PIN erhältst du vom Turnier-Admin. Er wird auf diesem Gerät gespeichert.";
+  document.getElementById("pinOk").textContent = LANG==="en" ? "Unlock" : "Freischalten";
+  document.getElementById("pinCancel").textContent = tr("cancel");
+  input.value = ""; msg.textContent = "";
+  form.onsubmit = async e=>{
+    e.preventDefault();
+    const ok = document.getElementById("pinOk");
+    ok.disabled = true; msg.textContent = "";
+    const res = await S.unlock(input.value);
+    ok.disabled = false;
+    if(res === "ok"){ dlg.close(); renderSyncBar(); if(onSuccess) onSuccess(); return; }
+    msg.textContent = res === "wrong" ? (LANG==="en" ? "Wrong PIN." : "Falscher PIN.")
+      : res === "locked" ? (LANG==="en" ? "Too many attempts. Please try again in 10 minutes." : "Zu viele Versuche. Bitte in 10 Minuten nochmals versuchen.")
+      : (LANG==="en" ? "No connection. Please try again." : "Keine Verbindung. Bitte nochmals versuchen.");
+    input.select();
+  };
+  document.getElementById("pinCancel").onclick = ()=>dlg.close();
+  dlg.showModal();
+  input.focus();
+}
+
+function renderSyncBar(){
+  const bar = document.getElementById("syncBar");
+  if(!bar || !SHARED) return;
+  const n = S.pendingCount();
+  let txt = "";
+  if(n && !S.online()) txt = LANG==="en" ? `📴 Offline · ${n} change(s) will be sent later` : `📴 Offline · ${n} Änderung(en) werden später übertragen`;
+  else if(n && !S.canEdit()) txt = LANG==="en" ? `🔒 ${n} change(s) not sent: PIN no longer valid` : `🔒 ${n} Änderung(en) nicht übertragen: PIN nicht mehr gültig`;
+  else if(n) txt = LANG==="en" ? `⏳ Sending ${n} change(s) …` : `⏳ ${n} Änderung(en) werden übertragen …`;
+  else if(!S.online()) txt = LANG==="en" ? "📴 Offline · results may not be up to date" : "📴 Offline · Resultate evtl. nicht aktuell";
+  bar.textContent = txt;
+  bar.hidden = !txt;
+}
+
 applyLang();
 renderList();
 setInterval(renderList, 30000);
+if(SHARED){
+  S.start(state=>{
+    if(!applyRemote(state)) return;
+    renderList();
+    // Zuschauer: offenen Torzähler mit dem neuen Stand nachführen
+    if(cnt.open && cg && !canEditRes()){
+      const r = RES[cg.id];
+      cur = r ? {a:r.a, b:r.b, pen:r.pen||null} : {a:0, b:0, pen:null};
+      drawCounter();
+    }
+  }, ()=>{ renderSyncBar(); if(tab==="more") renderList(); });
+  renderSyncBar();
+}
 }

@@ -20,6 +20,8 @@
 
   
 
+  <div id="syncBar" class="sync-bar" role="status" hidden></div>
+
   <div id="nextCountdown"></div>
 
   <main id="list"><p class="boot-msg" role="status">Turnier wird geladen …</p></main>
@@ -92,6 +94,23 @@
   <div class="modal-in">
     <button class="close-x" id="coachClose" aria-label="Schliessen">×</button>
     <div id="coachBody"></div>
+  </div>
+</dialog>
+
+<!-- PIN Modal (geteilte Resultate) -->
+<dialog class="modal ask" id="pinDlg" aria-labelledby="pinTitle">
+  <div class="modal-in">
+    <h2 id="pinTitle">Resultate eintragen</h2>
+    <form id="pinForm" class="pin-form">
+      <label for="pinInput" id="pinLbl">Turnier-PIN</label>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" required minlength="4" maxlength="32">
+      <p class="pin-hint" id="pinHint"></p>
+      <p class="pin-msg" id="pinMsg" role="alert"></p>
+      <div class="askbtns">
+        <button type="button" class="tmrreset" id="pinCancel">Abbrechen</button>
+        <button type="submit" class="askok" id="pinOk">Freischalten</button>
+      </div>
+    </form>
   </div>
 </dialog>
 

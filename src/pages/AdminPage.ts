@@ -14,6 +14,7 @@ import {
   signOut,
   type TournamentInput,
 } from '../lib/supabase/admin';
+import { hasResultPin, resetResults, setResultPin } from '../lib/supabase/results';
 import { supabase } from '../lib/supabase/client';
 import { defaultSplits, emptyConfig, normalizeTime, POSITION_LABELS, slugify, validateTournament } from '../lib/tournament';
 import {
@@ -419,6 +420,46 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
   );
   const publishedField = checkField('Veröffentlicht', d.published, (v) => (d.published = v), 'Nur veröffentlichte Turniere erscheinen auf der Übersicht und sind ohne Login abrufbar.');
 
+  /* --- Resultate: PIN --- */
+  let newPin = '';
+  const pinStatus = h('p', { class: 'field-hint', role: 'status' }, existing ? 'Prüfe, ob ein PIN gesetzt ist …' : 'Noch kein PIN gesetzt.');
+  const pinField = textField('Neuer Resultat-PIN', '', (v) => (newPin = v.trim()), {
+    hint: 'Mindestens 4 Zeichen. Wer den PIN in der App eingibt, kann Resultate für alle eintragen und ändern. Leer lassen = unverändert.',
+  });
+  pinField.input.setAttribute('autocomplete', 'off');
+  pinField.input.setAttribute('inputmode', 'numeric');
+  const removePin = h('button', { type: 'button', class: 'btn secondary small', hidden: true }, 'PIN entfernen');
+  const resetBtn = h('button', { type: 'button', class: 'btn danger small', hidden: !existing }, 'Alle Resultate zurücksetzen');
+  const showPinState = (set: boolean) => {
+    pinStatus.textContent = set
+      ? 'Ein PIN ist gesetzt. Trainer mit PIN können Resultate eintragen; alle anderen sehen sie nur.'
+      : 'Kein PIN gesetzt: Resultate können nur angemeldete Admins eintragen.';
+    removePin.hidden = !set;
+  };
+  if (existing) {
+    hasResultPin(existing.id).then(showPinState, () => (pinStatus.textContent = 'PIN-Status konnte nicht geladen werden (Migration für Resultate eingespielt?).'));
+    removePin.addEventListener('click', async () => {
+      if (!(await confirmDialog('PIN entfernen?', 'Danach können nur noch angemeldete Admins Resultate eintragen.', 'PIN entfernen'))) return;
+      try {
+        await setResultPin(existing.id, '');
+        showPinState(false);
+        showToast('PIN entfernt.');
+      } catch (err) {
+        showToast(`Fehlgeschlagen: ${(err as Error).message}`);
+      }
+    });
+    resetBtn.addEventListener('click', async () => {
+      if (!(await confirmDialog('Alle Resultate zurücksetzen?', `Alle eingetragenen Resultate und Penalty-Entscheide von «${existing.team} · ${existing.name}» werden für alle gelöscht.`, 'Ja, zurücksetzen'))) return;
+      try {
+        await resetResults(existing.id);
+        showToast('Resultate zurückgesetzt.');
+      } catch (err) {
+        showToast(`Fehlgeschlagen: ${(err as Error).message}`);
+      }
+    });
+  }
+  const pinBox = h('div', {}, pinStatus, pinField.el, h('div', { class: 'actions' }, removePin, resetBtn));
+
   /* --- 2. Spielmodus --- */
   const modeBody = mount('mode', () => {
     const splitsField = textField('Blockaufteilungen', splitsToText(d.config.splits), (v) => (d.config.splits = textToSplits(v)), {
@@ -632,7 +673,9 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
     errorBox.replaceChildren();
     save.disabled = true;
     try {
+      if (newPin && newPin.length < 4) throw new Error('Der PIN muss mindestens 4 Zeichen lang sein.');
       const saved = await saveTournament(input, existing?.id);
+      if (newPin) await setResultPin(saved.id, newPin);
       showToast('Turnier gespeichert.');
       const fresh = await fetchAllTournaments().catch(() => all);
       renderEditor(root, fresh, saved, null);
@@ -651,6 +694,7 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
         { class: 'admin-nav', 'aria-label': 'Abschnitte' },
         ...[
           ['allgemein', 'Allgemein'],
+          ['resultate', 'Resultate'],
           ['modus', 'Spielmodus'],
           ['kader', 'Kader'],
           ['teams', 'Teams'],
@@ -661,6 +705,7 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
         ].map(([id, l]) => h('a', { href: `#${id}` }, l)),
       ),
       section('allgemein', 'Allgemein', general, publishedField),
+      section('resultate', 'Resultate', pinBox),
       section('modus', 'Spielmodus', modeBody),
       section('kader', 'Kader', squad.el),
       section('teams', 'Teams & Gruppen', teamsBody),
