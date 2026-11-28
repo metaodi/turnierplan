@@ -1,0 +1,4503 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panthers Coach · Philippe Beuchat Cup 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-grad: radial-gradient(circle at 12% 0%, #dcebe0 0%, #eef3f0 48%, #e4ebf2 100%);
+  --glass: rgba(255, 255, 255, 0.68);
+  --glass-strong: rgba(255, 255, 255, 0.90);
+  --glass-soft: rgba(255, 255, 255, 0.48);
+  --glass-border: rgba(255, 255, 255, 0.70);
+  --shadow: 0 8px 32px rgba(22, 38, 32, 0.06);
+  --ink: #13211c;
+  --muted: #586962;
+  --accent: #1e7e48;
+  --accent-soft: rgba(30, 126, 72, 0.12);
+  --marker: #f5d128;
+  --marker-ink: #2b2300;
+  --live: #e03e32;
+  --live-soft: rgba(224, 62, 50, 0.12);
+  --field1: #23824d;
+  --field2: #3b7dd8;
+  --pitch-bg: linear-gradient(180deg, #2d8a52 0%, #247343 100%);
+  color-scheme: light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg-grad: radial-gradient(circle at 15% 0%, #172b22 0%, #0e1512 52%, #111822 100%);
+    --glass: rgba(28, 39, 34, 0.64);
+    --glass-strong: rgba(32, 45, 39, 0.92);
+    --glass-soft: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.10);
+    --shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+    --ink: #edf4f0;
+    --muted: #93a69d;
+    --accent: #4ad184;
+    --accent-soft: rgba(74, 209, 132, 0.15);
+    --marker: #f5d128;
+    --marker-ink: #261f00;
+    --live: #ff695e;
+    --live-soft: rgba(255, 105, 94, 0.16);
+    --field1: #34a866;
+    --field2: #5b9bf0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg-grad: radial-gradient(circle at 15% 0%, #172b22 0%, #0e1512 52%, #111822 100%);
+  --glass: rgba(28, 39, 34, 0.64);
+  --glass-strong: rgba(32, 45, 39, 0.92);
+  --glass-soft: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+  --ink: #edf4f0;
+  --muted: #93a69d;
+  --accent: #4ad184;
+  --accent-soft: rgba(74, 209, 132, 0.15);
+  --marker: #f5d128;
+  --marker-ink: #261f00;
+  --live: #ff695e;
+  --live-soft: rgba(255, 105, 94, 0.16);
+  --field1: #34a866;
+  --field2: #5b9bf0;
+  color-scheme: dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{min-height:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--ink);
+  font:15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,24px);
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 48px}
+
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow);
+}
+
+/* Header */
+.topbar{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.top-actions{order:-1;display:flex;gap:8px;justify-content:flex-end;align-items:center;width:100%}
+.brand{
+  order:1;
+  width:100%;
+  min-width:0;
+  text-align:left;
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--glass-border);
+  border-left:5px solid var(--accent);
+  box-shadow:var(--shadow);
+  border-radius:22px;
+  padding:14px 18px 15px;
+}
+.brand h1{margin:0;font-size:33px;font-weight:800;line-height:1.02;letter-spacing:.3px}
+.brand p{
+  margin:7px 0 0;
+  padding-top:7px;
+  border-top:1px solid var(--glass-border);
+  font-size:13px;
+  color:var(--muted);
+  font-weight:500;
+}
+.top-actions{display:flex;gap:8px;flex-shrink:0}
+.pill-btn{
+  background:var(--glass);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:transform .15s;
+}
+.pill-btn:active{transform:scale(.96)}
+/* Global Sub-Mode Selector on Main Page */
+.submode-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:18px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.submode-lbl{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--muted);
+  padding-left:4px;
+}
+.submode-seg{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px;
+  background:rgba(128,128,128,0.12);
+  padding:3px;
+  border-radius:13px;
+  flex:1;
+  max-width:290px;
+}
+.submode-seg button{
+  padding:7px 10px;
+  border-radius:10px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--muted);
+  transition:all .15s;
+  white-space:nowrap;
+}
+.submode-seg button[aria-pressed="true"]{
+  background:var(--ink);
+  color:var(--glass-strong);
+  box-shadow:0 2px 8px rgba(0,0,0,0.12);
+}
+:root[data-theme="dark"] .submode-seg button[aria-pressed="true"]{color:#101915}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .submode-seg button[aria-pressed="true"]{color:#101915}}
+
+.car-sched-box{
+  background:var(--glass-soft);
+  border-radius:16px;
+  padding:10px 12px;
+  margin-bottom:10px;
+}
+.car-sched-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+.car-sched-top b{color:var(--accent)}
+.car-sched-pills{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:5px;
+}
+.csched-btn{
+  padding:7px 4px;
+  border-radius:11px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--ink);
+  text-align:center;
+  transition:all .15s;
+}
+.csched-btn[aria-pressed="true"]{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+
+/* Segmented Tabs */
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  padding:5px;
+  border-radius:18px;
+  margin-bottom:16px;
+}
+.tabs button{
+  padding:10px 8px;
+  border-radius:13px;
+  font-weight:600;
+  font-size:14px;
+  color:var(--muted);
+  transition:all .2s ease;
+}
+.tabs button[aria-selected="true"]{
+  background:var(--ink);
+  color:var(--glass-strong);
+  box-shadow:0 4px 14px rgba(0,0,0,0.14);
+}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{color:#101915}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .tabs button[aria-selected="true"]{color:#101915}
+}
+
+/* Next Game Live Countdown Banner */
+.next-cd{
+  border-radius:18px;
+  padding:10px 14px;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  text-align:left;
+  width:100%;
+  transition:transform .14s, box-shadow .2s, background .2s;
+}
+.next-cd:active{transform:scale(.98)}
+.next-cd.soon{
+  box-shadow:0 0 0 2px var(--marker), var(--shadow);
+  background:rgba(245,209,40,0.22);
+}
+.next-cd.live-now{
+  box-shadow:0 0 0 2px var(--live), var(--shadow);
+  background:var(--live-soft);
+}
+.next-cd-left{min-width:0;flex:1}
+.next-cd-kicker{
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--accent);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.next-cd.soon .next-cd-kicker{color:var(--marker-ink)}
+:root[data-theme="dark"] .next-cd.soon .next-cd-kicker{color:var(--marker)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .next-cd.soon .next-cd-kicker{color:var(--marker)}}
+.next-cd.live-now .next-cd-kicker{color:var(--live)}
+.next-cd-opp{
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-top:2px;
+}
+.next-cd-opp span{font-weight:500;color:var(--muted)}
+.next-cd-pill{
+  flex-shrink:0;
+  background:var(--ink);
+  color:var(--glass-strong);
+  border-radius:13px;
+  padding:6px 11px;
+  text-align:center;
+  font:800 20px/1.05 "Barlow Condensed",sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.3px;
+}
+:root[data-theme="dark"] .next-cd-pill{color:#101915}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .next-cd-pill{color:#101915}}
+.next-cd.soon .next-cd-pill{background:var(--marker);color:var(--marker-ink)}
+.next-cd.live-now .next-cd-pill{background:var(--live);color:#fff}
+.next-cd-pill small{
+  display:block;
+  font:700 9px "Plus Jakarta Sans",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  opacity:.82;
+  margin-top:2px;
+}
+
+/* Section Head */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:4px 4px 10px}
+.sec-head h2{margin:0;font-size:24px;font-weight:800}
+.sec-head span{font-size:13px;color:var(--muted);font-weight:500}
+
+/* Game Cards */
+.cards{display:grid;gap:12px}
+.gcard{
+  border-radius:20px;
+  padding:14px 14px 14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition:transform .16s ease, box-shadow .16s ease;
+  position:relative;
+}
+.gcard-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.gcard-meta{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  min-width:0;
+}
+.gcard-body{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  align-items:center;
+}
+.gcard.live{box-shadow:0 0 0 2px var(--live), var(--shadow)}
+.gcard.next{box-shadow:0 0 0 2px var(--marker), var(--shadow)}
+.gcard.done{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  padding:10px 14px;
+  border-radius:16px;
+  background:var(--glass-soft);
+  box-shadow:none;
+}
+.gcard.done .gmain-done{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  text-align:left;
+}
+.gcard.done .gtime-sm{
+  font:700 15px/1 "Barlow Condensed",sans-serif;
+  color:var(--muted);
+  flex-shrink:0;
+}
+.gcard.done .gopp-sm{
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.gcard.done .gopp-sm span{font-weight:500;color:var(--muted);font-size:13px}
+.done-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+.done-score{
+  font:800 19px/1 "Barlow Condensed",sans-serif;
+  padding:6px 10px;
+  border-radius:11px;
+  background:var(--accent-soft);
+  color:var(--ink);
+  letter-spacing:.3px;
+}
+.done-score.muted{background:var(--glass);color:var(--muted)}
+.done-edit{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:var(--glass);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  color:var(--muted);
+  transition:transform .12s;
+}
+.done-edit:active{transform:scale(.92)}
+
+.gmain{text-align:left;display:block;width:100%;min-width:0}
+.gtime{font:800 23px/1 "Barlow Condensed",sans-serif;letter-spacing:.3px;margin-right:2px}
+.chip{
+  font-size:12px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+  background:var(--glass-soft);
+  color:var(--muted);
+}
+.chip.f1{background:rgba(35,130,77,0.15);color:var(--field1)}
+.chip.f2{background:rgba(59,125,216,0.15);color:var(--field2)}
+.chip.live{background:var(--live);color:#fff}
+.chip.next{background:var(--marker);color:var(--marker-ink)}
+
+.gopp{font-size:16.5px;font-weight:700;line-height:1.28;word-break:break-word}
+.gopp span{font-weight:500;color:var(--muted);font-size:13.5px}
+
+.ghint{
+  margin-top:5px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+/* Lineup Preview Pill inside Card */
+.lineup-bar{
+  margin-top:10px;
+  padding:8px 11px;
+  border-radius:14px;
+  background:var(--glass-soft);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12.5px;
+}
+.lineup-bar .ltxt{color:var(--ink);font-weight:500;line-height:1.35}
+.lineup-bar .ltxt b{color:var(--accent);font-weight:700}
+.lineup-bar .lcta{
+  font-size:12px;
+  font-weight:700;
+  color:var(--accent);
+  white-space:nowrap;
+  background:var(--accent-soft);
+  padding:4px 9px;
+  border-radius:999px;
+}
+
+/* Right Column of Game Card (Top-Right Plan Button + Score Pill) */
+.plan-top-btn{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--accent);
+  white-space:nowrap;
+  background:var(--accent-soft);
+  padding:5px 10px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex-shrink:0;
+  transition:transform .12s;
+}
+.plan-top-btn.planned{
+  background:rgba(245,209,40,0.22);
+  color:var(--ink);
+}
+.plan-top-btn:active{transform:scale(.95)}
+
+/* Score Pill on the Right */
+.score-pill{
+  min-width:84px;
+  height:62px;
+  border-radius:16px;
+  background:var(--glass-soft);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:6px 10px;
+  font:800 24px/1 "Barlow Condensed",sans-serif;
+  color:var(--muted);
+  flex-shrink:0;
+  transition:transform .12s, background .15s;
+}
+.score-pill:active{transform:scale(.94)}
+.score-pill.saved{background:var(--accent-soft);color:var(--ink)}
+.score-pill.draft{background:var(--live-soft);color:var(--live)}
+.score-pill small{
+  margin-top:3px;
+  font:700 10px "Plus Jakarta Sans",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+
+.pause-pill{
+  border-radius:16px;
+  padding:11px 16px;
+  text-align:center;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  background:var(--glass-soft);
+}
+
+/* All Games Compact Glass Rows */
+.round-grp{margin-bottom:18px}
+.round-grp h3{margin:0 4px 8px;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.mini-card{
+  border-radius:18px;
+  padding:11px 14px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  align-items:center;
+}
+.mini-card.mine{box-shadow:inset 4px 0 0 var(--accent), var(--shadow)}
+.mini-btn{text-align:left;width:100%}
+.mini-meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:3px}
+.mini-teams{font-size:15px;font-weight:600}
+.mini-teams .vs{color:var(--muted);font-weight:400;margin:0 4px}
+.slotlbl{font-style:italic;color:var(--muted);font-weight:400}
+.score-mini{
+  min-width:64px;
+  height:48px;
+  border-radius:14px;
+  background:var(--glass-soft);
+  font:800 20px/1 "Barlow Condensed",sans-serif;
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.score-mini.saved{background:var(--accent-soft);color:var(--ink)}
+.score-mini.draft{background:var(--live-soft);color:var(--live)}
+.score-mini small{font:700 9px "Plus Jakarta Sans",sans-serif;text-transform:uppercase}
+
+/* Standings Table */
+.tbl-card{border-radius:22px;padding:12px 14px;margin-bottom:16px;overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--muted);
+  padding:6px 4px 10px;
+  text-align:center;
+}
+.tbl td{padding:9px 4px;text-align:center;font-variant-numeric:tabular-nums;border-radius:8px}
+.tbl th.tn,.tbl td.tn{text-align:left;padding-left:8px}
+.tbl td.rk{font:800 17px "Barlow Condensed",sans-serif;width:26px}
+.tbl td.pk{font:800 18px "Barlow Condensed",sans-serif}
+.tbl tr.me td{background:rgba(245,209,40,0.28);font-weight:700}
+.tbl tr.me td:first-child{border-radius:12px 0 0 12px}
+.tbl tr.me td:last-child{border-radius:0 12px 12px 0}
+
+.penbox{margin-top:10px;border-radius:16px;padding:12px;background:var(--live-soft);font-size:13px}
+.penbox b{display:block;margin-bottom:8px;color:var(--live)}
+.penbtns{display:flex;flex-wrap:wrap;gap:6px}
+.penbtns button,.penpick button{
+  background:var(--glass-strong);
+  border-radius:12px;
+  padding:8px 12px;
+  font-weight:600;
+  font-size:13px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+.penpick button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+/* Ranking List */
+.rnk-card{border-radius:22px;padding:8px 12px}
+.rnk{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rnk li{
+  display:grid;
+  grid-template-columns:34px 1fr;
+  align-items:center;
+  padding:9px 10px;
+  border-radius:12px;
+  font-size:14.5px;
+}
+.rnk li b{font:800 18px "Barlow Condensed",sans-serif}
+.rnk li.me{background:rgba(245,209,40,0.28);font-weight:700}
+.rnk li .m{color:var(--muted);font-style:italic}
+
+/* Coach Cheat Sheet */
+details.rules-card{
+  margin-top:18px;
+  border-radius:22px;
+  padding:14px 16px;
+}
+details.rules-card summary{
+  list-style:none;
+  font:800 20px "Barlow Condensed",sans-serif;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+}
+details.rules-card summary::-webkit-details-marker{display:none}
+details.rules-card summary::after{content:"＋";font-size:20px;color:var(--muted)}
+details.rules-card[open] summary::after{content:"−"}
+.rule-grid{display:grid;gap:8px;margin-top:12px}
+.rule-item{
+  background:var(--glass-soft);
+  border-radius:14px;
+  padding:10px 12px;
+  font-size:13.5px;
+  line-height:1.4;
+}
+.rule-item b{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+
+/* Bottom Actions */
+.bottom-actions{display:grid;gap:10px;margin-top:18px}
+.primary-glass-btn{
+  width:100%;
+  border-radius:18px;
+  padding:14px;
+  font:800 20px "Barlow Condensed",sans-serif;
+  background:var(--glass-strong);
+  color:var(--accent);
+  box-shadow:var(--shadow);
+  border:1px solid var(--glass-border);
+  transition:transform .14s;
+}
+.primary-glass-btn:active{transform:scale(.98)}
+.subtle-reset{
+  text-align:center;
+  font-size:12.5px;
+  color:var(--muted);
+  padding:6px;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+/* Modals */
+dialog.modal{
+  border:1px solid var(--glass-border);
+  border-radius:26px;
+  padding:0;
+  max-width:460px;
+  width:calc(100% - 24px);
+  max-height:calc(100dvh - 32px);
+  overflow-y:auto;
+  background:var(--glass-strong);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  color:var(--ink);
+  box-shadow:0 24px 60px rgba(0,0,0,0.32);
+}
+dialog.modal::backdrop{background:rgba(10, 18, 14, 0.45);backdrop-filter:blur(4px)}
+.modal-in{padding:18px 18px 22px;position:relative;overflow-x:hidden}
+#lineupBody{
+  will-change:transform,opacity;
+  touch-action:pan-y;
+}
+.swipe-peek{
+  position:fixed;
+  top:50%;
+  transform:translateY(-50%);
+  background:var(--ink);
+  color:var(--glass-strong);
+  font:800 15px/1.1 "Barlow Condensed",sans-serif;
+  padding:10px 14px;
+  border-radius:999px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.28);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .12s;
+  z-index:20;
+}
+.swipe-peek.left{left:14px}
+.swipe-peek.right{right:14px}
+.modal-in h2{margin:0 42px 2px 0;font-size:26px;font-weight:800}
+.modal-sub{margin:0 0 12px;font-size:13.5px;color:var(--muted);font-weight:500}
+.close-x{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  background:var(--glass-soft);
+  font-size:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:30;
+  touch-action:manipulation;
+}
+
+
+/* Game Switcher Header inside Lineup Modal */
+.game-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin:0 52px 10px 0;
+}
+.gnav-btn{
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  background:var(--glass-soft);
+  font:800 20px/1 "Barlow Condensed",sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.gnav-btn:disabled{opacity:.3;cursor:default}
+.gnav-title{text-align:center;flex:1;min-width:0}
+.gnav-title h2{margin:0;font-size:24px;line-height:1.1}
+.gnav-title p{margin:2px 0 0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gnav-dots{display:flex;justify-content:center;gap:5px;margin-top:5px}
+.gnav-dots span{width:16px;height:4px;border-radius:99px;background:rgba(128,128,128,0.25);transition:all .2s}
+.gnav-dots span.on{background:var(--accent);width:24px}
+
+.view-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--glass-soft);
+  padding:9px 12px;
+  border-radius:15px;
+  margin-bottom:10px;
+  font-size:13px;
+}
+.view-banner span{color:var(--muted);font-weight:600}
+.edit-toggle-btn{
+  background:var(--marker);
+  color:var(--marker-ink);
+  font:800 15px/1 "Barlow Condensed",sans-serif;
+  padding:8px 14px;
+  border-radius:12px;
+  box-shadow:0 3px 10px rgba(245,209,40,0.25);
+}
+.pitch-wrap.readonly .slot{cursor:default}
+
+/* BLOCK / SHIFT SELECTOR PILLS */
+.block-bar{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:stretch;
+  gap:6px;
+  margin-bottom:10px;
+  background:var(--glass-soft);
+  padding:6px;
+  border-radius:16px;
+}
+.block-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px}
+.btab{
+  padding:7px 4px;
+  border-radius:12px;
+  font-size:11px;
+  font-weight:600;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.2;
+  transition:all .15s;
+}
+.btab b{display:block;font:800 14px/1.15 "Barlow Condensed",sans-serif;color:var(--ink);white-space:nowrap}
+.btab[aria-pressed="true"]{
+  background:var(--ink);
+  color:var(--glass-strong);
+  box-shadow:0 3px 10px rgba(0,0,0,0.14);
+}
+.btab[aria-pressed="true"] b{color:var(--marker)}
+:root[data-theme="dark"] .btab[aria-pressed="true"]{color:#101915}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .btab[aria-pressed="true"]{color:#101915}
+}
+
+.split-btn{
+  padding:7px 10px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font:800 14px/1 "Barlow Condensed",sans-serif;
+  white-space:nowrap;
+}
+
+
+/* LINEUP PITCH & DRAG-AND-DROP */
+.pitch-wrap{
+  background:var(--pitch-bg);
+  border-radius:22px;
+  padding:12px 12px 14px;
+  position:relative;
+  box-shadow:inset 0 2px 12px rgba(0,0,0,0.2);
+  margin-bottom:12px;
+  overflow:hidden;
+}
+.pitch-wrap::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:2px solid rgba(255,255,255,0.25);
+  border-radius:14px;
+  pointer-events:none;
+}
+.pitch-wrap::after{
+  content:"";
+  position:absolute;
+  left:10px;
+  right:10px;
+  top:50%;
+  height:2px;
+  background:rgba(255,255,255,0.22);
+  pointer-events:none;
+}
+.pitch-dir{
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  color:rgba(255,255,255,0.82);
+  margin-bottom:8px;
+  position:relative;
+  z-index:1;
+}
+.pitch-rows{display:grid;gap:10px;position:relative;z-index:1}
+.prow{display:flex;justify-content:space-around;gap:8px}
+.slot{
+  width:112px;
+  min-height:62px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.16);
+  backdrop-filter:blur(8px);
+  border:2px dashed rgba(255,255,255,0.45);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:5px;
+  text-align:center;
+  color:#fff;
+  transition:transform .14s, background .14s, border-color .14s;
+  user-select:none;
+}
+.slot.filled{
+  background:rgba(255,255,255,0.94);
+  border:2px solid #fff;
+  color:#13211c;
+  box-shadow:0 6px 16px rgba(0,0,0,0.2);
+}
+.slot.gk.filled{
+  background:var(--marker);
+  border-color:#fff;
+  color:var(--marker-ink);
+}
+.slot.over{transform:scale(1.06);border-color:var(--marker);background:rgba(245,209,40,0.35)}
+.slot.target{box-shadow:0 0 0 3px var(--marker)}
+.slot .pos-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;opacity:.75}
+.slot .p-name{font:800 18px/1.1 "Barlow Condensed",sans-serif;margin-top:2px}
+.slot .p-sub{font-size:10px;opacity:.65;margin-top:1px}
+
+.bench-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;gap:6px;flex-wrap:wrap}
+.bench-head span{font-size:12px;font-weight:700;color:var(--muted)}
+.bench-tools{display:flex;gap:6px}
+.copy-prev{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--accent);
+  background:var(--accent-soft);
+  padding:5px 9px;
+  border-radius:999px;
+}
+.bench{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:14px}
+.pchip{
+  padding:8px 10px;
+  border-radius:14px;
+  background:var(--glass-soft);
+  border:1px solid var(--glass-border);
+  font-weight:700;
+  font-size:13.5px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  user-select:none;
+  touch-action:manipulation;
+  transition:transform .12s, background .15s, opacity .15s;
+}
+.pchip:active{transform:scale(.96)}
+.pchip.selected{background:var(--marker);color:var(--marker-ink);box-shadow:0 0 0 2px var(--ink)}
+.pchip.onfield{opacity:.38}
+.pchip-badges{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.pchip .min-badge{
+  font-size:11px;
+  font-weight:700;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(0,0,0,0.08);
+}
+.pchip .min-badge.zero{background:var(--live-soft);color:var(--live)}
+.pchip .min-badge.high{background:var(--accent-soft);color:var(--accent)}
+
+.lineup-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.btn-save{
+  width:100%;
+  border-radius:16px;
+  padding:13px;
+  font:800 20px "Barlow Condensed",sans-serif;
+  background:var(--marker);
+  color:var(--marker-ink);
+  box-shadow:0 6px 18px rgba(245,209,40,0.28);
+}
+.btn-save:disabled{opacity:.45;cursor:default}
+.btn-clear{
+  border-radius:16px;
+  padding:0 14px;
+  font-size:13px;
+  font-weight:600;
+  background:var(--glass-soft);
+  color:var(--muted);
+}
+
+/* Score Counter & Timer (Compact Top Clock -> Controls -> Clear Pitch Roster -> Clean Scoreboard) */
+.tmr{background:var(--glass-soft);border-radius:20px;padding:12px 14px;margin-bottom:12px}
+.tmr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tmrval{font:800 40px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.tmr-right{text-align:right}
+.tmrsub{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.split-pill-tmr{
+  margin-top:2px;
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.tmr.over .tmrval{color:var(--live)}
+.tmr.swap-alert{box-shadow:0 0 0 2px var(--marker);background:rgba(245,209,40,0.18)}
+
+.tmrbar{
+  height:8px;
+  background:rgba(128,128,128,0.18);
+  border-radius:999px;
+  margin:8px 0 18px;
+  overflow:visible;
+  position:relative;
+}
+.tmrbar-fill{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--accent);
+  border-radius:999px;
+  transition:width .25s linear;
+}
+.tmr.over .tmrbar-fill{background:var(--live)}
+.tmr-tick{
+  position:absolute;
+  top:-3px;
+  bottom:-3px;
+  width:2.5px;
+  background:var(--ink);
+  opacity:.55;
+  border-radius:2px;
+  transform:translateX(-50%);
+}
+.tmr-tick::after{
+  content:attr(data-lbl);
+  position:absolute;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:9.5px;
+  font-weight:700;
+  color:var(--muted);
+}
+
+.tmrbtns{display:grid;grid-template-columns:2.4fr 1fr;gap:8px;margin-bottom:10px}
+.tmrgo{border-radius:14px;background:var(--ink);color:var(--glass-strong);font:800 20px "Barlow Condensed",sans-serif;padding:10px;touch-action:manipulation}
+:root[data-theme="dark"] .tmrgo{color:#101915}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tmrgo{color:#101915}}
+.tmrgo.run{background:var(--live);color:#fff !important}
+.tmrreset{border-radius:14px;background:var(--glass);font-weight:600;font-size:13px}
+
+/* Mode Switcher inside Timer (3 Blöcke vs. Karussell fliegend) */
+.mode-switch{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px;
+  background:rgba(128,128,128,0.12);
+  padding:3px;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+.mode-switch button{
+  padding:6px 8px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  transition:all .15s;
+}
+.mode-switch button[aria-pressed="true"]{
+  background:var(--ink);
+  color:var(--glass-strong);
+  box-shadow:0 2px 8px rgba(0,0,0,0.12);
+}
+:root[data-theme="dark"] .mode-switch button[aria-pressed="true"]{color:#101915}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mode-switch button[aria-pressed="true"]{color:#101915}}
+
+/* Carousel Live Field & Bench */
+.car-wrap{display:grid;gap:8px}
+.car-sec-lbl{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+.car-gk-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(245,209,40,0.34);
+  border:1.5px solid rgba(245,209,40,0.75);
+  border-radius:12px;
+  padding:7px 11px;
+  font-weight:700;
+  font-size:13.5px;
+  width:100%;
+  text-align:left;
+}
+.car-gk-row.sel{box-shadow:0 0 0 2.5px var(--ink)}
+.car-gk-row small{font-size:11.5px;font-weight:700;opacity:.8}
+
+.car-field-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;
+}
+.car-fcard{
+  background:var(--glass);
+  border:1.5px solid var(--glass-border);
+  border-radius:12px;
+  padding:7px 9px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  text-align:left;
+  transition:all .15s;
+}
+.car-fcard.due{
+  border-color:var(--marker);
+  background:rgba(245,209,40,0.20);
+}
+.car-fcard.sel{
+  border-color:var(--ink);
+  box-shadow:0 0 0 2px var(--ink);
+}
+.car-fcard b{font-size:13.5px;display:block;line-height:1.15}
+.car-fcard span{font-size:10.5px;color:var(--muted);font-weight:600}
+.car-fcard .stint-tag{
+  font:800 14px/1 "Barlow Condensed",sans-serif;
+  padding:3px 6px;
+  border-radius:7px;
+  background:var(--glass-soft);
+  color:var(--ink);
+  flex-shrink:0;
+}
+.car-fcard.due .stint-tag{background:var(--marker);color:var(--marker-ink)}
+
+.car-bench-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:5px;
+}
+.car-bchip{
+  background:var(--glass);
+  border:1.5px solid var(--glass-border);
+  border-radius:11px;
+  padding:6px 6px;
+  text-align:center;
+  transition:transform .12s, border-color .15s;
+}
+.car-bchip:active{transform:scale(.95)}
+.car-bchip.next-in{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.car-bchip b{display:block;font-size:12.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.car-bchip span{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:1px}
+.car-bchip.next-in span{color:var(--accent);font-weight:700}
+
+/* Side-by-Side 3-Block Roster Grid BELOW Start/Stop */
+.tmr-roster{
+  display:grid;
+  gap:6px;
+}
+.blk-cols{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+}
+.blk-cols.cols-2{grid-template-columns:repeat(2,1fr)}
+.blk-col{
+  background:var(--glass);
+  border:1.5px solid var(--glass-border);
+  border-radius:14px;
+  padding:7px 6px;
+  transition:all .2s ease;
+  min-width:0;
+}
+.blk-col.active{
+  border-color:var(--accent);
+  background:var(--glass-strong);
+  box-shadow:0 4px 14px rgba(30,126,72,0.14);
+}
+.blk-col.next-up{
+  border-color:var(--marker);
+  background:rgba(245,209,40,0.16);
+}
+.blk-col.past{opacity:.52}
+.blk-col-head{
+  text-align:center;
+  margin-bottom:6px;
+  line-height:1.15;
+}
+.blk-col-head b{
+  display:block;
+  font:800 13.5px/1.1 "Barlow Condensed",sans-serif;
+  color:var(--ink);
+}
+.blk-col.active .blk-col-head b{color:var(--accent)}
+.blk-col-head span{
+  display:block;
+  font-size:10px;
+  font-weight:600;
+  color:var(--muted);
+}
+.blk-gk{
+  background:rgba(245,209,40,0.36);
+  color:var(--ink);
+  border-radius:8px;
+  padding:4px 4px;
+  text-align:center;
+  font-size:11.5px;
+  font-weight:800;
+  margin-bottom:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.blk-list{display:grid;gap:3px}
+.blk-p{
+  background:var(--glass-soft);
+  border-radius:7px;
+  padding:3.5px 4px;
+  text-align:center;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Optimized Compact Scoreboard Card at Bottom */
+.score-card{
+  background:var(--glass-soft);
+  border-radius:20px;
+  padding:12px;
+}
+.cgrid{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.cteam{display:flex;flex-direction:column;gap:6px;text-align:center;min-width:0}
+.cname{
+  font-size:13px;
+  font-weight:700;
+  line-height:1.2;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 2px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.cnum{font:800 58px/1 "Barlow Condensed",sans-serif;margin:2px 0}
+.csep{font:800 42px/1 "Barlow Condensed",sans-serif;padding-top:46px;color:var(--muted)}
+.score-btns{display:grid;grid-template-columns:2.2fr 1fr;gap:6px}
+.plus{
+  border-radius:14px;
+  background:var(--accent);
+  color:#fff;
+  font:800 20px "Barlow Condensed",sans-serif;
+  padding:13px 4px;
+  touch-action:manipulation;
+  box-shadow:0 4px 12px rgba(30,126,72,0.22);
+}
+.minus{
+  border-radius:14px;
+  background:var(--glass);
+  font-weight:700;
+  font-size:15px;
+  touch-action:manipulation;
+}
+.minus:disabled{opacity:.3;cursor:default}
+.cstate{font-size:12px;color:var(--muted);margin:10px 0 10px;text-align:center}
+.delbtn{width:100%;margin-top:6px;color:var(--live);font-weight:600;font-size:13px;padding:6px}
+
+/* Map SVG */
+.mapbox{border-radius:18px;overflow:hidden;background:var(--glass-soft)}
+svg.map{display:block;width:100%;height:auto}
+.caption{padding:10px 12px;font-size:13.5px;color:var(--muted)}
+.zone{fill:rgba(59,125,216,0.16)}
+.zonetxt{fill:var(--ink);font:700 28px "Barlow Condensed",sans-serif;letter-spacing:.8px}
+.hallwall{fill:rgba(35,130,77,0.08);stroke:var(--muted);stroke-width:2}
+.leit rect{fill:#2f5fcf}
+.leit text{fill:#fff;font:700 22px "Plus Jakarta Sans",sans-serif}
+.court{fill:#d8b98a}
+.courtl{fill:none;stroke:#fff;stroke-width:4}
+.num circle{fill:#fff}
+.num text{fill:#1c2b3a;font:800 24px "Plus Jakarta Sans",sans-serif}
+.fmt{fill:#fff;font:800 42px "Barlow Condensed",sans-serif}
+
+
+/* Coach Settings Modal */
+.cset-sec{
+  background:var(--glass-soft);
+  border-radius:16px;
+  padding:12px;
+  margin-bottom:10px;
+}
+.cset-lbl{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  margin-bottom:8px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+.cset-grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+.cset-grid4{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;
+}
+.cset-opt{
+  padding:9px 8px;
+  border-radius:12px;
+  background:var(--glass);
+  border:1.5px solid var(--glass-border);
+  font-size:12.5px;
+  font-weight:700;
+  text-align:center;
+  color:var(--ink);
+  transition:all .15s;
+}
+.cset-opt[aria-pressed="true"]{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+
+/* Export Preview */
+.exppre{display:block;width:100%;border-radius:16px;margin:8px 0 12px;box-shadow:var(--shadow)}
+.expmsg{font-size:13px;color:var(--muted);text-align:center;margin:8px 0 0}
+
+/* Confirm Dialog */
+dialog.ask{max-width:340px}
+#askText{margin:4px 0 16px;font-size:17px;font-weight:700;text-align:center}
+.askbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.askbtns button{padding:12px;border-radius:14px;font-weight:700}
+.askok{background:var(--live);color:#fff}
+
+/* Fixed FotMob-style Bottom Navigation Bar */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
+.wrap{padding-bottom:24px !important}
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:100;
+  background:var(--glass-strong);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-top:1px solid var(--glass-border);
+  box-shadow:0 -6px 28px rgba(0,0,0,0.12);
+  padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));
+}
+.bottom-nav-in{
+  max-width:680px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+}
+.bnav-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:6px 4px;
+  border-radius:12px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1px;
+  transition:color .15s, background .15s, transform .1s;
+  position:relative;
+}
+.bnav-btn:active{transform:scale(.95)}
+.bnav-btn svg{
+  width:22px;
+  height:22px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.bnav-btn[aria-selected="true"]{
+  color:var(--accent);
+}
+.bnav-btn[aria-selected="true"]::before{
+  content:"";
+  position:absolute;
+  top:-6px;
+  width:26px;
+  height:3px;
+  border-radius:0 0 4px 4px;
+  background:var(--accent);
+}
+
+/* Mehr / Coach-Hub Tab Cards */
+.more-grid{display:grid;gap:10px}
+.more-card{
+  border-radius:18px;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  text-align:left;
+  width:100%;
+  transition:transform .12s;
+}
+.more-card:active{transform:scale(.98)}
+.more-card-left{display:flex;align-items:center;gap:12px;min-width:0}
+.more-ico{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  flex-shrink:0;
+}
+.more-card b{display:block;font-size:15px;font-weight:700;color:var(--ink)}
+.more-card span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.more-chev{font-size:18px;color:var(--muted);font-weight:700}
+.rules-inline{
+  border-radius:20px;
+  padding:14px 16px;
+  margin-top:4px;
+}
+.rules-inline h3{margin:0 0 10px;font-size:20px;font-weight:800}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1>FC Thalwil Panthers</h1>
+      <p>Philippe Beuchat Cup · Sa, 28. Nov 2026 · Turnhalle Gramatt</p>
+    </div>
+  </header>
+
+  
+
+  <div id="nextCountdown"></div>
+
+  <main id="list"></main>
+
+  
+
+  </div>
+
+<!-- Fixed Bottom Navigation Bar -->
+<nav class="bottom-nav" role="tablist" aria-label="Hauptnavigation">
+  <div class="bottom-nav-in">
+    <button class="bnav-btn" role="tab" data-tab="team" aria-selected="true">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="navTeamLbl">Panthers</span>
+    </button>
+    <button class="bnav-btn" role="tab" data-tab="all" aria-selected="false">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span id="navAllLbl">Alle Spiele</span>
+    </button>
+    <button class="bnav-btn" role="tab" data-tab="table" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span id="navTableLbl">Tabelle</span>
+    </button>
+    <button class="bnav-btn" role="tab" data-tab="more" aria-selected="false">
+      <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      <span id="navMoreLbl">Mehr</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Lineup & Shifts Modal -->
+<dialog class="modal" id="lineupDlg" aria-label="Startaufstellung & Blöcke">
+  <div class="modal-in">
+    <button class="close-x" id="lineupClose" aria-label="Schliessen">×</button>
+    <div id="lineupBody"></div>
+  </div>
+</dialog>
+
+<!-- Score & Timer Modal -->
+<dialog class="modal" id="cnt" aria-label="Torzähler & Timer">
+  <div class="modal-in">
+    <button class="close-x" id="cntClose" aria-label="Schliessen">×</button>
+    <div id="cntBody"></div>
+  </div>
+</dialog>
+
+<!-- Hallenplan Modal -->
+<dialog class="modal" id="mapdlg" aria-label="Hallenplan">
+  <div class="modal-in">
+    <button class="close-x" id="mapClose" aria-label="Schliessen">×</button>
+    <h2>Hallenplan Gramatt</h2>
+    <p class="modal-sub">Kategorie F spielt quer auf 2 Feldern (ohne Banden)</p>
+    <div class="mapbox">
+      <svg class="map" id="map" viewBox="0 0 1000 640" role="img" aria-label="Hallenplan mit 2 Feldern"></svg>
+      <div class="caption">Schematische Skizze. Erstgenanntes Team spielt immer in Richtung Zuschauertribüne.</div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Export Modal -->
+<dialog class="modal" id="exp" aria-label="Resultate teilen">
+  <div class="modal-in">
+    <button class="close-x" id="expClose" aria-label="Schliessen">×</button>
+    <div id="expBody"></div>
+  </div>
+</dialog>
+
+<!-- Coach Settings Modal -->
+<dialog class="modal" id="coachDlg" aria-label="Trainereinstellung">
+  <div class="modal-in">
+    <button class="close-x" id="coachClose" aria-label="Schliessen">×</button>
+    <div id="coachBody"></div>
+  </div>
+</dialog>
+
+<!-- Confirm Modal -->
+<dialog class="modal ask" id="ask" aria-label="Bestätigen">
+  <div class="modal-in">
+    <p id="askText"></p>
+    <div class="askbtns">
+      <button class="tmrreset" id="askNo">Abbrechen</button>
+      <button class="askok" id="askOk">OK</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const TIG = "FC Thalwil Panthers";
+const SQUAD = ["Aenias","Anton","Bara","Folke","Frederik","Gabriel","Jonas","Noah","Zayn"];
+const SLOTS = [
+  {id:"lw", label:"Sturm L", row:0},
+  {id:"rw", label:"Sturm R", row:0},
+  {id:"ld", label:"Abwehr L", row:1},
+  {id:"rd", label:"Abwehr R", row:1},
+  {id:"gk", label:"Torwart", row:2, gk:true}
+];
+
+const SPLITS = [
+  {id:"5-5",   label:"5 · 5 Min",     mins:[5,5],   ranges:["0:00–5:00","5:00–10:00"],            marks:[5]},
+  {id:"3-4-3", label:"3 · 4 · 3 Min", mins:[3,4,3], ranges:["0:00–3:00","3:00–7:00","7:00–10:00"], marks:[3,7]},
+  {id:"3-3-4", label:"3 · 3 · 4 Min", mins:[3,3,4], ranges:["0:00–3:00","3:00–6:00","6:00–10:00"], marks:[3,6]},
+  {id:"4-3-3", label:"4 · 3 · 3 Min", mins:[4,3,3], ranges:["0:00–4:00","4:00–7:00","7:00–10:00"], marks:[4,7]}
+];
+
+const TEAMS = {
+  K1:"FC Knonau-Mettmenstetten Fc Team 1",
+  ME:"FC Merenschwand blau",
+  WW:"FC Wohlen weiss",
+  KE:"Kellerämter FC",
+  TP:TIG,
+  K2:"FC Knonau-Mettmenstetten Fc Team 2",
+  KE2:"Kellerämter FC Team 2 (3. Stärkeklasse)",
+  BI:"FC Birmensdorf 1"
+};
+const GROUPS = {A:["K1","ME","WW","KE"], B:["TP","K2","KE2","BI"]};
+const GAMES = [
+  [1,"10.30",1,"A","K1","ME"], [2,"10.30",2,"B","TP","K2"],
+  [3,"10.43",1,"A","WW","KE"], [4,"10.43",2,"B","KE2","BI"],
+  [5,"10.56",1,"A","K1","WW"], [6,"10.56",2,"B","TP","KE2"],
+  [7,"11.09",1,"A","ME","KE"], [8,"11.09",2,"B","K2","BI"],
+  [9,"11.22",1,"A","KE","K1"], [10,"11.22",2,"B","BI","TP"],
+  [11,"11.35",1,"A","ME","WW"], [12,"11.35",2,"B","K2","KE2"]
+].map(([nr,t,f,grp,a,b])=>({id:"g"+nr,nr,t,f,grp,a:TEAMS[a],b:TEAMS[b]}));
+
+const FINALS = [
+  [13,"11.58",1,7,"Spiel um Rang 7"],
+  [14,"11.58",2,5,"Spiel um Rang 5"],
+  [15,"12.11",1,3,"Spiel um Rang 3"],
+  [16,"12.11",2,1,"Final"]
+].map(([nr,t,f,place,label])=>{const pos=(place+1)/2;return{id:"g"+nr,nr,t,f,place,label,pos,slotA:["A",pos],slotB:["B",pos]}});
+
+const ALL = [...GAMES,...FINALS];
+const GAMEMS = 10*60000;
+const TIMES = ["10.30","10.43","10.56","11.09","11.22","11.35","11.58","12.11"];
+
+function toDate(t){const[h,m]=t.split(".").map(Number);return new Date(2026,10,28,h,m)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+/* Storage */
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return{}}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let RES = load("pbc26_f3_res");
+let TIM = load("pbc26_f3_tim");
+let PEN = load("pbc26_f3_pen");
+// LIN v2 structure: { g3: { split: "5-5", blocks: [ {...}, {...} ] } }
+let LIN = load("pbc26_f3_lin2");
+const saveRes=()=>store("pbc26_f3_res",RES);
+const saveTim=()=>store("pbc26_f3_tim",TIM);
+const savePen=()=>store("pbc26_f3_pen",PEN);
+const saveLin=()=>store("pbc26_f3_lin2",LIN);
+let CAR = load("pbc26_f3_car");
+const saveCar=()=>store("pbc26_f3_car",CAR);
+let tmrMode = "blocks"; // "blocks" | "carousel"
+let carSelFieldSlot = null; // optional manual target slot on court
+
+
+function isGameModeLocked(gid){
+  return !!(gid && RES[gid] && RES[gid].saved);
+}
+
+function getSplitObj(id){ return SPLITS.find(s=>s.id===id) || SPLITS[0]; }
+function getGamePlan(gid){
+  const raw = LIN[gid];
+  if(!raw){ const dsp = getSplitObj(DEFAULT_SPLIT_ID); return { split: dsp.id, blocks: Array.from({length:dsp.mins.length}, ()=>({})) }; }
+  const sp = getSplitObj(raw.split);
+  const blocks = Array.from({length:sp.mins.length}, (_,i)=> Object.assign({}, (raw.blocks && raw.blocks[i]) || {}));
+  return { split: sp.id, blocks };
+}
+
+/* Theme Toggle */
+const themeBtn = document.getElementById("themeBtn");
+function applyTheme(t){
+  if(t) document.documentElement.setAttribute("data-theme",t);
+  else document.documentElement.removeAttribute("data-theme");
+  const isDark = document.documentElement.getAttribute("data-theme")==="dark" ||
+    (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
+  if(themeBtn) themeBtn.textContent = isDark ? "☀️" : "🌙";
+}
+applyTheme(localStorage.getItem("pbc26_f3_theme"));
+if(themeBtn) themeBtn.onclick = ()=>{
+  const curDark = document.documentElement.getAttribute("data-theme")==="dark" ||
+    (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
+  const next = curDark ? "light" : "dark";
+  localStorage.setItem("pbc26_f3_theme", next);
+  applyTheme(next);
+};
+
+
+let LANG = localStorage.getItem("pbc26_f3_lang") || "de";
+const I18N = {
+  de: {
+    subHeader: "Philippe Beuchat Cup · Sa, 28. Nov 2026 · Turnhalle Gramatt",
+    planBtn: "📍 Plan",
+    tabTeam: "Panthers & Wechsel",
+    tabAll: "Alle Spiele",
+    tabTable: "Tabelle",
+    rulesTitle: "Coach-Spickzettel · Reglement",
+    rule1H: "Vor dem Turnier (10.15 Uhr)",
+    rule1B: "15 Min. vor erstem Spiel bei der Jury anmelden & Spielerliste (max. 10 Spieler pro Spiel auf dem Matchblatt, passende Trikotnummern) abgeben.",
+    rule2H: "Spielmodus & Zeit",
+    rule2B: "1 Torwart + 4 Feldspieler, Futsal-Ball, 10 Min. ohne Seitenwechsel. Nach Schlusspfiff Handschlag im Mittelkreis & Halle sofort verlassen.",
+    rule3H: "Einspiel & Torabstoss",
+    rule3B: "Einspiel nur flach mit dem Fuss (max. Kniehöhe) oder Dribbling – kein direktes Tor. Torabstoss muss vor der Mittellinie den Boden oder einen Spieler berühren (kein Auskick/Dropkick).",
+    rule4H: "Rückpass, Freistoss & Halle",
+    rule4B: "Rückpass darf vom Torwart in die Hand genommen werden. Freistösse indirekt (3 m Abstand). Nur helle Sohlen, kein Essen/Getränke in der Halle (nur Trinkflaschen).",
+    exportBtn: "📸 Resultate für Eltern teilen",
+    reportBtn: "📊 Turnier-Fakten & Einsatzzeiten (Coach-Report)",
+    resetAllBtn: "Alle Test-Daten zurücksetzen",
+    mapTitle: "Hallenplan Gramatt",
+    mapSub: "Kategorie F spielt quer auf 2 Feldern (ohne Banden)",
+    mapCap: "Schematische Skizze. Erstgenanntes Team spielt immer in Richtung Zuschauertribüne.",
+    hallTitle: "Turnhalle Gramatt",
+    tribune: "Zuschauertribüne",
+    jury: "Jury",
+    field: "Feld",
+    slotLw: "Sturm L",
+    slotRw: "Sturm R",
+    slotLd: "Abwehr L",
+    slotRd: "Abwehr R",
+    slotGk: "Torwart",
+    minUnit: "Min",
+    group: "Gruppe",
+    rank: "Rang",
+    prov: "prov.",
+    hintHome: "🟢 Heimfarben · Richtung Tribüne",
+    hintAway: "🦺 Überzieher · Richtung Wand",
+    schedTitle: "Spielplan",
+    pauseFinal: "Pause 11.45 – 11.58 Uhr · Danach",
+    pauseAll: "Pause Vorrunde / Finalrunde",
+    definitive: "definitiv",
+    provisionalRank: "provisorisch Rang",
+    timerGoals: "Timer & Tore",
+    saved: "gespeichert",
+    live: "Läuft",
+    next: "Nächstes",
+    cdNextIn: "Nächstes Spiel in",
+    cdReadySoon: "Bereitmachen · Anpfiff in",
+    cdLiveNow: "Spiel läuft gerade",
+    cdDoneAll: "Alle Spiele abgeschlossen",
+    cdStartsAt: "Anpfiff",
+    noLineup: "Noch keine Wechselblöcke geplant",
+    noStartLineup: "Noch keine Startaufstellung geplant",
+    benchReadyLbl: "Bereit auf der Bank",
+    editBlocks: "✏️ Blöcke",
+    planBlocks: "📋 Planen",
+    planMatchBtn: "📋 Aufstellung planen",
+    editLineupBtn: "✏️ Aufstellung bearbeiten",
+    openPlanBtn: "📋 Planung",
+    clockSuffix: " Uhr",
+    gameNr: "Spiel",
+    nrShort: "Nr.",
+    doneOf: "abgeschlossen",
+    of6: "von 6 Spielen",
+    thTeam: "Team",
+    thSp: "Sp",
+    thW: "S",
+    thD: "U",
+    thL: "N",
+    thGoals: "Tore",
+    thGd: "TD",
+    thPts: "Pkt",
+    penTie: "Gleichstand nach allen Kriterien: Penaltyschiessen entscheidet!",
+    penReset: "Penalty-Entscheid Gruppe",
+    penResetSuffix: "zurücksetzen",
+    finalStandings: "Schlussrangliste",
+    placement: "Platzierung",
+    stillOpen: "noch offen",
+    dirTribune: "⬆️ Spielrichtung: Tribüne",
+    dirWall: "⬆️ Spielrichtung: Hallenwand",
+    block: "Block",
+    soFar: "Bisher",
+    squadHead: "Kader · Bisher gespielt (wenigste zuerst)",
+    fairDist: "✨ Fair verteilen",
+    likePrev: "Wie",
+    savePlan: "Wechselplan speichern",
+    clearBlock: "Block leeren",
+    swipeHint: "👈👉 Wischen für nächstes Spiel",
+    editBtn: "✏️ Bearbeiten",
+    of10: "von 10:00",
+    start: "Start",
+    pause: "Pause",
+    resume: "Weiter",
+    reset: "Reset",
+    modeBlocks: "📋 Blöcke",
+    modeCar: "🔄 Karussell (fliegend)",
+    onField5: "Auf dem Feld (5)",
+    subOut: "Raus",
+    gkLbl: "Torwart",
+    inGoal: "Im Tor",
+    totalShort: "Total",
+    selectedOut: "Ausgewählt · raus",
+    nextOut: "Als Nächster raus",
+    benchQueue: "Bank-Warteschlange (4)",
+    tapSubIn: "Tippen = Sofort rein",
+    subIn: "Rein",
+    benchShort: "Bank",
+    nowBadge: "JETZT",
+    readyBadge: "BEREIT!",
+    timeUp: "Spielzeit erreicht!",
+    subNow: "🔄 JETZT WECHSELN",
+    subSoon: "⏳ Wechsel in",
+    subSoonEnd: "s bereitmachen!",
+    blockOf: "von",
+    stateSaved: "Gespeichertes Resultat · Änderungen unten übernehmen",
+    stateDraft: "Live-Zwischenstand · noch nicht gespeichert",
+    stateNew: "Tore antippen & am Ende speichern",
+    penPickQ: "Unentschieden: Wer gewinnt das Penaltyschiessen?",
+    plusGoal: "+1 Tor",
+    saveRes: "Resultat speichern",
+    delRes: "Resultat löschen",
+    askResetTimer: "Timer auf 00:00 zurücksetzen?",
+    askResetBtn: "Zurücksetzen",
+    askDelRes: "Resultat für dieses Spiel löschen?",
+    askDelBtn: "Löschen",
+    askResetAll: "Alle Resultate, Timer und Wechselpläne löschen?",
+    askResetAllBtn: "Alles löschen",
+    cancel: "Abbrechen",
+    shareTitle: "Resultate für Eltern",
+    creatingImg: "Bild wird erstellt …",
+    shareImgBtn: "📲 Bild direkt teilen (WhatsApp & Co.)",
+    dlImgBtn: "💾 Bild herunterladen",
+    copyWaBtn: "📋 Als kompakten WhatsApp-Text kopieren",
+    shareTip: "Tipp: Auf dem Handy kannst du das Bild auch direkt lange drücken & sichern.",
+    copiedWa: "✅ Text kopiert – jetzt einfach in WhatsApp einfügen!",
+    copyErr: "Kopieren nicht möglich – bitte Bild teilen.",
+    repTitle: "Turnier-Fakten & Report",
+    repSub: "Alle Resultate, Tabelle & Einsatzzeiten pro Spieler",
+    repCreating: "Report wird erstellt …",
+    repShareBtn: "📲 Report-Bild teilen / sichern",
+    repDlBtn: "💾 Report-Bild herunterladen",
+    repTxtBtn: "📋 Text kopieren",
+    repCsvBtn: "📑 Excel / CSV",
+    repTip: "Enthält alle Resultate, Tabelle & Minuten (Feld/Torwart) pro Spieler.",
+    repCopied: "✅ Komplettes Turnier-Protokoll in die Zwischenablage kopiert!",
+    repCopyErr: "Kopieren nicht möglich.",
+    subModeLbl: "Wechsel-Modus",
+    modeTeamBlocks: "📋 Teamblöcke",
+    modeRolling: "🔄 Fliegend",
+    startLineupTitle: "Startaufstellung (Fliegend)",
+    carSchedLbl: "Auswechslungs-Vorschlag (Takt)",
+    carSchedActive: "Alarm-Rhythmus",
+    carSchedNone: "Manuell (ohne Takt-Alarm)",
+    coachTitle: "Trainereinstellung",
+    coachSub: "Wechsel-Modus, Rhythmus & Signal für deine Mannschaft",
+    csetMode: "1. Wechsel-Art",
+    csetSplit: "2. Standard-Blöcke (Teamblöcke)",
+    csetCar: "3. Wechsel-Rhythmus (Fliegend)",
+    csetWarn: "4. Vorwarnzeit vor Wechsel",
+    csetVib: "5. Vibration / Signal",
+    csetLang: "6. Sprache / Language",
+    csetTheme: "7. Darstellung (Hell / Dunkel)",
+    csetDone: "Einstellungen gespeichert"
+  },
+  en: {
+    subHeader: "Philippe Beuchat Cup · Sat, Nov 28, 2026 · Gramatt Gym",
+    planBtn: "📍 Map",
+    tabTeam: "Panthers & Shifts",
+    tabAll: "All Games",
+    tabTable: "Standings",
+    rulesTitle: "Coach Cheat Sheet · Rules",
+    rule1H: "Before Tournament (10:15 AM)",
+    rule1B: "Check in at the jury desk 15 min before first match & hand in roster (max. 10 players per match sheet, matching jersey numbers).",
+    rule2H: "Format & Match Time",
+    rule2B: "1 GK + 4 outfield players, futsal ball, 10 min without switching ends. Handshake at center circle after final whistle & leave court immediately.",
+    rule3H: "Kick-in & Goal Clearance",
+    rule3B: "Kick-ins flat along the floor (max. knee height) or dribble-in — no direct goals. Goal clearance must touch the floor or a player before crossing halfway (no punt/dropkick).",
+    rule4H: "Backpass, Free Kicks & Hall",
+    rule4B: "Goalkeeper may pick up a backpass. All free kicks are indirect (3 m distance). Non-marking indoor shoes only; no food/drinks in hall (water bottles only).",
+    exportBtn: "📸 Share Results with Parents",
+    reportBtn: "📊 Tournament Facts & Playing Time (Coach Report)",
+    resetAllBtn: "Reset all test data",
+    mapTitle: "Gramatt Gym Court Map",
+    mapSub: "Category F plays cross-court on 2 pitches (no boards)",
+    mapCap: "Schematic layout. First-listed team always attacks toward the spectator stands.",
+    hallTitle: "Gramatt Gym",
+    tribune: "Spectator Stands",
+    jury: "Jury",
+    field: "Pitch",
+    slotLw: "Fwd L",
+    slotRw: "Fwd R",
+    slotLd: "Def L",
+    slotRd: "Def R",
+    slotGk: "Goalie",
+    minUnit: "min",
+    group: "Group",
+    rank: "Rank",
+    prov: "prov.",
+    hintHome: "🟢 Home colors · Kick-off · Toward stands",
+    hintAway: "🦺 Bibs ready · Toward wall",
+    schedTitle: "Schedule",
+    pauseFinal: "Break 11:45 – 11:58 AM · Next:",
+    pauseAll: "Break Group Stage / Finals",
+    definitive: "confirmed",
+    provisionalRank: "provisional Rank",
+    timerGoals: "Timer & Score",
+    saved: "saved",
+    live: "Live",
+    next: "Next",
+    cdNextIn: "Next match in",
+    cdReadySoon: "Get ready · Kick-off in",
+    cdLiveNow: "Match live now",
+    cdDoneAll: "All matches completed",
+    cdStartsAt: "Kick-off",
+    noLineup: "No shift blocks planned yet",
+    noStartLineup: "No starting lineup planned yet",
+    benchReadyLbl: "Ready on bench",
+    editBlocks: "✏️ Shifts",
+    planBlocks: "📋 Plan",
+    planMatchBtn: "📋 Plan Lineup",
+    editLineupBtn: "✏️ Edit Lineup",
+    openPlanBtn: "📋 Lineup & Plan",
+    clockSuffix: "",
+    gameNr: "Match",
+    nrShort: "No.",
+    doneOf: "completed",
+    of6: "of 6 matches",
+    thTeam: "Team",
+    thSp: "P",
+    thW: "W",
+    thD: "D",
+    thL: "L",
+    thGoals: "Goals",
+    thGd: "GD",
+    thPts: "Pts",
+    penTie: "Tied on all tiebreakers: Penalty shootout decides!",
+    penReset: "Reset penalty decision Group",
+    penResetSuffix: "",
+    finalStandings: "Final Standings",
+    placement: "Placement",
+    stillOpen: "TBD",
+    dirTribune: "⬆️ Attacking: Spectator Stands",
+    dirWall: "⬆️ Attacking: Gym Wall",
+    block: "Block",
+    soFar: "Played",
+    squadHead: "Squad · Played so far (least first)",
+    fairDist: "✨ Fair Split",
+    likePrev: "Copy",
+    savePlan: "Save Shift Plan",
+    clearBlock: "Clear Block",
+    swipeHint: "👈👉 Swipe for next match",
+    editBtn: "✏️ Edit",
+    of10: "of 10:00",
+    start: "Start",
+    pause: "Pause",
+    resume: "Resume",
+    reset: "Reset",
+    modeBlocks: "📋 Blocks",
+    modeCar: "🔄 Carousel (Rolling)",
+    onField5: "On Pitch (5)",
+    subOut: "Sub out",
+    gkLbl: "Goalie",
+    inGoal: "In goal",
+    totalShort: "Total",
+    selectedOut: "Selected · sub out",
+    nextOut: "Next to sub out",
+    benchQueue: "Bench Queue (4)",
+    tapSubIn: "Tap = Sub in now",
+    subIn: "Sub in",
+    benchShort: "Bench",
+    nowBadge: "NOW",
+    readyBadge: "READY!",
+    timeUp: "Full time reached!",
+    subNow: "🔄 SUB NOW",
+    subSoon: "⏳ Sub in",
+    subSoonEnd: "s — get ready!",
+    blockOf: "of",
+    stateSaved: "Saved result · Tap below to update changes",
+    stateDraft: "Live score · not saved yet",
+    stateNew: "Tap goals & save at full time",
+    penPickQ: "Draw: Who won the penalty shootout?",
+    plusGoal: "+1 Goal",
+    saveRes: "Save Result",
+    delRes: "Delete Result",
+    askResetTimer: "Reset timer to 00:00?",
+    askResetBtn: "Reset",
+    askDelRes: "Delete result for this match?",
+    askDelBtn: "Delete",
+    askResetAll: "Delete all results, timers, and shift plans?",
+    askResetAllBtn: "Delete All",
+    cancel: "Cancel",
+    shareTitle: "Share Results with Parents",
+    creatingImg: "Creating image…",
+    shareImgBtn: "📲 Share Image (WhatsApp & more)",
+    dlImgBtn: "💾 Download Image",
+    copyWaBtn: "📋 Copy compact WhatsApp text",
+    shareTip: "Tip: On mobile you can also long-press the image to save it.",
+    copiedWa: "✅ Text copied — paste directly into WhatsApp!",
+    copyErr: "Could not copy — please share the image.",
+    repTitle: "Tournament Facts & Report",
+    repSub: "All results, standings & playing time per player",
+    repCreating: "Creating report…",
+    repShareBtn: "📲 Share / Save Report Image",
+    repDlBtn: "💾 Download Report Image",
+    repTxtBtn: "📋 Copy Text",
+    repCsvBtn: "📑 Excel / CSV",
+    repTip: "Includes all results, standings & minutes (field/goalie) per player.",
+    repCopied: "✅ Full tournament report copied to clipboard!",
+    repCopyErr: "Could not copy.",
+    subModeLbl: "Sub Mode",
+    modeTeamBlocks: "📋 Team Blocks",
+    modeRolling: "🔄 Rolling",
+    startLineupTitle: "Starting Lineup (Rolling)",
+    carSchedLbl: "Sub Schedule Proposal",
+    carSchedActive: "Alert Interval",
+    carSchedNone: "Manual (no interval alert)",
+    coachTitle: "Coach Settings",
+    coachSub: "Sub mode, interval & alert preferences for your squad",
+    csetMode: "1. Substitution Style",
+    csetSplit: "2. Default Blocks (Team Blocks)",
+    csetCar: "3. Rolling Sub Interval",
+    csetWarn: "4. Pre-Sub Warning",
+    csetVib: "5. Vibration / Alert",
+    csetLang: "6. Language / Sprache",
+    csetTheme: "7. Appearance (Light / Dark)",
+    csetDone: "Settings saved"
+  }
+};
+const tr = k => (I18N[LANG] && I18N[LANG][k]) || I18N.de[k] || k;
+function gameLabel(g){
+  if(g.grp) return `${tr("gameNr")} ${g.nr}`;
+  if(LANG==="en") return g.place===1 ? "Final" : `${g.place}th Place Match`;
+  return g.label;
+}
+function slotLabel(s){
+  const m = {lw:"slotLw", rw:"slotRw", ld:"slotLd", rd:"slotRd", gk:"slotGk"};
+  return tr(m[s.id]) || s.label;
+}
+function splitLabel(sp){
+  return sp.label.replace("Min", tr("minUnit"));
+}
+
+const langBtn = document.getElementById("langBtn");
+function applyLang(){
+  document.documentElement.lang = LANG === "en" ? "en" : "de-CH";
+  if(langBtn) langBtn.textContent = LANG === "en" ? "DE" : "EN";
+  document.querySelector(".brand p").textContent = tr("subHeader");
+  const nTeam = document.getElementById("navTeamLbl");
+  if(nTeam) nTeam.textContent = LANG === "en" ? "Panthers" : "Panthers";
+  const nAll = document.getElementById("navAllLbl");
+  if(nAll) nAll.textContent = tr("tabAll");
+  const nTab = document.getElementById("navTableLbl");
+  if(nTab) nTab.textContent = tr("tabTable");
+  const nMore = document.getElementById("navMoreLbl");
+  if(nMore) nMore.textContent = LANG === "en" ? "More" : "Mehr";
+  const mH2 = document.querySelector("#mapdlg h2");
+  if(mH2) mH2.textContent = tr("mapTitle");
+  const mSub = document.querySelector("#mapdlg .modal-sub");
+  if(mSub) mSub.textContent = tr("mapSub");
+  const mCap = document.querySelector("#mapdlg .caption");
+  if(mCap) mCap.textContent = tr("mapCap");
+  const askNo = document.getElementById("askNo");
+  if(askNo) askNo.textContent = tr("cancel");
+  const hallTxt = document.getElementById("svgHallTxt");
+  if(hallTxt) hallTxt.textContent = tr("hallTitle");
+  const tribTxt = document.getElementById("svgTribTxt");
+  if(tribTxt) tribTxt.textContent = tr("tribune");
+  const juryTxt = document.getElementById("svgJuryTxt");
+  if(juryTxt) juryTxt.textContent = tr("jury");
+  [1,2].forEach(n=>{
+    const ft = document.getElementById("svgField"+n);
+    if(ft) ft.textContent = `${tr("field")} ${n}`;
+  });
+}
+if(langBtn) langBtn.onclick = ()=>{
+  LANG = LANG === "de" ? "en" : "de";
+  localStorage.setItem("pbc26_f3_lang", LANG);
+  applyLang();
+  renderSubModeBar();
+  renderList();
+};
+
+
+const CAR_SCHEDULES = [
+  {id:"2m",   labelDe:"Alle 2 Min",   labelEn:"Every 2m",   mins:2,   marks:[2,4,6,8]},
+  {id:"2.5m", labelDe:"Alle 2.5 Min", labelEn:"Every 2.5m", mins:2.5, marks:[2.5,5,7.5]},
+  {id:"3m",   labelDe:"Alle 3 Min",   labelEn:"Every 3m",   mins:3,   marks:[3,6,9]},
+  {id:"free", labelDe:"Frei",         labelEn:"Manual",     mins:0,   marks:[]}
+];
+let SUB_MODE = localStorage.getItem("pbc26_f3_sub_mode") || "blocks"; // "blocks" | "carousel"
+let CAR_SCHED_ID = localStorage.getItem("pbc26_f3_car_sched") || "2m";
+let CAR_GAME_SCHED = load("pbc26_f3_car_game_sched");
+const saveCarGameSched = ()=>store("pbc26_f3_car_game_sched", CAR_GAME_SCHED);
+let DEFAULT_SPLIT_ID = localStorage.getItem("pbc26_f3_def_split") || SPLITS[0].id;
+let PRE_WARN_SEC = Number(localStorage.getItem("pbc26_f3_pre_warn") ?? 20);
+let VIB_ENABLED = (localStorage.getItem("pbc26_f3_vib_on") ?? "1") === "1";
+
+function findCarSchedById(id){
+  if(id === "free") return {id:"free",labelDe:"Frei",labelEn:"Manual",mins:0,marks:[]};
+  return CAR_SCHEDULES.find(x=>x.id===id) || CAR_SCHEDULES[0];
+}
+function getGameCarSchedId(gid){
+  return (gid && CAR_GAME_SCHED[gid]) || CAR_SCHED_ID;
+}
+function isGameCarSchedOverridden(gid){
+  return !!(gid && CAR_GAME_SCHED[gid] && CAR_GAME_SCHED[gid] !== CAR_SCHED_ID);
+}
+function getCarSched(gid){
+  return findCarSchedById(getGameCarSchedId(gid));
+}
+function carSchedLabel(cs){ return LANG==="en" ? cs.labelEn : cs.labelDe; }
+
+function renderSubModeBar(){
+  const el = document.getElementById("submodeBar");
+  if(!el) return;
+  el.innerHTML = `
+    <span class="submode-lbl">${esc(tr("subModeLbl"))}</span>
+    <div class="submode-seg" role="group" aria-label="${esc(tr("subModeLbl"))}">
+      <button type="button" data-submode="blocks" aria-pressed="${SUB_MODE==="blocks"}">${esc(tr("modeTeamBlocks"))}</button>
+      <button type="button" data-submode="carousel" aria-pressed="${SUB_MODE==="carousel"}">${esc(tr("modeRolling"))}</button>
+    </div>
+  `;
+  el.querySelectorAll("[data-submode]").forEach(btn=>{
+    btn.onclick = ()=>{
+      SUB_MODE = btn.dataset.submode;
+      tmrMode = SUB_MODE;
+      localStorage.setItem("pbc26_f3_sub_mode", SUB_MODE);
+      renderSubModeBar();
+      renderList();
+    };
+  });
+}
+
+/* Standings Logic */
+function groupStats(gk,only){
+  const rows={};(only||GROUPS[gk].map(k=>TEAMS[k])).forEach(n=>rows[n]={n,sp:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
+  GAMES.forEach(g=>{if(g.grp!==gk||!rows[g.a]||!rows[g.b])return;const r=RES[g.id];if(!r||!r.saved)return;
+    const A=rows[g.a],B=rows[g.b];A.sp++;B.sp++;A.gf+=r.a;A.ga+=r.b;B.gf+=r.b;B.ga+=r.a;
+    if(r.a>r.b){A.w++;B.l++;A.pts+=3}else if(r.a<r.b){B.w++;A.l++;A.pts+=3}else{A.d++;B.d++;A.pts++;B.pts++}});
+  return Object.values(rows);
+}
+const key3=r=>[r.pts,r.gf-r.ga,r.gf];
+function cmp3(a,b){const x=key3(a),y=key3(b);for(let i=0;i<3;i++)if(x[i]!==y[i])return y[i]-x[i];return 0}
+function clusters(arr,eq){const out=[];arr.forEach(r=>{const c=out[out.length-1];if(c&&eq(c[0],r))c.push(r);else out.push([r])});return out}
+function groupDone(gk){return GAMES.filter(g=>g.grp===gk).every(g=>RES[g.id]&&RES[g.id].saved)}
+function groupSaved(gk){return GAMES.filter(g=>g.grp===gk&&RES[g.id]&&RES[g.id].saved).length}
+function groupTable(gk){
+  const base=groupStats(gk),order=GROUPS[gk].map(k=>TEAMS[k]);
+  base.sort((a,b)=>cmp3(a,b)||order.indexOf(a.n)-order.indexOf(b.n));
+  let res=[],pending=[];
+  clusters(base,(a,b)=>!cmp3(a,b)).forEach(cl=>{
+    if(cl.length===1){res.push(cl[0]);return}
+    const mini={};groupStats(gk,cl.map(r=>r.n)).forEach(m=>mini[m.n]=m);
+    const sorted=[...cl].sort((a,b)=>cmp3(mini[a.n],mini[b.n])||order.indexOf(a.n)-order.indexOf(b.n));
+    clusters(sorted,(a,b)=>!cmp3(mini[a.n],mini[b.n])).forEach(sub=>{
+      if(sub.length===1){res.push(sub[0]);return}
+      const pl=PEN[gk]||[],pi=n=>{const i=pl.indexOf(n);return i<0?99:i};
+      sub.sort((a,b)=>pi(a.n)-pi(b.n)||order.indexOf(a.n)-order.indexOf(b.n));
+      const open=sub.filter(r=>pi(r.n)===99);
+      if(open.length>1)pending.push(open.map(r=>r.n));
+      res.push(...sub);
+    });
+  });
+  return{rows:res,pending,done:groupDone(gk),resolved:groupDone(gk)&&!pending.length};
+}
+function slotName(gk,pos){const t=groupTable(gk);return t.resolved?t.rows[pos-1].n:null}
+function nameOf(g,side){if(g.grp)return g[side];const s=side==="a"?g.slotA:g.slotB;return slotName(s[0],s[1])}
+function labelOf(g,side){const n=nameOf(g,side);if(n)return n;const s=side==="a"?g.slotA:g.slotB;return LANG==="en" ? `${s[1]}${s[1]===1?"st":s[1]===2?"nd":s[1]===3?"rd":"th"} Group ${s[0]}` : `${s[1]}. Gruppe ${s[0]}`}
+function isTig(g){return nameOf(g,"a")===TIG||nameOf(g,"b")===TIG}
+function isTigSecond(g){return nameOf(g,"b")===TIG}
+function winnerSide(g){const r=RES[g.id];if(!r||!r.saved)return null;if(r.a!==r.b)return r.a>r.b?"a":"b";return r.pen||null}
+
+/* Panthers Games & Final */
+function tigFinal(){
+  const t=groupTable("B"),rank=t.rows.findIndex(r=>r.n===TIG)+1;
+  return{g:FINALS.find(f=>f.pos===rank),rank,resolved:t.resolved,any:groupSaved("B")>0};
+}
+function tigGames(){
+  const gs=GAMES.filter(g=>g.a===TIG||g.b===TIG);
+  const f=tigFinal();
+  gs.push(f.g);
+  return gs;
+}
+function hint(g){
+  if(!isTig(g)) return "";
+  return nameOf(g,"a")===TIG
+    ? tr("hintHome")
+    : tr("hintAway");
+}
+
+/* Status */
+function statusMap(){
+  const now=new Date(),o={};
+  if(now.toDateString()!==new Date(2026,10,28).toDateString()){ALL.forEach(g=>o[g.id]="none");return o}
+  ALL.forEach(g=>{const s=toDate(g.t),e=new Date(s.getTime()+GAMEMS);o[g.id]=now>=e?"done":now>=s?"live":"up"});
+  return o;
+}
+
+/* Timer + WakeLock */
+let wakeLock = null;
+async function requestWake(){
+  try{if("wakeLock" in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request("screen")}catch(e){}
+}
+function releaseWake(){
+  try{if(wakeLock){wakeLock.release();wakeLock=null}}catch(e){}
+}
+function elapsed(id){const t=TIM[id];if(!t)return 0;return t.acc+(t.start?Date.now()-t.start:0)}
+function mmss(ms){const s=Math.floor(ms/1000);return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}
+function shortT(ms){return mmss(Math.min(ms, GAMEMS))}
+
+/* Lineup Preview Helper */
+function lineupSummary(gid){
+  const raw = LIN[gid];
+  if(!raw || !raw.blocks) return null;
+  const sp = getSplitObj(raw.split);
+  const b0 = raw.blocks[0] || {};
+  const gk = b0.gk ? `<b>${LANG==="en"?"GK":"TW"}:</b> ${esc(b0.gk)}` : "";
+  const outfield = ["ld","rd","lw","rw"].map(k=>b0[k]).filter(Boolean).map(esc);
+  const anyOther = raw.blocks.slice(1).some(b=>Object.keys(b||{}).length>0);
+  if(!gk && !outfield.length && !anyOther) return null;
+  const parts = [`<b>${splitLabel(sp)}:</b>`];
+  if(gk) parts.push(gk);
+  if(outfield.length) parts.push(outfield.join(", "));
+  return parts.join(" · ");
+}
+
+/* Render Main List */
+let tab = "team";
+function renderList(){
+  const L = document.getElementById("list"); if(!L) return;
+  const st = statusMap();
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+  let h = "";
+
+  if(tab==="team"){
+    const tg = tigGames(), tf = tigFinal();
+    const firstUp = tg.find(g=>!(RES[g.id]&&RES[g.id].saved) && st[g.id]!=="done" && st[g.id]!=="live"), anyLive = tg.some(g=>st[g.id]==="live");
+    h += `<div class="sec-head"><h2>${esc(tr("schedTitle"))}</h2><span>${tr("group")} B · ${tr("rank")} ${tf.rank}${tf.resolved?"":" ("+tr("prov")+")"}</span></div><div class="cards">`;
+    tg.forEach(g=>{
+      if(!g.grp){
+        h += `<div class="pause-pill">${tr("pauseFinal")} ${esc(gameLabel(g))} (${tf.resolved?tr("definitive"):tr("provisionalRank")+" "+tf.rank})</div>`;
+      }
+      const s = st[g.id];
+      const r = RES[g.id];
+      const isFinished = !!(r && r.saved) || s === "done";
+      const sw = nameOf(g,"b")===TIG;
+      const opp = sw ? labelOf(g,"a") : labelOf(g,"b");
+      let a="–",b="–",scls="",ssub=tr("timerGoals");
+      if(r){a=r.a;b=r.b;scls=r.saved?"saved":"draft";ssub=r.saved?(r.a===r.b&&r.pen?(LANG==="en"?"pens":"n. P."):tr("saved")):"live"}
+
+      if(isFinished){
+        const penTag = r && r.saved && r.a===r.b && r.pen ? " n.P." : "";
+        h += `
+        <div class="gcard glass done">
+          <button class="gmain-done" data-lineup="${g.id}" title="Aufstellung ansehen">
+            <span class="gtime-sm">${g.t}</span>
+            <span class="gopp-sm">Panthers <span>vs.</span> ${esc(opp)}</span>
+          </button>
+          <div class="done-actions">
+            <span class="done-score ${r&&r.saved?"":"muted"}">${sw?b:a} : ${sw?a:b}${penTag}</span>
+            <button class="done-edit" data-score="${g.id}" aria-label="Resultat Spiel ${g.nr} anpassen" title="Resultat anpassen">✏️</button>
+          </div>
+        </div>`;
+      } else {
+        const cls = s==="live"?"live":(firstUp&&firstUp.id===g.id&&!anyLive)?"next":"";
+        const chip = cls==="live"?`<span class="chip live">${tr("live")}</span>`:cls==="next"?`<span class="chip next">${tr("next")}</span>`:"";
+        const tm = TIM[g.id];
+        if(tm && tm.start){if(!r)scls="draft";ssub=`<span data-tm="${g.id}">${shortT(elapsed(g.id))}</span>`}
+        const hasLineup = !!lineupSummary(g.id);
+        h += `
+        <div class="gcard glass ${cls}">
+          <div class="gcard-head">
+            <div class="gcard-meta">
+              <span class="gtime">${g.t}</span>
+              <span class="chip f${g.f}">${tr("field")} ${g.f}</span>
+              ${!g.grp ? `<span class="chip">${gameLabel(g)}</span>` : ""}
+              ${chip}
+            </div>
+            <button class="plan-top-btn ${hasLineup?"planned":""}" data-lineup="${g.id}">${esc(hasLineup ? tr("editLineupBtn") : tr("planMatchBtn"))}</button>
+          </div>
+          <div class="gcard-body">
+            <button class="gmain" data-lineup="${g.id}">
+              <div class="gopp"><span>vs.</span> ${esc(opp)}</div>
+              <div class="ghint">${hint(g)}</div>
+            </button>
+            <button class="score-pill ${scls}" data-score="${g.id}" aria-label="Torzähler & Timer Spiel ${g.nr}">
+              ${sw?b:a} : ${sw?a:b}
+              <small>${ssub}</small>
+            </button>
+          </div>
+        </div>`;
+      }
+    });
+    h += `</div>`;
+  } else if(tab==="all"){
+    TIMES.forEach((t,i)=>{
+      if(i===6) h += `<div class="pause-pill" style="margin-bottom:16px">${tr("pauseAll")}</div>`;
+      const gs = ALL.filter(g=>g.t===t), live = gs.some(g=>st[g.id]==="live");
+      h += `<div class="round-grp"><h3>${t}${tr("clockSuffix")} ${live?`<span class="chip live">${tr("live").toLowerCase()}</span>`:""}</h3><div class="cards" style="gap:8px">`;
+      gs.forEach(g=>{
+        const mine = isTig(g), lab = g.grp?`${tr("group")} ${g.grp}`:gameLabel(g);
+        const nm = s=>{const n=nameOf(g,s);return n?esc(n):`<span class="slotlbl">${labelOf(g,s)}</span>`};
+        const r = RES[g.id];
+        let a="–",b="–",scls="",ssub="";
+        if(r){a=r.a;b=r.b;scls=r.saved?"saved":"draft";ssub=r.saved?(r.a===r.b&&r.pen?"n.P.":""):"live"}
+        h += `
+        <div class="mini-card glass ${mine?"mine":""}">
+          <button class="mini-btn" data-score="${g.id}">
+            <div class="mini-meta"><span class="chip f${g.f}">${tr("field")} ${g.f}</span><span>${tr("nrShort")} ${g.nr} · ${lab}</span></div>
+            <div class="mini-teams">${nm("a")}<span class="vs">vs.</span>${nm("b")}</div>
+          </button>
+          <button class="score-mini ${scls}" data-score="${g.id}">${a} : ${b}${ssub?`<small>${ssub}</small>`:""}</button>
+        </div>`;
+      });
+      h += `</div></div>`;
+    });
+  } else if(tab==="table"){
+    h += tableHtml();
+  } else {
+    h += moreTabHtml();
+  }
+
+  L.innerHTML = h;
+  L.querySelectorAll("[data-lineup]").forEach(b=>b.onclick=()=>openLineup(b.dataset.lineup));
+  L.querySelectorAll("[data-score]").forEach(b=>b.onclick=()=>openCounter(b.dataset.score));
+  L.querySelectorAll("[data-pen]").forEach(b=>b.onclick=()=>{const[gk,n]=JSON.parse(b.dataset.pen);(PEN[gk]=PEN[gk]||[]).push(n);savePen();renderList()});
+  L.querySelectorAll("[data-penreset]").forEach(b=>b.onclick=()=>{delete PEN[b.dataset.penreset];savePen();renderList()});
+  const mPlan = document.getElementById("morePlanBtn");
+  if(mPlan) mPlan.onclick = ()=>mapdlg.showModal();
+  const mCoach = document.getElementById("moreCoachBtn");
+  if(mCoach) mCoach.onclick = ()=>{ drawCoachSettings(); coachDlg.showModal(); };
+  const mExp = document.getElementById("moreExportBtn");
+  if(mExp) mExp.onclick = openParentsShare;
+  const mRep = document.getElementById("moreReportBtn");
+  if(mRep) mRep.onclick = openCoachReport;
+  const mRst = document.getElementById("moreResetBtn");
+  if(mRst) mRst.onclick = resetAllTournamentData;
+  renderNextCountdown();
+}
+
+function moreTabHtml(){
+  return `
+    <div class="sec-head"><h2>${LANG==="en"?"Coach & Info":"Coach & Infos"}</h2><span>${LANG==="en"?"Tools & Rules":"Tools & Reglement"}</span></div>
+    <div class="more-grid">
+      <button type="button" class="more-card glass" id="morePlanBtn">
+        <div class="more-card-left">
+          <div class="more-ico">📍</div>
+          <div>
+            <b>${esc(tr("mapTitle"))}</b>
+            <span>${esc(tr("mapSub"))}</span>
+          </div>
+        </div>
+        <span class="more-chev">›</span>
+      </button>
+
+      <button type="button" class="more-card glass" id="moreCoachBtn">
+        <div class="more-card-left">
+          <div class="more-ico">⚙️</div>
+          <div>
+            <b>${esc(tr("coachTitle"))}</b>
+            <span>${esc(tr("coachSub"))}</span>
+          </div>
+        </div>
+        <span class="more-chev">›</span>
+      </button>
+
+      <button type="button" class="more-card glass" id="moreExportBtn">
+        <div class="more-card-left">
+          <div class="more-ico">📸</div>
+          <div>
+            <b>${esc(tr("shareTitle"))}</b>
+            <span>${LANG==="en"?"Create image or WhatsApp summary":"Bild oder WhatsApp-Text für Eltern"}</span>
+          </div>
+        </div>
+        <span class="more-chev">›</span>
+      </button>
+
+      <button type="button" class="more-card glass" id="moreReportBtn">
+        <div class="more-card-left">
+          <div class="more-ico">📊</div>
+          <div>
+            <b>${esc(tr("repTitle"))}</b>
+            <span>${esc(tr("repSub"))}</span>
+          </div>
+        </div>
+        <span class="more-chev">›</span>
+      </button>
+
+      <div class="rules-inline glass">
+        <h3>📋 ${esc(tr("rulesTitle"))}</h3>
+        <div class="rule-grid">
+          <div class="rule-item"><b>${esc(tr("rule1H"))}</b>${esc(tr("rule1B"))}</div>
+          <div class="rule-item"><b>${esc(tr("rule2H"))}</b>${esc(tr("rule2B"))}</div>
+          <div class="rule-item"><b>${esc(tr("rule3H"))}</b>${esc(tr("rule3B"))}</div>
+          <div class="rule-item"><b>${esc(tr("rule4H"))}</b>${esc(tr("rule4B"))}</div>
+        </div>
+      </div>
+
+      <button type="button" class="subtle-reset" id="moreResetBtn" style="margin-top:6px">${esc(tr("resetAllBtn"))}</button>
+    </div>
+  `;
+}
+
+function tableHtml(){
+  let h = "";
+  ["A","B"].forEach(gk=>{
+    const t = groupTable(gk), n = groupSaved(gk);
+    h += `<div class="sec-head"><h2>${tr("group")} ${gk}</h2><span>${t.done?tr("doneOf"):`${n} ${tr("of6")}`}</span></div>
+    <div class="tbl-card glass"><table class="tbl"><thead><tr><th></th><th class="tn">${tr("thTeam")}</th><th>${tr("thSp")}</th><th>${tr("thW")}</th><th>${tr("thD")}</th><th>${tr("thL")}</th><th>${tr("thGoals")}</th><th>${tr("thGd")}</th><th>${tr("thPts")}</th></tr></thead><tbody>`;
+    t.rows.forEach((r,i)=>{
+      const d = r.gf-r.ga;
+      h += `<tr class="${r.n===TIG?"me":""}"><td class="rk">${i+1}.</td><td class="tn">${esc(r.n)}</td><td>${r.sp}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}:${r.ga}</td><td>${d>0?"+"+d:d}</td><td class="pk">${r.pts}</td></tr>`;
+    });
+    h += `</tbody></table>`;
+    if(t.done && t.pending.length){
+      t.pending.forEach(p=>{
+        h += `<div class="penbox"><b>${tr("penTie")}</b><div class="penbtns">${p.map(n=>`<button data-pen='${esc(JSON.stringify([gk,n]))}'>${esc(n)}</button>`).join("")}</div></div>`;
+      });
+    }
+    if(PEN[gk] && PEN[gk].length){
+      h += `<button class="subtle-reset" data-penreset="${gk}">${tr("penReset")} ${gk} ${tr("penResetSuffix")}</button>`;
+    }
+    h += `</div>`;
+  });
+
+  h += `<div class="sec-head"><h2>${tr("finalStandings")}</h2><span>${tr("placement")}</span></div><div class="rnk-card glass"><ol class="rnk">`;
+  const fin = {};
+  FINALS.forEach(g=>{
+    const w = winnerSide(g), a = nameOf(g,"a"), b = nameOf(g,"b");
+    fin[g.place] = w&&a&&b ? (w==="a"?a:b) : null;
+    fin[g.place+1] = w&&a&&b ? (w==="a"?b:a) : null;
+  });
+  for(let i=1;i<=8;i++){
+    const n = fin[i];
+    h += `<li class="${n===TIG?"me":""}"><b>${i}.</b><span>${n?esc(n):`<span class="m">${tr("stillOpen")}</span>`}</span></li>`;
+  }
+  return h + `</ol></div>`;
+}
+
+/* =========================================================
+   WECHSELBLÖCKE & STARTAUFSTELLUNG
+   ========================================================= */
+const lineupDlg = document.getElementById("lineupDlg");
+let lg = null;
+let draftPlan = null; // { split: "5-5", blocks: [{...}, {...}] }
+let activeBlock = 0;
+let selPlayer = null;
+let dragPayload = null;
+let isEditingLineup = false;
+
+function gameMinutesMap(plan){
+  const sp = getSplitObj(plan.split);
+  const mins = {};
+  SQUAD.forEach(p=>mins[p]=0);
+  plan.blocks.forEach((blk, idx)=>{
+    const dur = sp.mins[idx] || 0;
+    const seen = new Set(Object.values(blk||{}));
+    seen.forEach(p=>{ if(mins[p]!=null) mins[p] += dur; });
+  });
+  return mins;
+}
+
+function tourneyMinutesMap(excludeGid){
+  const mins = {};
+  SQUAD.forEach(p=>mins[p]=0);
+  const gids = new Set([...Object.keys(LIN), ...Object.keys(CAR)]);
+  gids.forEach(gid=>{
+    if(gid===excludeGid) return;
+    const c = CAR[gid];
+    if(c && (c.lastTickMs || 0) > 0){
+      SQUAD.forEach(p=>{
+        const ms = (c.fieldMs && c.fieldMs[p] || 0) + (c.gkMs && c.gkMs[p] || 0);
+        mins[p] += Math.round(ms / 60000);
+      });
+      return;
+    }
+    const pl = getGamePlan(gid);
+    const gm = gameMinutesMap(pl);
+    SQUAD.forEach(p=>mins[p] += gm[p]);
+  });
+  return mins;
+}
+
+function tourneyGkStatsMap(excludeGid){
+  const stats = {};
+  SQUAD.forEach(p => stats[p] = { count: 0, gkMins: 0, fieldMins: 0 });
+  const gids = new Set([...Object.keys(LIN), ...Object.keys(CAR)]);
+  gids.forEach(gid => {
+    if(gid === excludeGid) return;
+    const c = CAR[gid];
+    if(c && (c.lastTickMs || 0) > 0){
+      SQUAD.forEach(p=>{
+        const gMin = Math.round((c.gkMs && c.gkMs[p] || 0) / 60000);
+        const fMin = Math.round((c.fieldMs && c.fieldMs[p] || 0) / 60000);
+        if(gMin > 0) stats[p].count++;
+        stats[p].gkMins += gMin;
+        stats[p].fieldMins += fMin;
+      });
+      return;
+    }
+    const pl = getGamePlan(gid);
+    const sp = getSplitObj(pl.split);
+    pl.blocks.forEach((blk, idx) => {
+      const dur = sp.mins[idx] || 0;
+      if(!blk) return;
+      Object.entries(blk).forEach(([slotId, p]) => {
+        if(!stats[p]) return;
+        if(slotId === "gk"){
+          stats[p].count++;
+          stats[p].gkMins += dur;
+        } else {
+          stats[p].fieldMins += dur;
+        }
+      });
+    });
+  });
+  return stats;
+}
+
+function tourneyGkMinutesMap(excludeGid){
+  const st = tourneyGkStatsMap(excludeGid);
+  const out = {};
+  SQUAD.forEach(p => out[p] = st[p].gkMins);
+  return out;
+}
+
+/* Build a 5-player block object:
+   - Never puts a 3-min-only player (forbiddenGkSet) in goal
+   - Prioritizes players with 0 GK shifts so all 11 kids play GK once
+   - When someone plays GK a 2nd time, picks the player with the MOST outfield minutes so far */
+function buildBlockLineup(fivePlayers, gkStats, forbiddenGkSet, avoidGk=null){
+  let candidates = fivePlayers.filter(p => !forbiddenGkSet.has(p));
+  if(!candidates.length) candidates = [...fivePlayers];
+  candidates.sort((a,b) => {
+    const sa = gkStats[a] || {count:0, gkMins:0, fieldMins:0};
+    const sb = gkStats[b] || {count:0, gkMins:0, fieldMins:0};
+    // 1. Fewer GK shifts first (0 before 1, 1 before 2)
+    if(sa.count !== sb.count) return sa.count - sb.count;
+    // 2. Avoid same GK twice in the same match if possible
+    if(avoidGk && a === avoidGk) return 1;
+    if(avoidGk && b === avoidGk) return -1;
+    // 3. Prefer player with MORE outfield minutes so far (compensates for being in goal!)
+    if(sb.fieldMins !== sa.fieldMins) return sb.fieldMins - sa.fieldMins;
+    // 4. Fewer GK minutes
+    if(sa.gkMins !== sb.gkMins) return sa.gkMins - sb.gkMins;
+    return Math.random() - 0.5;
+  });
+  const gk = candidates[0];
+  const outfield = fivePlayers.filter(p => p !== gk);
+  return { gk, ld: outfield[0], rd: outfield[1], lw: outfield[2], rw: outfield[3] };
+}
+
+function persistDraftPlan(){
+  if(!lg || !draftPlan) return;
+  const hasAny = draftPlan.blocks.some(b=>Object.keys(b).length>0);
+  if(hasAny) LIN[lg.id] = draftPlan;
+  else delete LIN[lg.id];
+  saveLin();
+}
+
+let PLAN_GAME_MODE = load("pbc26_f3_plan_game_mode");
+const savePlanGameMode = ()=>store("pbc26_f3_plan_game_mode", PLAN_GAME_MODE);
+function getGamePlanMode(gid){
+  return (gid && PLAN_GAME_MODE[gid]) || SUB_MODE;
+}
+
+let returnToCounterGid = null;
+function openLineup(gid, opts={}){
+  lg = ALL.find(g=>g.id===gid);
+  if(!lg) return;
+  draftPlan = getGamePlan(gid);
+  activeBlock = 0;
+  selPlayer = null;
+  const hasPlan = draftPlan.blocks.some(b=>Object.keys(b).length>0);
+  isEditingLineup = opts.forceEdit ? true : !hasPlan;
+  returnToCounterGid = opts.returnToCounter ? gid : null;
+  drawLineup();
+  lineupDlg.showModal();
+}
+
+function assignPlayerToSlot(player, targetSlotId, fromSlotId=null){
+  const blk = draftPlan.blocks[activeBlock];
+  const displaced = blk[targetSlotId];
+  for(const k in blk){
+    if(blk[k] === player) delete blk[k];
+  }
+  blk[targetSlotId] = player;
+  if(fromSlotId && displaced && displaced !== player){
+    blk[fromSlotId] = displaced;
+  }
+  selPlayer = null;
+  drawLineup();
+}
+
+function autoDistributeBlocks(){
+  const sp = getSplitObj(draftPlan.split);
+  const numBlocks = sp.mins.length;
+  const tMins = tourneyMinutesMap(lg.id);
+  const gkStats = tourneyGkStatsMap(lg.id);
+  const localGk = {};
+  SQUAD.forEach(p => localGk[p] = Object.assign({}, gkStats[p]));
+  const emptyForbidden = new Set();
+  const runningMins = {};
+  SQUAD.forEach(p => runningMins[p] = tMins[p] || 0);
+
+  let prevGk = null;
+  for(let b = 0; b < numBlocks; b++){
+    const dur = sp.mins[b] || 0;
+    const existing = b === 0 ? Object.values(draftPlan.blocks[0]).filter(p => SQUAD.includes(p)) : [];
+    const need = Math.min(5, SQUAD.length) - existing.length;
+    const candidates = SQUAD
+      .filter(p => !existing.includes(p))
+      .sort((a,c) => (runningMins[a] - runningMins[c]) || (Math.random() - 0.5));
+    const five = [...existing, ...candidates.slice(0, Math.max(0, need))];
+
+    const blk = buildBlockLineup(five, localGk, emptyForbidden, prevGk);
+    draftPlan.blocks[b] = blk;
+    if(blk.gk){
+      localGk[blk.gk].count++;
+      localGk[blk.gk].gkMins += dur;
+      prevGk = blk.gk;
+    }
+    five.forEach(p => { runningMins[p] += dur; });
+  }
+
+  selPlayer = null;
+  drawLineup();
+}
+
+function drawLineup(){
+  const sw = nameOf(lg,"b")===TIG;
+  const opp = sw ? labelOf(lg,"a") : labelOf(lg,"b");
+  const isHome = !sw;
+  const dirLabel = isHome ? tr("dirTribune") : tr("dirWall");
+
+  const sp = getSplitObj(draftPlan.split);
+  const blk = draftPlan.blocks[activeBlock] || {};
+  const onFieldSet = new Set(Object.values(blk));
+  const tourneyMins = tourneyMinutesMap(lg.id);
+
+  const tg = tigGames();
+  const idx = tg.findIndex(x=>x.id===lg.id);
+  const prevG = idx > 0 ? tg[idx-1] : null;
+  const nextG = idx < tg.length - 1 ? tg[idx+1] : null;
+  const hasPrev = prevG && LIN[prevG.id] && LIN[prevG.id].blocks && LIN[prevG.id].blocks.some(b=>Object.keys(b||{}).length>0);
+
+  const dotsHtml = tg.map((g,i)=>`<span class="${i===idx?"on":""}"></span>`).join("");
+
+  const curGameMode = getGamePlanMode(lg.id);
+  const isRollingMode = curGameMode === "carousel";
+  if(isRollingMode) activeBlock = 0;
+  const curCarSched = getCarSched(lg.id);
+  const modeLocked = isGameModeLocked(lg.id);
+
+  const carSchedHtml = isEditingLineup ? `
+    <div class="car-sched-box">
+      <div class="car-sched-top">
+        <span>${esc(tr("carSchedLbl"))}</span>
+        <b>${curCarSched.mins > 0 ? `${esc(tr("carSchedActive"))}: ${esc(carSchedLabel(curCarSched))}` : esc(tr("carSchedNone"))}</b>
+      </div>
+      <div class="car-sched-pills">
+        ${CAR_SCHEDULES.map(cs => `<button type="button" class="csched-btn" data-csched="${cs.id}" aria-pressed="${getGameCarSchedId(lg.id)===cs.id}">${esc(carSchedLabel(cs))}</button>`).join("")}
+      </div>
+    </div>
+  ` : "";
+
+  const blockBarHtml = `
+    <div class="block-bar" style="grid-template-columns:1fr">
+      <div class="btab" aria-pressed="true" style="cursor:default">
+        <b>${esc(tr("startLineupTitle"))}</b>
+        <span>${esc(tr("modeRolling"))} · ${Object.keys(blk).length}/${SLOTS.length}</span>
+      </div>
+    </div>`;
+
+  const rowsHtml = [0,1,2].map(r=>{
+    const slots = SLOTS.filter(s=>s.row===r);
+    return `<div class="prow">${slots.map(s=>{
+      const p = blk[s.id];
+      const canDropHere = isEditingLineup && selPlayer && !p;
+      return `<div class="slot ${p?"filled":""} ${s.gk?"gk":""} ${canDropHere?"target":""}"
+                   data-slot="${s.id}" ${p && isEditingLineup ? 'draggable="true"' : ""}>
+                <span class="pos-lbl">${slotLabel(s)}</span>
+                <span class="p-name">${p ? esc(p) : (isEditingLineup ? "+" : "–")}</span>
+                ${p ? `<span class="p-sub">${tr("soFar")}: ${tourneyMins[p]||0}'</span>` : ''}
+              </div>`;
+    }).join("")}</div>`;
+  }).join("");
+
+  const tourneyGkMins = tourneyGkMinutesMap(lg.id);
+  const sortedSquad = [...SQUAD].sort((a,b) => ((tourneyMins[a]||0) - (tourneyMins[b]||0)) || a.localeCompare(b));
+  const minPlayed = Math.min(...sortedSquad.map(p => tourneyMins[p]||0));
+
+  const benchHtml = sortedSquad.map(p=>{
+    const onField = onFieldSet.has(p);
+    const isSel = selPlayer === p;
+    const prevMins = tourneyMins[p] || 0;
+    const prevGk = tourneyGkMins[p] || 0;
+    const badgeCls = prevMins === minPlayed ? "high" : "";
+    return `<button type="button" class="pchip ${onField?"onfield":""} ${isSel?"selected":""}"
+                    draggable="true" data-bench="${esc(p)}">
+              <span>${esc(p)}</span>
+              <span class="pchip-badges">
+                ${prevGk>0?`<span class="min-badge" style="background:rgba(245,209,40,0.35);color:var(--ink)" title="Bisherige Torwart-Minuten">🧤${prevGk}'</span>`:""}
+                <span class="min-badge ${badgeCls}" title="Bisher gespielte Turnierminuten">${prevMins}'</span>
+              </span>
+            </button>`;
+  }).join("");
+
+  const editControlsHtml = isEditingLineup ? `
+    <div class="pitch-wrap">
+      <div class="pitch-dir">${isRollingMode ? `${dirLabel} · ${tr("startLineupTitle")}` : `${dirLabel} · Block ${activeBlock+1} (${sp.ranges[activeBlock]})`}</div>
+      <div class="pitch-rows">${rowsHtml}</div>
+    </div>
+
+    <div class="bench-head">
+      <span>${tr("squadHead")}</span>
+      <div class="bench-tools">
+        <button type="button" class="copy-prev" id="autoRotBtn" title="Verteilt alle Spieler fair auf die Blöcke">${tr("fairDist")}</button>
+        ${hasPrev ? `<button type="button" class="copy-prev" id="copyPrevBtn">${tr("likePrev")} ${prevG.t}</button>` : ""}
+      </div>
+    </div>
+    <div class="bench">${benchHtml}</div>
+
+    <div class="lineup-actions">
+      <button type="button" class="btn-save" id="saveLineupBtn">${tr("savePlan")}</button>
+      <button type="button" class="btn-clear" id="clearLineupBtn">${tr("clearBlock")}</button>
+    </div>
+  ` : `
+    <div class="view-banner">
+      <span>${tr("swipeHint")}</span>
+      <button type="button" class="edit-toggle-btn" id="startEditBtn">${tr("editBtn")}</button>
+    </div>
+
+    <div class="pitch-wrap readonly">
+      <div class="pitch-dir">${isRollingMode ? `${dirLabel} · ${tr("startLineupTitle")}` : `${dirLabel} · Block ${activeBlock+1} (${sp.ranges[activeBlock]})`}</div>
+      <div class="pitch-rows">${rowsHtml}</div>
+    </div>
+  `;
+
+  document.getElementById("lineupBody").innerHTML = `
+    <div class="game-nav">
+      <button type="button" class="gnav-btn" id="prevGameBtn" ${!prevG?"disabled":""} aria-label="Vorheriges Spiel">‹</button>
+      <div class="gnav-title">
+        <h2>${lg.t}${tr("clockSuffix")} · ${gameLabel(lg)}</h2>
+        <p>vs. ${esc(opp)} · ${tr("field")} ${lg.f}</p>
+        <div class="gnav-dots">${dotsHtml}</div>
+      </div>
+      <button type="button" class="gnav-btn" id="nextGameBtn" ${!nextG?"disabled":""} aria-label="Nächstes Spiel">›</button>
+    </div>
+
+    ${isEditingLineup && !modeLocked ? `
+    <div class="mode-switch" style="margin-bottom:8px">
+      <button type="button" id="planModeBlocksBtn" aria-pressed="${!isRollingMode}">${tr("modeBlocks")}</button>
+      <button type="button" id="planModeCarBtn" aria-pressed="${isRollingMode}">${tr("modeCar")}</button>
+    </div>` : ""}
+
+    ${isRollingMode ? blockBarHtml : `
+    <div class="block-bar">
+      <div class="block-tabs">${sp.mins.map((m, i)=>{
+        const count = Object.keys(draftPlan.blocks[i]||{}).length;
+        return `<button type="button" class="btab" data-bidx="${i}" aria-pressed="${activeBlock===i}">
+          <b>${tr("block")} ${i+1} (${m} ${tr("minUnit")})</b>
+          <span>${sp.ranges[i]} · ${count}/${SLOTS.length}</span>
+        </button>`;
+      }).join("")}</div>
+      ${isEditingLineup ? `<button type="button" class="split-btn" id="cycleSplitBtn" title="Zeitaufteilung wechseln">⏱ ${splitLabel(sp)}</button>` : `<span class="split-btn" style="opacity:.8">⏱ ${splitLabel(sp)}</span>`}
+    </div>`}
+    ${isRollingMode ? carSchedHtml : ""}
+
+    ${editControlsHtml}
+  `;
+
+  const body = document.getElementById("lineupBody");
+  if(!body) return;
+
+  const pmb = document.getElementById("planModeBlocksBtn");
+  const pmc = document.getElementById("planModeCarBtn");
+  if(pmb) pmb.onclick = ()=>{
+    if(modeLocked) return;
+    PLAN_GAME_MODE[lg.id] = "blocks";
+    savePlanGameMode();
+    isEditingLineup = true;
+    drawLineup();
+  };
+  if(pmc) pmc.onclick = ()=>{
+    if(modeLocked) return;
+    PLAN_GAME_MODE[lg.id] = "carousel";
+    savePlanGameMode();
+    activeBlock = 0;
+    isEditingLineup = true;
+    drawLineup();
+  };
+
+  document.getElementById("prevGameBtn").onclick = ()=>switchLineupGame(-1);
+  document.getElementById("nextGameBtn").onclick = ()=>switchLineupGame(1);
+
+  body.querySelectorAll("[data-bidx]").forEach(btn=>{
+    btn.onclick = ()=>{ activeBlock = Number(btn.dataset.bidx); selPlayer = null; drawLineup(); };
+  });
+  body.querySelectorAll("[data-csched]").forEach(btn=>{
+    btn.onclick = ()=>{
+      const chosen = btn.dataset.csched;
+      if(chosen === CAR_SCHED_ID) delete CAR_GAME_SCHED[lg.id];
+      else CAR_GAME_SCHED[lg.id] = chosen;
+      saveCarGameSched();
+      drawLineup();
+    };
+  });
+
+  if(!isEditingLineup){
+    document.getElementById("startEditBtn").onclick = ()=>{
+      isEditingLineup = true;
+      drawLineup();
+    };
+    return;
+  }
+
+  const cycleSplitBtn = document.getElementById("cycleSplitBtn");
+  if(cycleSplitBtn) cycleSplitBtn.onclick = ()=>{
+    const curIdx = SPLITS.findIndex(s=>s.id===draftPlan.split);
+    const nextSp = SPLITS[(curIdx + 1) % SPLITS.length];
+    draftPlan.split = nextSp.id;
+    draftPlan.blocks = Array.from({length:nextSp.mins.length}, (_,i)=> Object.assign({}, draftPlan.blocks[i] || {}));
+    if(activeBlock >= draftPlan.blocks.length) activeBlock = draftPlan.blocks.length - 1;
+    drawLineup();
+  };
+
+  document.getElementById("autoRotBtn").onclick = autoDistributeBlocks;
+
+  const cp = document.getElementById("copyPrevBtn");
+  if(cp) cp.onclick = ()=>{
+    draftPlan = getGamePlan(prevG.id);
+    activeBlock = 0;
+    selPlayer = null;
+    drawLineup();
+  };
+
+  document.getElementById("clearLineupBtn").onclick = ()=>{
+    draftPlan.blocks[activeBlock] = {};
+    selPlayer = null;
+    drawLineup();
+  };
+
+  document.getElementById("saveLineupBtn").onclick = ()=>{
+    persistDraftPlan();
+    if(CAR[lg.id] && (CAR[lg.id].lastTickMs || 0) === 0){
+      delete CAR[lg.id];
+      saveCar();
+      ensureCarousel(lg.id);
+    }
+    const backGid = returnToCounterGid;
+    returnToCounterGid = null;
+    isEditingLineup = false;
+    drawLineup();
+    renderList();
+    if(backGid){
+      lineupDlg.close();
+      openCounter(backGid);
+    }
+  };
+
+  body.querySelectorAll("[data-bench]").forEach(el=>{
+    const player = el.dataset.bench;
+    el.onclick = ()=>{
+      if(selPlayer === player){ selPlayer = null; }
+      else {
+        const freeSlots = SLOTS.filter(s=>!blk[s.id]);
+        if(freeSlots.length === 1 && !onFieldSet.has(player)){
+          assignPlayerToSlot(player, freeSlots[0].id);
+          return;
+        }
+        selPlayer = player;
+      }
+      drawLineup();
+    };
+    el.addEventListener("dragstart", e=>{
+      dragPayload = {type:"bench", player, fromSlot:null};
+      e.dataTransfer.effectAllowed = "move";
+    });
+  });
+
+  body.querySelectorAll("[data-slot]").forEach(el=>{
+    const sid = el.dataset.slot;
+    const currentP = blk[sid];
+
+    el.onclick = ()=>{
+      if(selPlayer){
+        assignPlayerToSlot(selPlayer, sid);
+      } else if(currentP){
+        delete blk[sid];
+        drawLineup();
+      }
+    };
+
+    if(currentP){
+      el.addEventListener("dragstart", e=>{
+        dragPayload = {type:"slot", player:currentP, fromSlot:sid};
+        e.dataTransfer.effectAllowed = "move";
+      });
+    }
+
+    el.addEventListener("dragover", e=>{ e.preventDefault(); el.classList.add("over"); });
+    el.addEventListener("dragleave", ()=>el.classList.remove("over"));
+    el.addEventListener("drop", e=>{
+      e.preventDefault();
+      el.classList.remove("over");
+      if(dragPayload){
+        assignPlayerToSlot(dragPayload.player, sid, dragPayload.fromSlot);
+        dragPayload = null;
+      }
+    });
+  });
+}
+
+let isAnimatingLineup = false;
+function switchLineupGame(delta, animated=true){
+  if(isAnimatingLineup) return;
+  const tg = tigGames();
+  const idx = tg.findIndex(x=>x.id===lg.id);
+  const nextIdx = idx + delta;
+  const body = document.getElementById("lineupBody");
+  if(!body) return;
+  if(nextIdx < 0 || nextIdx >= tg.length){
+    if(body){
+      body.style.transition = "transform .28s cubic-bezier(.22,1.2,.36,1), opacity .2s";
+      body.style.transform = "translate3d(0,0,0) rotate(0deg)";
+      body.style.opacity = "1";
+    }
+    return;
+  }
+  if(isEditingLineup) persistDraftPlan();
+
+  const applyNext = () => {
+    const nextG = tg[nextIdx];
+    lg = nextG;
+    draftPlan = getGamePlan(nextG.id);
+    activeBlock = 0;
+    selPlayer = null;
+    const hasPlan = draftPlan.blocks.some(b=>Object.keys(b).length>0);
+    isEditingLineup = !hasPlan;
+    drawLineup();
+  };
+
+  if(!animated || !body){
+    applyNext();
+    return;
+  }
+
+  isAnimatingLineup = true;
+  const outX = delta > 0 ? -115 : 115;
+  const outRot = delta > 0 ? -2.2 : 2.2;
+  body.style.transition = "transform .18s cubic-bezier(.4,0,1,1), opacity .16s ease-out";
+  body.style.transform = `translate3d(${outX}%,0,0) rotate(${outRot}deg)`;
+  body.style.opacity = "0";
+
+  setTimeout(() => {
+    applyNext();
+    const inX = delta > 0 ? 65 : -65;
+    body.style.transition = "none";
+    body.style.transform = `translate3d(${inX}%,0,0)`;
+    body.style.opacity = "0.2";
+    void body.offsetWidth;
+    body.style.transition = "transform .26s cubic-bezier(.16,1,.3,1), opacity .22s ease-out";
+    body.style.transform = "translate3d(0,0,0) rotate(0deg)";
+    body.style.opacity = "1";
+    setTimeout(() => {
+      body.style.transition = "";
+      body.style.transform = "";
+      body.style.opacity = "";
+      isAnimatingLineup = false;
+    }, 270);
+  }, 175);
+}
+
+/* Interactive Card-Like Touch Swipe Gesture on Lineup Modal */
+let touchStartX = 0, touchStartY = 0, isSwipingCard = false, swipeLockedVertical = false;
+
+function getSwipePeeks(){
+  let pl = document.getElementById("swipePeekL");
+  let pr = document.getElementById("swipePeekR");
+  if(!pl){
+    pl = document.createElement("div"); pl.id = "swipePeekL"; pl.className = "swipe-peek left";
+    pr = document.createElement("div"); pr.id = "swipePeekR"; pr.className = "swipe-peek right";
+    lineupDlg.appendChild(pl); lineupDlg.appendChild(pr);
+  }
+  return [pl, pr];
+}
+
+lineupDlg.addEventListener("touchstart", e=>{
+  if(isAnimatingLineup || e.touches.length !== 1) return;
+  // Don't hijack drag-and-drop on filled pitch slots
+  if(e.target.closest(".slot[draggable='true']")) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+  isSwipingCard = false;
+  swipeLockedVertical = false;
+}, {passive:true});
+
+lineupDlg.addEventListener("touchmove", e=>{
+  if(!touchStartX || swipeLockedVertical || isAnimatingLineup || e.touches.length !== 1) return;
+  const dx = e.touches[0].clientX - touchStartX;
+  const dy = e.touches[0].clientY - touchStartY;
+
+  if(!isSwipingCard){
+    if(Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)){
+      swipeLockedVertical = true;
+      return;
+    }
+    if(Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2){
+      isSwipingCard = true;
+    } else {
+      return;
+    }
+  }
+
+  const tg = tigGames();
+  const idx = tg.findIndex(x=>x.id===lg.id);
+  const canPrev = idx > 0;
+  const canNext = idx < tg.length - 1;
+  const atEdge = (dx > 0 && !canPrev) || (dx < 0 && !canNext);
+
+  // Rubber-band resistance at edges, 1:1 follow otherwise
+  const effDx = atEdge ? dx * 0.25 : dx * 0.92;
+  const rot = Math.max(-3.5, Math.min(3.5, effDx * 0.012));
+  const body = document.getElementById("lineupBody");
+  if(body){
+    body.style.transition = "none";
+    body.style.transform = `translate3d(${effDx}px, 0, 0) rotate(${rot}deg)`;
+    body.style.opacity = atEdge ? "1" : String(Math.max(0.65, 1 - Math.abs(effDx)/650));
+  }
+
+  const [pl, pr] = getSwipePeeks();
+  if(dx > 28 && canPrev){
+    pl.textContent = `‹ ${tg[idx-1].t}${tr("clockSuffix")}`;
+    pl.style.opacity = String(Math.min(1, (dx - 28)/60));
+    pr.style.opacity = "0";
+  } else if(dx < -28 && canNext){
+    pr.textContent = `${tg[idx+1].t}${tr("clockSuffix")} ›`;
+    pr.style.opacity = String(Math.min(1, (-dx - 28)/60));
+    pl.style.opacity = "0";
+  } else {
+    pl.style.opacity = "0";
+    pr.style.opacity = "0";
+  }
+}, {passive:true});
+
+lineupDlg.addEventListener("touchend", e=>{
+  const [pl, pr] = getSwipePeeks();
+  pl.style.opacity = "0";
+  pr.style.opacity = "0";
+
+  if(!touchStartX || !isSwipingCard || e.changedTouches.length !== 1){
+    touchStartX = 0; touchStartY = 0; isSwipingCard = false; swipeLockedVertical = false;
+    return;
+  }
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  touchStartX = 0; touchStartY = 0; isSwipingCard = false; swipeLockedVertical = false;
+
+  const body = document.getElementById("lineupBody");
+  if(Math.abs(dx) > 68){
+    switchLineupGame(dx < 0 ? 1 : -1, true);
+  } else if(body){
+    // Snap smoothly back to center like a physical card
+    body.style.transition = "transform .28s cubic-bezier(.22,1.25,.36,1), opacity .2s";
+    body.style.transform = "translate3d(0,0,0) rotate(0deg)";
+    body.style.opacity = "1";
+    setTimeout(()=>{ if(body){ body.style.transition=""; body.style.transform=""; body.style.opacity=""; } }, 290);
+  }
+}, {passive:true});
+
+lineupDlg.addEventListener("close", ()=>{ renderList(); });
+
+document.getElementById("lineupClose").onclick = ()=>{
+  const backGid = returnToCounterGid;
+  returnToCounterGid = null;
+  lineupDlg.close();
+  if(backGid) openCounter(backGid);
+};
+lineupDlg.addEventListener("click", e=>{if(e.target===lineupDlg) lineupDlg.close()});
+
+/* =========================================================
+   TORZÄHLER & TIMER MIT DYNAMISCHEN WECHSEL-ALARMEN
+   ========================================================= */
+function ask(text,ok){
+  const d=document.getElementById("ask");
+  document.getElementById("askText").textContent=text;
+  document.getElementById("askOk").textContent=ok;
+  d.showModal();
+  return new Promise(res=>{
+    const done=v=>{d.close();res(v)};
+    document.getElementById("askOk").onclick=()=>done(true);
+    document.getElementById("askNo").onclick=()=>done(false);
+    d.oncancel=e=>{e.preventDefault();done(false)};
+  });
+}
+
+const cnt = document.getElementById("cnt");
+let cg=null, cur=null, editing=false, cntTimer=null;
+
+function openCounter(id){
+  cg = ALL.find(g=>g.id===id);
+  const r = RES[id];
+  editing = !!(r && r.saved);
+  // If game is already saved/finished, ensure timer is stopped and marked buzzed so opening to edit never vibrates
+  if(editing && TIM[id]){
+    if(TIM[id].start){
+      TIM[id].acc = Math.min(GAMEMS, TIM[id].acc + (Date.now()-TIM[id].start));
+      TIM[id].start = null;
+      releaseWake();
+    }
+    TIM[id].buzzed = true;
+    saveTim();
+  }
+  cur = r ? {a:r.a, b:r.b, pen:r.pen||null} : {a:0, b:0, pen:null};
+  tmrMode = (CAR[id] && (CAR[id].lastTickMs||0) > 0) ? "carousel" : getGamePlanMode(id);
+  drawCounter();
+  cnt.showModal();
+  clearInterval(cntTimer);
+  cntTimer = setInterval(drawTime, 250);
+}
+
+function getCurrentBlockIndex(ms, sp){
+  const sec = Math.floor(ms/1000);
+  let acc = 0;
+  for(let i=0; i<sp.mins.length; i++){
+    acc += sp.mins[i]*60;
+    if(sec < acc) return i;
+  }
+  return sp.mins.length - 1;
+}
+
+function ensureCarousel(gid){
+  if(CAR[gid] && CAR[gid].active && CAR[gid].bench) return CAR[gid];
+  // Seed from Block 1 of game plan if available, otherwise first 5 of SQUAD
+  const plan = getGamePlan(gid);
+  const b0 = (plan.blocks && plan.blocks[0]) || {};
+  const used = new Set();
+  const pick = (cand) => {
+    if(cand && SQUAD.includes(cand) && !used.has(cand)){ used.add(cand); return cand; }
+    const next = SQUAD.find(p => !used.has(p));
+    used.add(next);
+    return next;
+  };
+  const active = {
+    gk: pick(b0.gk),
+    f1: pick(b0.lw),
+    f2: pick(b0.rw),
+    f3: pick(b0.ld),
+    f4: pick(b0.rd)
+  };
+  // Order bench so kids with fewest tournament minutes are first in queue!
+  const tMins = tourneyMinutesMap(gid);
+  const bench = SQUAD.filter(p => !used.has(p)).sort((a,b) => (tMins[a] - tMins[b]));
+  const fieldMs = {}, gkMs = {}, stintStartMs = {};
+  SQUAD.forEach(p => { fieldMs[p] = 0; gkMs[p] = 0; stintStartMs[p] = 0; });
+  CAR[gid] = { active, bench, fieldMs, gkMs, stintStartMs, lastTickMs: 0 };
+  saveCar();
+  return CAR[gid];
+}
+
+function syncCarouselClock(gid, nowElapsed){
+  const c = ensureCarousel(gid);
+  const capped = Math.min(nowElapsed, GAMEMS);
+  const dt = Math.max(0, capped - (c.lastTickMs || 0));
+  if(dt > 0){
+    const act = c.active;
+    if(act.gk) c.gkMs[act.gk] = (c.gkMs[act.gk] || 0) + dt;
+    ["f1","f2","f3","f4"].forEach(k => {
+      if(act[k]) c.fieldMs[act[k]] = (c.fieldMs[act[k]] || 0) + dt;
+    });
+    c.lastTickMs = capped;
+  }
+  return c;
+}
+
+function getLongestFieldSlot(c, nowElapsed){
+  let bestSlot = "f1";
+  let bestDur = -1;
+  ["f1","f2","f3","f4"].forEach(slot => {
+    const p = c.active[slot];
+    const dur = nowElapsed - (c.stintStartMs[p] || 0);
+    if(dur > bestDur){ bestDur = dur; bestSlot = slot; }
+  });
+  return bestSlot;
+}
+
+function performCarouselSub(gid, benchPlayer){
+  const nowE = Math.min(elapsed(gid), GAMEMS);
+  const c = syncCarouselClock(gid, nowE);
+  const targetSlot = carSelFieldSlot || getLongestFieldSlot(c, nowE);
+  const outPlayer = c.active[targetSlot];
+  if(!outPlayer || outPlayer === benchPlayer) return;
+
+  // Replace player on field
+  c.active[targetSlot] = benchPlayer;
+  c.stintStartMs[benchPlayer] = nowE;
+
+  // Update bench queue: remove incoming player, append outgoing player to the back of the queue!
+  c.bench = c.bench.filter(p => p !== benchPlayer);
+  c.bench.push(outPlayer);
+  c.stintStartMs[outPlayer] = nowE;
+
+  carSelFieldSlot = null;
+  saveCar();
+}
+
+function fmtShortMinSec(ms){
+  const s = Math.max(0, Math.floor(ms/1000));
+  return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+}
+
+function renderCarouselView(gid, nowE){
+  const c = syncCarouselClock(gid, nowE);
+  const tMins = tourneyMinutesMap(gid);
+  const dueSlot = carSelFieldSlot || getLongestFieldSlot(c, nowE);
+  const duePlayer = c.active[dueSlot];
+  const gkP = c.active.gk;
+  const gkMin = Math.round(((c.gkMs[gkP]||0) + (c.fieldMs[gkP]||0)) / 60000) + (tMins[gkP] || 0);
+
+  const fieldCardsHtml = ["f1","f2","f3","f4"].map(slot => {
+    const p = c.active[slot];
+    const totMin = Math.round(((c.fieldMs[p]||0) + (c.gkMs[p]||0)) / 60000) + (tMins[p] || 0);
+    const isDue = slot === dueSlot;
+    const isSel = carSelFieldSlot === slot;
+    return `
+      <button type="button" class="car-fcard ${isDue?"due":""} ${isSel?"sel":""}" data-car-slot="${slot}">
+        <div>
+          <b>${esc(p)}</b>
+          <span>${isSel ? tr("selectedOut") : isDue ? tr("nextOut") : (LANG==="en" ? "On pitch" : "Auf Feld")}</span>
+        </div>
+        <span class="stint-tag">${totMin} ${tr("minUnit")}</span>
+      </button>
+    `;
+  }).join("");
+
+  const benchCardsHtml = c.bench.map((p, idx) => {
+    const totMin = Math.round(((c.fieldMs[p]||0) + (c.gkMs[p]||0)) / 60000) + (tMins[p] || 0);
+    const isNext = idx === 0;
+    return `
+      <button type="button" class="car-bchip ${isNext?"next-in":""}" data-car-in="${esc(p)}">
+        <b>${isNext ? "▶ " : ""}${esc(p)}</b>
+        <span>${totMin} ${tr("minUnit")}</span>
+      </button>
+    `;
+  }).join("");
+
+  return `
+    <div class="car-wrap">
+      <div class="car-sec-lbl">
+        <span>${tr("onField5")}</span>
+        <span>${tr("subOut")}: <b>${esc(duePlayer)}</b></span>
+      </div>
+      <button type="button" class="car-gk-row ${carSelFieldSlot==="gk"?"sel":""}" data-car-slot="gk">
+        <span>🧤 ${tr("gkLbl")}: <b>${esc(gkP)}</b></span>
+        <small>${gkMin} ${tr("minUnit")}</small>
+      </button>
+      <div class="car-field-grid">${fieldCardsHtml}</div>
+      <div class="car-sec-lbl" style="margin-top:2px">
+        <span>${tr("benchQueue")}</span>
+        <span>${tr("tapSubIn")}</span>
+      </div>
+      <div class="car-bench-grid">${benchCardsHtml}</div>
+    </div>
+  `;
+}
+
+function renderAllBlocksColumns(plan, sp, curBlkIdx, isPreWarning, over){
+  const colsClass = sp.mins.length === 2 ? "blk-cols cols-2" : "blk-cols";
+  const colsHtml = sp.mins.map((m, idx) => {
+    const blk = plan.blocks[idx] || {};
+    const isActive = !over && idx === curBlkIdx;
+    const isNextUp = !over && isPreWarning && idx === curBlkIdx + 1;
+    const isPast = over || idx < curBlkIdx;
+    const cls = isActive ? "active" : (isNextUp ? "next-up" : (isPast ? "past" : ""));
+    const badge = isActive ? tr("nowBadge") : (isNextUp ? tr("readyBadge") : sp.ranges[idx]);
+
+    const gk = blk.gk ? esc(blk.gk) : "–";
+    const out = ["lw","rw","ld","rd"].map(k => blk[k] || "–");
+
+    return `
+      <div class="blk-col ${cls}">
+        <div class="blk-col-head">
+          <b>${tr("block")} ${idx+1} (${m}')</b>
+          <span>${badge}</span>
+        </div>
+        <div class="blk-gk" title="Torwart">🧤 ${gk}</div>
+        <div class="blk-list">
+          ${out.map(n => `<div class="blk-p">${esc(n)}</div>`).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+  return `<div class="${colsClass}">${colsHtml}</div>`;
+}
+
+function buzz(pattern){
+  if(!VIB_ENABLED) return;
+  try{ if(navigator.vibrate) navigator.vibrate(pattern); }catch(err){}
+}
+
+function drawTime(){
+  const v = document.getElementById("tmrVal");
+  if(!v || !cg) return;
+  let e = elapsed(cg.id);
+  const t = TIM[cg.id], over = e>=GAMEMS;
+  let run = !!(t && t.start);
+
+  // Stop timer automatically at 10:00 (600000 ms)
+  const isGameSaved = !!(RES[cg.id] && RES[cg.id].saved);
+  if(over){
+    e = GAMEMS;
+    if(run){
+      t.acc = GAMEMS;
+      t.start = null;
+      run = false;
+      if(!t.buzzed && !editing && !isGameSaved){
+        t.buzzed = true;
+        buzz([700, 200, 700, 200, 700]);
+      } else {
+        t.buzzed = true;
+      }
+      saveTim();
+      releaseWake();
+      renderList();
+    }
+  }
+
+  const plan = getGamePlan(cg.id);
+  const sp = getSplitObj(plan.split);
+  const curBlkIdx = getCurrentBlockIndex(e, sp);
+  const carSched = getCarSched(cg.id);
+  const activeMarks = (tmrMode === "carousel") ? carSched.marks : sp.marks;
+
+  v.textContent = over ? "10:00" : mmss(e);
+
+  const sec = Math.floor(e/1000);
+  const preMark = activeMarks.find(m => PRE_WARN_SEC > 0 && sec >= Math.round(m*60) - PRE_WARN_SEC && sec < Math.round(m*60));
+  const nearMark = activeMarks.find(m => sec >= Math.round(m*60) && sec < Math.round(m*60) + 12);
+
+  document.getElementById("tmrBox").classList.toggle("over", over);
+  document.getElementById("tmrBox").classList.toggle("swap-alert", !over && (!!nearMark || !!preMark));
+
+  if(over){
+    document.getElementById("tmrSub").textContent = tr("timeUp");
+  } else if(nearMark){
+    document.getElementById("tmrSub").textContent = `${tr("subNow")} (${nearMark}:00)!`;
+  } else if(preMark){
+    const rem = preMark*60 - sec;
+    document.getElementById("tmrSub").textContent = `${tr("subSoon")} ${rem}${tr("subSoonEnd")}`;
+  } else {
+    document.getElementById("tmrSub").textContent = (tmrMode === "carousel")
+      ? `${tr("modeRolling")} · ${carSchedLabel(carSched)}`
+      : `${tr("block")} ${curBlkIdx+1} ${tr("blockOf")} ${sp.mins.length} (${sp.ranges[curBlkIdx]})`;
+  }
+
+  document.getElementById("tmrBarFill").style.width = Math.min(e/GAMEMS,1)*100 + "%";
+  const go = document.getElementById("tmrGo");
+  go.textContent = run ? tr("pause") : e ? tr("resume") : tr("start");
+  go.classList.toggle("run", run);
+
+  const rosterEl = document.getElementById("tmrRoster");
+  if(rosterEl){
+    if(tmrMode === "carousel"){
+      rosterEl.innerHTML = renderCarouselView(cg.id, e);
+      rosterEl.querySelectorAll("[data-car-slot]").forEach(btn => {
+        btn.onclick = () => {
+          const sl = btn.dataset.carSlot;
+          carSelFieldSlot = (carSelFieldSlot === sl) ? null : sl;
+          drawTime();
+        };
+      });
+      rosterEl.querySelectorAll("[data-car-in]").forEach(btn => {
+        btn.onclick = () => {
+          performCarouselSub(cg.id, btn.dataset.carIn);
+          drawTime();
+        };
+      });
+    } else {
+      rosterEl.innerHTML = renderAllBlocksColumns(plan, sp, curBlkIdx, !!preMark, over);
+    }
+  }
+
+  if(run && !over && !editing && !isGameSaved){
+    t.preBuzzed = t.preBuzzed || {};
+    t.marksBuzzed = t.marksBuzzed || {};
+    activeMarks.forEach(m=>{
+      const markMs = m*60000;
+      if(PRE_WARN_SEC > 0 && e >= markMs - PRE_WARN_SEC*1000 && e < markMs && !t.preBuzzed[m]){
+        t.preBuzzed[m] = true;
+        saveTim();
+        buzz([450, 150, 450]);
+      }
+      if(e >= markMs && !t.marksBuzzed[m]){
+        t.marksBuzzed[m] = true;
+        saveTim();
+        buzz([500, 150, 500, 150, 500]);
+      }
+    });
+  }
+}
+
+function shortenTeam(name){
+  return name.replace(/^FC\s+/i, "").replace(/\s+Fb\s+Team\s+/i, " ").replace(/\s+(Fa|Fb|F2|ZH)$/i, "");
+}
+
+function drawCounter(){
+  const r = RES[cg.id];
+  const tig = isTig(cg);
+  const sw = tig && nameOf(cg,"b")===TIG;
+  const leftSide = sw ? "b" : "a";
+  const rightSide = sw ? "a" : "b";
+  const needPen = !cg.grp && cur.a === cur.b;
+
+  const sideLabel = s => {
+    const n = labelOf(cg,s);
+    if(nameOf(cg,s)===TIG) return `<b>Panthers</b>`;
+    return esc(shortenTeam(n));
+  };
+
+  const state = editing
+    ? tr("stateSaved")
+    : r ? tr("stateDraft") : tr("stateNew");
+
+  let tmr = "";
+  if(tig){
+    const plan = getGamePlan(cg.id);
+    const sp = getSplitObj(plan.split);
+    const cs = getCarSched(cg.id);
+    const isCarNow = tmrMode === "carousel";
+    const activePillLbl = isCarNow ? carSchedLabel(cs) : splitLabel(sp);
+    const isOverridden = isCarNow ? isGameCarSchedOverridden(cg.id) : (sp.id !== DEFAULT_SPLIT_ID);
+    const scopeTag = isOverridden ? (LANG==="en"?"Match":"Spiel") : (LANG==="en"?"Default":"Standard");
+    const activeMarksNow = isCarNow ? cs.marks : sp.marks;
+    const ticksHtml = activeMarksNow.map(m=>`<span class="tmr-tick" style="left:${m*10}%" data-lbl="${m}:00"></span>`).join("");
+    tmr = `
+    <div class="tmr" id="tmrBox">
+      <div class="tmr-top">
+        <span class="tmrval" id="tmrVal">00:00</span>
+        <div class="tmr-right">
+          <span class="tmrsub" id="tmrSub">${tr("of10")}</span>
+          <button type="button" class="split-pill-tmr" id="tmrOpenPlanBtn" title="Bearbeitungsmodus für dieses Spiel öffnen">${esc(tr("editBtn"))}</button>
+        </div>
+      </div>
+      <div class="tmrbar"><span class="tmrbar-fill" id="tmrBarFill"></span>${ticksHtml}</div>
+      <div class="tmrbtns">
+        <button class="tmrgo" id="tmrGo">${tr("start")}</button>
+        <button class="tmrreset" id="tmrReset">${tr("reset")}</button>
+      </div>
+      <div class="tmr-roster" id="tmrRoster"></div>
+    </div>`;
+  }
+
+  const pen = needPen ? `
+    <div class="penpick">
+      <p>${tr("penPickQ")}</p>
+      <div class="penbtns">${[leftSide,rightSide].map(s=>`<button data-ps="${s}" aria-pressed="${cur.pen===s}">${esc(shortenTeam(labelOf(cg,s)))}</button>`).join("")}</div>
+    </div>` : "";
+
+  document.getElementById("cntBody").innerHTML = `
+    <h2>${tr("gameNr")} ${cg.nr} · ${cg.t}${tr("clockSuffix")}</h2>
+    <p class="modal-sub">${tr("field")} ${cg.f} · ${cg.grp?tr("group")+" "+cg.grp:gameLabel(cg)}</p>
+    ${tmr}
+    <div class="score-card">
+      <div class="cgrid">
+        ${[leftSide,rightSide].map((s,i)=>(i?'<div class="csep">:</div>':'')+`
+          <div class="cteam">
+            <div class="cname" title="${esc(labelOf(cg,s))}">${sideLabel(s)}</div>
+            <div class="cnum">${cur[s]}</div>
+            <div class="score-btns">
+              <button class="plus" data-s="${s}">${tr("plusGoal")}</button>
+              <button class="minus" data-s="${s}" ${cur[s]?"":"disabled"}>−1</button>
+            </div>
+          </div>`).join("")}
+      </div>
+      ${pen}
+      <p class="cstate">${state}</p>
+      <button class="btn-save" id="cntSave" ${needPen&&!cur.pen?"disabled":""}>${tr("saveRes")}</button>
+      ${r ? `<button class="delbtn" id="cntDel">${tr("delRes")}</button>` : ""}
+    </div>
+  `;
+
+  if(tig){
+    drawTime();
+    document.getElementById("tmrOpenPlanBtn").onclick = ()=>{
+      const targetGid = cg.id;
+      cnt.close();
+      openLineup(targetGid, { forceEdit: true, returnToCounter: true });
+    };
+    document.getElementById("tmrGo").onclick = ()=>{
+      let t = TIM[cg.id] || (TIM[cg.id]={acc:0,start:null,buzzed:false,preBuzzed:{},marksBuzzed:{}});
+      if(t.start){
+        t.acc = Math.min(GAMEMS, t.acc + (Date.now()-t.start));
+        t.start = null;
+        releaseWake();
+      } else {
+        if(t.acc >= GAMEMS){
+          t = TIM[cg.id] = {acc:0,start:Date.now(),buzzed:false,preBuzzed:{},marksBuzzed:{}};
+        } else {
+          t.start = Date.now();
+        }
+        requestWake();
+      }
+      saveTim(); drawTime(); renderList();
+    };
+    document.getElementById("tmrReset").onclick = async()=>{
+      if(!elapsed(cg.id) || await ask(tr("askResetTimer"),tr("askResetBtn"))){
+        delete TIM[cg.id]; delete CAR[cg.id]; saveTim(); saveCar(); releaseWake(); drawTime(); renderList();
+      }
+    };
+  }
+
+  cnt.querySelectorAll(".plus,.minus").forEach(b=>b.onclick=()=>{
+    const s = b.dataset.s;
+    cur[s] = Math.max(0, cur[s] + (b.classList.contains("plus")?1:-1));
+    if(cur.a !== cur.b) cur.pen = null;
+    if(!editing){ RES[cg.id] = {a:cur.a, b:cur.b, saved:false}; saveRes(); }
+    drawCounter();
+  });
+
+  cnt.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>{ cur.pen = b.dataset.ps; drawCounter(); });
+
+  document.getElementById("cntSave").onclick = ()=>{
+    RES[cg.id] = {a:cur.a, b:cur.b, saved:true};
+    if(!cg.grp && cur.a===cur.b) RES[cg.id].pen = cur.pen;
+    if(TIM[cg.id]){
+      if(TIM[cg.id].start){
+        TIM[cg.id].acc = Math.min(GAMEMS, TIM[cg.id].acc + (Date.now()-TIM[cg.id].start));
+        TIM[cg.id].start = null;
+        releaseWake();
+      }
+      TIM[cg.id].buzzed = true;
+      saveTim();
+    }
+    saveRes();
+    cnt.close();
+  };
+
+  const d = document.getElementById("cntDel");
+  if(d) d.onclick = async()=>{
+    if(await ask(tr("askDelRes"),tr("askDelBtn"))){
+      delete RES[cg.id]; saveRes(); cnt.close();
+    }
+  };
+}
+
+document.getElementById("cntClose").onclick = ()=>cnt.close();
+cnt.addEventListener("click", e=>{
+  if(e.target===cnt){
+    const running = cg && TIM[cg.id] && TIM[cg.id].start;
+    if(!running) cnt.close();
+  }
+});
+cnt.addEventListener("close", ()=>{ clearInterval(cntTimer); renderList(); });
+
+function formatCountdown(diffMs){
+  const totSec = Math.max(0, Math.ceil(diffMs / 1000));
+  const hrs = Math.floor(totSec / 3600);
+  const mins = Math.floor((totSec % 3600) / 60);
+  const secs = totSec % 60;
+  if(hrs > 0){
+    return {
+      main: `${hrs}h ${String(mins).padStart(2,"0")}m`,
+      sub: LANG === "en" ? "hours / min" : "Std / Min"
+    };
+  }
+  return {
+    main: `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`,
+    sub: LANG === "en" ? "min : sec" : "Min : Sek"
+  };
+}
+
+function renderNextCountdown(){
+  const box = document.getElementById("nextCountdown");
+  if(!box) return;
+  if(tab==="more"){ box.innerHTML=""; return; }
+  const tg = tigGames();
+  const now = new Date();
+  const tourneyDay = new Date(2026, 10, 28);
+  const isSameDay = now.toDateString() === tourneyDay.toDateString();
+
+  // Find currently running or next upcoming team game
+  let liveGame = null;
+  let nextGame = null;
+
+  for(const g of tg){
+    const r = RES[g.id];
+    const isSaved = !!(r && r.saved);
+    const start = toDate(g.t);
+    const end = new Date(start.getTime() + GAMEMS);
+    if(isSameDay && !isSaved && now >= start && now < end){
+      liveGame = g;
+      break;
+    }
+    if(!isSaved && (!isSameDay || start > now)){
+      nextGame = g;
+      break;
+    }
+  }
+
+  if(liveGame){
+    const sw = isTigSecond(liveGame);
+    const opp = sw ? labelOf(liveGame, "a") : labelOf(liveGame, "b");
+    const remMs = Math.max(0, toDate(liveGame.t).getTime() + GAMEMS - now.getTime());
+    const cd = formatCountdown(remMs);
+    box.innerHTML = `
+      <button type="button" class="next-cd glass live-now" data-cd-gid="${liveGame.id}">
+        <div class="next-cd-left">
+          <div class="next-cd-kicker">🔴 ${esc(tr("cdLiveNow"))} · ${tr("field")} ${liveGame.f}</div>
+          <div class="next-cd-opp">${esc(gameLabel(liveGame))} <span>vs.</span> ${esc(opp)}</div>
+        </div>
+        <div class="next-cd-pill">${cd.main}<small>${LANG==="en"?"left":"Restzeit"}</small></div>
+      </button>`;
+    box.querySelector("[data-cd-gid]").onclick = ()=>openCounter(liveGame.id);
+    return;
+  }
+
+  if(nextGame){
+    const sw = isTigSecond(nextGame);
+    const opp = sw ? labelOf(nextGame, "a") : labelOf(nextGame, "b");
+    const start = toDate(nextGame.t);
+    const diffMs = start.getTime() - now.getTime();
+    const isSoon = diffMs > 0 && diffMs <= 5 * 60000;
+    const cd = diffMs > 0 ? formatCountdown(diffMs) : { main: nextGame.t, sub: tr("cdStartsAt") };
+    const kicker = isSoon ? `⚡ ${tr("cdReadySoon")}` : `⏳ ${tr("cdNextIn")}`;
+    box.innerHTML = `
+      <button type="button" class="next-cd glass ${isSoon?"soon":""}" data-cd-gid="${nextGame.id}">
+        <div class="next-cd-left">
+          <div class="next-cd-kicker">${esc(kicker)}</div>
+          <div class="next-cd-opp">${nextGame.t}${tr("clockSuffix")} · ${tr("field")} ${nextGame.f} <span>vs.</span> ${esc(opp)}</div>
+        </div>
+        <div class="next-cd-pill">${cd.main}<small>${esc(cd.sub)}</small></div>
+      </button>`;
+    box.querySelector("[data-cd-gid]").onclick = ()=>openCounter(nextGame.id);
+    return;
+  }
+
+  box.innerHTML = "";
+}
+
+setInterval(()=>{
+  document.querySelectorAll("[data-tm]").forEach(e=>e.textContent=shortT(elapsed(e.dataset.tm)));
+  renderNextCountdown();
+},1000);
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; renderList(); });
+
+/* =========================================================
+   HALLENPLAN
+   ========================================================= */
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs={},parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+const map=document.getElementById("map");
+el("rect",{x:10,y:10,width:980,height:620,rx:20,class:"hallwall"},map);
+el("text",{id:"svgHallTxt",x:500,y:50,"text-anchor":"middle",class:"zonetxt"},map,"Turnhalle Gramatt");
+el("rect",{x:30,y:560,width:940,height:52,rx:12,class:"zone"},map);
+el("text",{id:"svgTribTxt",x:500,y:595,"text-anchor":"middle",class:"zonetxt"},map,"Zuschauertribüne");
+const leit=el("g",{class:"leit"},map);
+el("rect",{x:430,y:490,width:140,height:52,rx:10},leit);
+el("text",{id:"svgJuryTxt",x:500,y:524,"text-anchor":"middle"},leit,"Jury");
+[[1,50],[2,520]].forEach(([n,x])=>{
+  const g=el("g",{},map),y=75,w=430,h=400;
+  el("rect",{class:"court",x,y,width:w,height:h,rx:12},g);
+  el("rect",{class:"courtl",x:x+14,y:y+14,width:w-28,height:h-28,rx:6},g);
+  el("line",{x1:x+14,y1:y+h/2,x2:x+w-14,y2:y+h/2,stroke:"#fff","stroke-width":4},g);
+  el("circle",{cx:x+w/2,cy:y+h/2,r:46,fill:"none",stroke:"#fff","stroke-width":4},g);
+  el("rect",{x:x+w/2-45,y:y+4,width:90,height:12,rx:4,fill:"#1c2b3a"},g);
+  el("rect",{x:x+w/2-45,y:y+h-16,width:90,height:12,rx:4,fill:"#1c2b3a"},g);
+  const num=el("g",{class:"num"},g);
+  el("circle",{cx:x+36,cy:y+38,r:22},num);
+  el("text",{x:x+36,y:y+47,"text-anchor":"middle"},num,n);
+  el("text",{id:"svgField"+n,class:"fmt",x:x+w/2,y:y+h/2-55,"text-anchor":"middle"},g,`Feld ${n}`);
+});
+const mapdlg=document.getElementById("mapdlg");
+
+document.getElementById("mapClose").onclick=()=>mapdlg.close();
+mapdlg.addEventListener("click",e=>{if(e.target===mapdlg)mapdlg.close()});
+
+/* =========================================================
+   BILD-EXPORT & WEB SHARE (WHATSAPP)
+   ========================================================= */
+const exp=document.getElementById("exp");
+function openParentsShare(){
+  document.getElementById("expBody").innerHTML=`<h2>${tr("shareTitle")}</h2><p class="modal-sub">FC Thalwil Panthers · Philippe Beuchat Cup</p><div id="expOut"></div>`;
+  exp.showModal();
+  makeImage();
+};
+document.getElementById("expClose").onclick=()=>exp.close();
+exp.addEventListener("click",e=>{if(e.target===exp)exp.close()});
+
+const IC={
+  bgTop:"#e6efe9", bgBot:"#dce6ee", ink:"#12221c", inkSoft:"#1d352c",
+  muted:"#566861", card:"rgba(255,255,255,0.92)", cardBorder:"rgba(255,255,255,0.95)",
+  g1:"#1f804a", g1Soft:"rgba(31,128,74,0.13)",
+  g2:"#2f6fd1", g2Soft:"rgba(47,111,209,0.13)",
+  marker:"#f5d128", markerInk:"#2b2300",
+  win:"#1c7d47", winSoft:"rgba(28,125,71,0.14)",
+  draw:"#4a5c55", drawSoft:"rgba(74,92,85,0.12)",
+  loss:"#d93b2f", lossSoft:"rgba(217,59,47,0.12)",
+  none:"#9aa8a2"
+};
+const CF='"Barlow Condensed","Arial Narrow",sans-serif',BF='"Plus Jakarta Sans",system-ui,sans-serif';
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function fit(x,txt,max,size,weight,fam){let s=size;for(;s>=Math.round(size*.70);s--){x.font=`${weight} ${s}px ${fam}`;if(x.measureText(txt).width<=max)return txt}let t=txt;while(t.length>3&&x.measureText(t+"…").width>max)t=t.slice(0,-1);return t+"…"}
+
+function tigStats(){
+  const s={sp:0,w:0,d:0,l:0,gf:0,ga:0};
+  tigGames().forEach(g=>{
+    const r=RES[g.id]; if(!r||!r.saved) return;
+    const sw=nameOf(g,"b")===TIG, f=sw?r.b:r.a, a=sw?r.a:r.b;
+    s.sp++; s.gf+=f; s.ga+=a;
+    if(!g.grp && r.pen){
+      const tigWon = (sw && r.pen==="b") || (!sw && r.pen==="a");
+      tigWon ? s.w++ : s.l++;
+    } else {
+      f>a ? s.w++ : f<a ? s.l++ : s.d++;
+    }
+  });
+  return s;
+}
+
+function drawImage(){
+  const tg=tigGames(), tf=tigFinal(), s=tigStats();
+  const finGame = tg.find(g=>!g.grp);
+  const finRes = finGame ? RES[finGame.id] : null;
+  const finDone = finRes && finRes.saved;
+  let finalRank = null;
+  if(finDone && finGame){
+    const w = winnerSide(finGame);
+    const sw = nameOf(finGame,"b")===TIG;
+    const tigWon = (sw && w==="b") || (!sw && w==="a");
+    finalRank = tigWon ? finGame.place : finGame.place + 1;
+  }
+
+  const W=1080, CH=156, GAP=20;
+  const H = 370 + tg.length*(CH+GAP) + 74 + 340;
+  const c=document.createElement("canvas"); c.width=W; c.height=H;
+  const x=c.getContext("2d");
+
+  // Soft modern gradient background + subtle decorative circles
+  const bgGrad = x.createLinearGradient(0,0,W,H);
+  bgGrad.addColorStop(0, IC.bgTop);
+  bgGrad.addColorStop(1, IC.bgBot);
+  x.fillStyle = bgGrad;
+  x.fillRect(0,0,W,H);
+
+  x.save();
+  x.fillStyle = "rgba(31,128,74,0.06)";
+  x.beginPath(); x.arc(W-80, 440, 260, 0, Math.PI*2); x.fill();
+  x.beginPath(); x.arc(100, H-220, 240, 0, Math.PI*2); x.fill();
+  x.restore();
+
+  // Hero Header Card (Rounded floating dark green card)
+  const hx=48, hy=44, hw=W-96, hh=290;
+  x.save();
+  x.shadowColor = "rgba(18,34,28,0.16)";
+  x.shadowBlur = 32;
+  x.shadowOffsetY = 12;
+  const hGrad = x.createLinearGradient(hx, hy, hx+hw, hy+hh);
+  hGrad.addColorStop(0, "#13261f");
+  hGrad.addColorStop(1, "#1e3d31");
+  x.fillStyle = hGrad;
+  rr(x, hx, hy, hw, hh, 34);
+  x.fill();
+  x.restore();
+
+  // Subtle gold accent strip inside header bottom
+  x.save();
+  rr(x, hx, hy, hw, hh, 34);
+  x.clip();
+  x.fillStyle = IC.marker;
+  x.fillRect(hx, hy+hh-10, hw, 10);
+  // Decorative pitch circle watermark on right of header
+  x.strokeStyle = "rgba(255,255,255,0.06)";
+  x.lineWidth = 6;
+  x.beginPath(); x.arc(hx+hw-110, hy+hh/2, 130, 0, Math.PI*2); x.stroke();
+  x.restore();
+
+  // Top Pill inside Header
+  const tagTxt = "PHILIPPE BEUCHAT CUP 2026 · JUNIOREN F3";
+  x.font = `700 20px ${BF}`;
+  const tagW = x.measureText(tagTxt).width + 32;
+  x.fillStyle = "rgba(255,255,255,0.12)";
+  rr(x, hx+40, hy+34, tagW, 38, 999);
+  x.fill();
+  x.fillStyle = IC.marker;
+  x.fillText(tagTxt, hx+56, hy+60);
+
+  // Team Name
+  x.fillStyle = "#ffffff";
+  x.fillText(fit(x, "FC Thalwil Panthers", hw-290, 82, 800, CF), hx+40, hy+152);
+
+  // Venue & Date line
+  x.fillStyle = "#b7cbc3";
+  x.font = `500 25px ${BF}`;
+  x.fillText("Samstag, 28. Nov 2026 · Turnhalle Gramatt", hx+40, hy+202);
+
+  // Bottom Status Line in Header
+  x.fillStyle = "#e3efe9";
+  x.font = `600 25px ${BF}`;
+  const statusLine = LANG==="en"
+    ? (finalRank ? `🏆 Final Rank ${finalRank} of 8 Teams` : `Group B · Current Rank ${tf.rank}${tf.resolved ? " (confirmed)" : " (provisional)"}`)
+    : (finalRank ? `🏆 Schlussrang ${finalRank} von 8 Teams` : `Gruppe B · Aktuell Rang ${tf.rank}${tf.resolved ? " (definitiv)" : " (provisorisch)"}`);
+  x.fillText(statusLine, hx+40, hy+246);
+
+  // Right Rank / Trophy Badge in Header
+  const bxW = 190, bxH = 164, bxX = hx+hw-bxW-36, bxY = hy+62;
+  x.fillStyle = finalRank && finalRank <= 3 ? IC.marker : "rgba(255,255,255,0.10)";
+  rr(x, bxX, bxY, bxW, bxH, 26);
+  x.fill();
+  x.textAlign = "center";
+  x.fillStyle = finalRank && finalRank <= 3 ? IC.markerInk : "#a8beb5";
+  x.font = `700 20px ${BF}`;
+  x.fillText(LANG==="en" ? (finalRank ? "FINAL RANK" : "GROUP B") : (finalRank ? "SCHLUSSRANG" : "GRUPPE B"), bxX+bxW/2, bxY+42);
+  x.fillStyle = finalRank && finalRank <= 3 ? IC.markerInk : "#ffffff";
+  x.font = `800 76px ${CF}`;
+  x.fillText(`${finalRank || tf.rank}.`, bxX+bxW/2, bxY+118);
+  x.fillStyle = finalRank && finalRank <= 3 ? IC.markerInk : IC.marker;
+  x.font = `700 19px ${BF}`;
+  x.fillText(LANG==="en" ? (finalRank ? (finalRank<=3 ? "PODIUM! 🏆" : "PLACE") : (tf.resolved ? "CONFIRMED" : "PROV.")) : (finalRank ? (finalRank<=3 ? "PODEST! 🏆" : "PLATZ") : (tf.resolved ? "DEFINITIV" : "PROV.")), bxX+bxW/2, bxY+148);
+  x.textAlign = "left";
+
+  // Games List
+  let y = 374;
+  tg.forEach(g=>{
+    if(!g.grp){
+      // Divider pill for Final Round
+      const divTxt = `FINALRUNDE · ${tf.resolved ? "DEFINITIV" : "PROVISORISCH"}`;
+      x.font = `700 21px ${BF}`;
+      const dw = x.measureText(divTxt).width + 36;
+      x.fillStyle = "rgba(18,34,28,0.08)";
+      rr(x, (W-dw)/2, y+6, dw, 38, 999);
+      x.fill();
+      x.fillStyle = IC.muted;
+      x.textAlign = "center";
+      x.fillText(divTxt, W/2, y+32);
+      x.textAlign = "left";
+      y += 66;
+    }
+
+    const sw = nameOf(g,"b")===TIG;
+    const r = RES[g.id];
+    const isSaved = r && r.saved;
+    const fGoals = r ? (sw ? r.b : r.a) : null;
+    const aGoals = r ? (sw ? r.a : r.b) : null;
+
+    // Outcome determination
+    let outcome = "open"; // open | live | win | draw | loss
+    if(r && !isSaved) outcome = "live";
+    else if(isSaved){
+      if(!g.grp && r.pen){
+        const tigWon = (sw && r.pen==="b") || (!sw && r.pen==="a");
+        outcome = tigWon ? "win" : "loss";
+      } else {
+        outcome = fGoals > aGoals ? "win" : fGoals < aGoals ? "loss" : "draw";
+      }
+    }
+
+    // Card Background with soft shadow
+    x.save();
+    x.shadowColor = "rgba(18,34,28,0.06)";
+    x.shadowBlur = 20;
+    x.shadowOffsetY = 6;
+    x.fillStyle = IC.card;
+    rr(x, 48, y, W-96, CH, 26);
+    x.fill();
+    x.restore();
+
+    // Left colored accent bar by outcome
+    const barCol = outcome==="win" ? IC.win : outcome==="loss" ? IC.loss : outcome==="live" ? IC.loss : outcome==="draw" ? IC.draw : "rgba(18,34,28,0.12)";
+    x.save();
+    rr(x, 48, y, W-96, CH, 26);
+    x.clip();
+    x.fillStyle = barCol;
+    x.fillRect(48, y, 10, CH);
+    x.restore();
+
+    // Time Block
+    x.fillStyle = IC.ink;
+    x.font = `800 52px ${CF}`;
+    x.fillText(g.t, 84, y+76);
+    x.fillStyle = IC.muted;
+    x.font = `600 20px ${BF}`;
+    x.fillText(g.grp ? `Spiel ${g.nr}` : `Nr. ${g.nr}`, 86, y+112);
+
+    // Field & Phase Pill
+    const px = 232, py = y+24;
+    const pTxt = `Feld ${g.f} · ${g.grp ? "Gruppe B" : g.label}`;
+    x.font = `700 22px ${BF}`;
+    const pw = x.measureText(pTxt).width + 28;
+    x.fillStyle = g.f===1 ? IC.g1Soft : IC.g2Soft;
+    rr(x, px, py, pw, 36, 999);
+    x.fill();
+    x.fillStyle = g.f===1 ? IC.g1 : IC.g2;
+    x.fillText(pTxt, px+14, py+25);
+
+    // Home/Away subtle hint
+    const roleTxt = LANG==="en" ? (sw ? "Away" : "Home · Kick-off") : (sw ? "Auswärts" : "Heim · Anstoss");
+    x.fillStyle = IC.muted;
+    x.font = `600 20px ${BF}`;
+    x.fillText(roleTxt, px + pw + 14, py+25);
+
+    // Opponent Name
+    const oppName = sw ? labelOf(g,"a") : labelOf(g,"b");
+    x.fillStyle = IC.ink;
+    x.fillText(fit(x, `vs. ${oppName}`, 520, 35, 700, BF), px, y+114);
+
+    // Score Pill on Right
+    const spW = 196, spH = 104, spX = W-48-spW-24, spY = y+(CH-spH)/2;
+    const spBg = outcome==="win" ? IC.winSoft : outcome==="loss" ? IC.lossSoft : outcome==="live" ? IC.lossSoft : outcome==="draw" ? IC.drawSoft : "rgba(18,34,28,0.05)";
+    const spCol = outcome==="win" ? IC.win : outcome==="loss" ? IC.loss : outcome==="live" ? IC.loss : outcome==="draw" ? IC.ink : IC.none;
+    x.fillStyle = spBg;
+    rr(x, spX, spY, spW, spH, 22);
+    x.fill();
+
+    const scoreTxt = r ? `${fGoals} : ${aGoals}` : "– : –";
+    const subTxt = LANG==="en"
+      ? (outcome==="live" ? "LIVE" : (isSaved && r.pen ? "on pens" : (outcome==="win" ? "WIN" : outcome==="draw" ? "DRAW" : outcome==="loss" ? "LOSS" : "OPEN")))
+      : (outcome==="live" ? "LIVE" : (isSaved && r.pen ? "n. Penalty" : (outcome==="win" ? "SIEG" : outcome==="draw" ? "REMIS" : outcome==="loss" ? "NIEDERL." : "OFFEN")));
+
+    x.textAlign = "center";
+    x.fillStyle = spCol;
+    x.font = `800 62px ${CF}`;
+    x.fillText(scoreTxt, spX+spW/2, spY+64);
+    x.font = `700 18px ${BF}`;
+    x.fillText(subTxt, spX+spW/2, spY+90);
+    x.textAlign = "left";
+
+    y += CH + GAP;
+  });
+
+  // Summary Section
+  y += 14;
+  x.fillStyle = IC.ink;
+  x.font = `800 38px ${CF}`;
+  x.fillText(LANG==="en" ? "TOURNAMENT SUMMARY" : "TURNIER-BILANZ", 52, y+34);
+
+  const d = s.gf - s.ga;
+  x.textAlign = "right";
+  x.fillStyle = IC.muted;
+  x.font = `600 23px ${BF}`;
+  x.fillText(LANG==="en" ? (s.sp ? `${s.sp} of ${tg.length} matches played · GD ${d>0?"+"+d:d}` : "No results saved yet") : (s.sp ? `${s.sp} von ${tg.length} Spielen gespielt · TD ${d>0?"+"+d:d}` : "Noch keine Resultate gespeichert"), W-52, y+34);
+  x.textAlign = "left";
+
+  const tiles = [
+    ["SIEGE", s.w, IC.win, IC.winSoft],
+    ["UNENTSCH.", s.d, IC.ink, "rgba(255,255,255,0.88)"],
+    ["NIEDERL.", s.l, IC.loss, s.l>0 ? IC.lossSoft : "rgba(255,255,255,0.88)"],
+    ["TORE", `${s.gf}:${s.ga}`, IC.ink, "rgba(255,255,255,0.88)"]
+  ];
+  const tw = (W - 96 - 48) / 4;
+  tiles.forEach(([lbl, val, col, bg], i)=>{
+    const tx = 48 + i*(tw+16), ty = y+54;
+    x.save();
+    x.shadowColor = "rgba(18,34,28,0.05)";
+    x.shadowBlur = 16;
+    x.shadowOffsetY = 4;
+    x.fillStyle = bg;
+    rr(x, tx, ty, tw, 148, 24);
+    x.fill();
+    x.restore();
+
+    x.textAlign = "center";
+    x.fillStyle = col;
+    x.font = `800 ${i===3?58:72}px ${CF}`;
+    x.fillText(String(val), tx+tw/2, ty+92);
+    x.fillStyle = IC.muted;
+    x.font = `700 19px ${BF}`;
+    x.fillText(lbl, tx+tw/2, ty+128);
+  });
+
+  // Clean Footer
+  x.textAlign = "center";
+  x.fillStyle = IC.muted;
+  x.font = `600 22px ${BF}`;
+  x.fillText("FC Thalwil Panthers · Junioren F3 · Mettmenstetten", W/2, y+254);
+  x.textAlign = "left";
+
+  return c;
+}
+
+async function makeImage(){
+  const out = document.getElementById("expOut");
+  out.innerHTML = `<p class="expmsg">${tr("creatingImg")}</p>`;
+  try{await Promise.all([document.fonts.load(`800 60px "Barlow Condensed"`),document.fonts.load(`700 30px "Plus Jakarta Sans"`)])}catch(e){}
+  const c = drawImage(), url = c.toDataURL("image/png"), blob = await new Promise(r=>c.toBlob(r,"image/png"));
+  const file = new File([blob], "panthers-beuchat-cup.png", {type:"image/png"});
+  const canShare = navigator.canShare && navigator.canShare({files:[file]});
+
+  out.innerHTML = `
+    <img class="exppre" src="${url}" alt="Resultate Panthers">
+    <div style="display:grid;gap:8px">
+      <button class="btn-save" id="shareNowBtn">${canShare ? tr("shareImgBtn") : tr("dlImgBtn")}</button>
+      <button class="btn-clear" id="copyTxtBtn" style="padding:11px;font-weight:700;color:var(--ink)">${tr("copyWaBtn")}</button>
+    </div>
+    <p class="expmsg" id="expMsg">${tr("shareTip")}</p>
+  `;
+
+  document.getElementById("shareNowBtn").onclick = async()=>{
+    if(canShare){
+      try{ await navigator.share({files:[file], title:"FC Thalwil Panthers · Beuchat Cup"}); return; }catch(e){}
+    }
+    const a = document.createElement("a");
+    a.href = url; a.download = "panthers-beuchat-cup.png"; a.click();
+  };
+
+  document.getElementById("copyTxtBtn").onclick = async()=>{
+    const tg = tigGames(), tf = tigFinal();
+    const lines = [
+      `⚽ *FC Thalwil Panthers* – Philippe Beuchat Cup`,
+      `📍 Turnhalle Gramatt · Gruppe B (Rang ${tf.rank}${tf.resolved?"":" prov."})`,
+      ``
+    ];
+    tg.forEach(g=>{
+      if(!g.grp) lines.push(`*Finalrunde:*`);
+      const sw = nameOf(g,"b")===TIG, r = RES[g.id];
+      const opp = sw ? labelOf(g,"a") : labelOf(g,"b");
+      const sc = r ? (sw ? `*${r.b}:${r.a}*` : `*${r.a}:${r.b}*`) + (r.saved ? "" : " (live)") : "offen";
+      lines.push(`• ${g.t} Uhr (Feld ${g.f}) vs. ${opp} → ${sc}`);
+    });
+    const txt = lines.join("\n");
+    try{
+      await navigator.clipboard.writeText(txt);
+      document.getElementById("expMsg").textContent = tr("copiedWa");
+    }catch(e){
+      document.getElementById("expMsg").textContent = tr("copyErr");
+    }
+  };
+}
+
+/* =========================================================
+   COACH-REPORT: ALLE FAKTEN, RESULTATE & EINSATZZEITEN
+   ========================================================= */
+function computePlayerReport(){
+  const tg = tigGames();
+  const data = {};
+  SQUAD.forEach(p => {
+    data[p] = { name: p, totalMin: 0, gkMin: 0, fieldMin: 0, gamesPlayed: 0, perGame: {} };
+  });
+
+  tg.forEach(g => {
+    const c = CAR[g.id];
+    SQUAD.forEach(p => data[p].perGame[g.id] = { min: 0, gk: false });
+
+    if(c && (c.lastTickMs || 0) > 0){
+      SQUAD.forEach(p => {
+        const fMin = Math.round((c.fieldMs && c.fieldMs[p] || 0) / 60000);
+        const gMin = Math.round((c.gkMs && c.gkMs[p] || 0) / 60000);
+        const tot = fMin + gMin;
+        data[p].fieldMin += fMin;
+        data[p].gkMin += gMin;
+        data[p].totalMin += tot;
+        data[p].perGame[g.id] = { min: tot, gk: gMin > 0 };
+        if(tot > 0) data[p].gamesPlayed++;
+      });
+      return;
+    }
+
+    const plan = getGamePlan(g.id);
+    const sp = getSplitObj(plan.split);
+    const playedInGame = new Set();
+
+    plan.blocks.forEach((blk, bIdx) => {
+      const dur = sp.mins[bIdx] || 0;
+      if(!blk) return;
+      Object.entries(blk).forEach(([slotId, p]) => {
+        if(!data[p]) return;
+        data[p].totalMin += dur;
+        data[p].perGame[g.id].min += dur;
+        if(slotId === "gk"){
+          data[p].gkMin += dur;
+          data[p].perGame[g.id].gk = true;
+        } else {
+          data[p].fieldMin += dur;
+        }
+        playedInGame.add(p);
+      });
+    });
+
+    playedInGame.forEach(p => { data[p].gamesPlayed++; });
+  });
+
+  return Object.values(data).sort((a,b) => (b.totalMin - a.totalMin) || a.name.localeCompare(b.name));
+}
+
+function drawCoachReportImage(){
+  const tg = tigGames(), tf = tigFinal(), s = tigStats();
+  const groupGames = tg.filter(g => !!g.grp);
+  const finalGames = tg.filter(g => !g.grp);
+  const players = computePlayerReport();
+  const tblA = groupTable("B");
+
+  // Determine final rank if final game saved
+  const finGame = finalGames[0];
+  const finRes = finGame ? RES[finGame.id] : null;
+  const finDone = finRes && finRes.saved;
+  let finalRank = null;
+  if(finDone && finGame){
+    const w = winnerSide(finGame);
+    const sw = nameOf(finGame,"b")===TIG;
+    const tigWon = (sw && w==="b") || (!sw && w==="a");
+    finalRank = tigWon ? finGame.place : finGame.place + 1;
+  }
+
+  const W = 1080;
+  // Chronological Sections height calculation:
+  // Header: 260
+  // 1. Vorrunde (3 games): 68 + groupGames.length * 80
+  // 2. Tabelle Gruppe A: 72 + 46 + 4 * 52
+  // 3. Finalrunde (1 game): 72 + finalGames.length * 80
+  // 4. Einsatzzeiten pro Spieler: 76 + 50 + players.length * 60
+  // Footer: 90
+  const H = 260
+    + (68 + groupGames.length*92)
+    + (72 + 46 + 4*52)
+    + (72 + finalGames.length*92)
+    + (76 + 50 + players.length*60)
+    + 100;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+
+  x.fillStyle = "#eef3f0";
+  x.fillRect(0,0,W,H);
+
+  // Header Banner
+  x.fillStyle = "#13261f";
+  x.fillRect(0,0,W,230);
+  x.fillStyle = IC.marker;
+  x.fillRect(0,220,W,10);
+
+  x.fillStyle = IC.marker;
+  x.font = `700 21px ${BF}`;
+  x.fillText(LANG==="en" ? "COACH EVALUATION & TOURNAMENT LOG" : "COACH-AUSWERTUNG & TURNIERPROTOKOLL", 56, 58);
+
+  x.fillStyle = "#ffffff";
+  x.font = `800 68px ${CF}`;
+  x.fillText("FC Thalwil Panthers · Philippe Beuchat Cup", 56, 128);
+
+  x.fillStyle = "#bfd1c9";
+  x.font = `500 24px ${BF}`;
+  const subHead = finalRank
+    ? `Sa, 28. Nov 2026 · Schlussrang ${finalRank}. von 8 · Bilanz ${s.w}S / ${s.d}U / ${s.l}N · Tore ${s.gf}:${s.ga}`
+    : `Sa, 28. Nov 2026 · Gruppe B Rang ${tf.rank} · Bilanz ${s.w}S / ${s.d}U / ${s.l}N · Tore ${s.gf}:${s.ga}`;
+  x.fillText(subHead, 56, 178);
+
+  let y = 265;
+
+  function drawGameRow(g){
+    const sw = nameOf(g,"b")===TIG, r = RES[g.id];
+    const opp = sw ? labelOf(g,"a") : labelOf(g,"b");
+    const fG = r ? (sw ? r.b : r.a) : null;
+    const aG = r ? (sw ? r.a : r.b) : null;
+    const plan = getGamePlan(g.id);
+    const sp = getSplitObj(plan.split);
+
+    x.fillStyle = "#ffffff";
+    rr(x, 56, y, W-112, 82, 18);
+    x.fill();
+
+    // Left: Time
+    x.fillStyle = IC.ink;
+    x.font = `800 38px ${CF}`;
+    x.fillText(g.t, 80, y+53);
+
+    // Middle: 2 clean stacked lines (Top: Field & Phase pill, Bottom: Opponent name)
+    const mx = 175;
+    const metaTxt = `Feld ${g.f} · ${g.grp ? "Gruppe B · Spiel " + g.nr : g.label}`;
+    x.fillStyle = IC.muted;
+    x.font = `600 18px ${BF}`;
+    x.fillText(metaTxt, mx, y+31);
+
+    x.fillStyle = IC.ink;
+    x.fillText(fit(x, `vs. ${opp}`, 530, 24, 700, BF), mx, y+63);
+
+    // Right: Shift rhythm badge + Score cleanly separated
+    x.textAlign = "right";
+    x.fillStyle = "#1e7e48";
+    x.font = `700 17px ${BF}`;
+    x.fillText(`⏱ ${sp.label}`, W-205, y+47);
+
+    const scTxt = r ? `${fG} : ${aG}${r.pen ? " n.P." : ""}` : "– : –";
+    x.fillStyle = r && r.saved ? IC.ink : IC.muted;
+    x.font = `800 40px ${CF}`;
+    x.fillText(scTxt, W-80, y+54);
+    x.textAlign = "left";
+
+    y += 92;
+  }
+
+  // 1. HAUPTRUNDE (GRUPPE A)
+  x.fillStyle = IC.ink;
+  x.font = `800 36px ${CF}`;
+  x.fillText("1. HAUPTRUNDE · GRUPPE B", 56, y+30);
+  y += 48;
+  groupGames.forEach(drawGameRow);
+
+  y += 22;
+
+  // 2. ABSCHLUSSTABELLE GRUPPE A
+  x.fillStyle = IC.ink;
+  x.font = `800 36px ${CF}`;
+  x.fillText("2. TABELLE GRUPPE B", 56, y+30);
+  y += 48;
+
+  x.fillStyle = "#ffffff";
+  rr(x, 56, y, W-112, 46 + tblA.rows.length*52, 20);
+  x.fill();
+
+  x.fillStyle = IC.muted;
+  x.font = `700 19px ${BF}`;
+  x.fillText("RANG / TEAM", 84, y+30);
+  x.textAlign = "center";
+  ["SP","S","U","N","TORE","TD","PKT"].forEach((colH, idx) => {
+    x.fillText(colH, 620 + idx*62, y+30);
+  });
+  x.textAlign = "left";
+  y += 44;
+
+  tblA.rows.forEach((row, i) => {
+    const isMe = row.n === TIG;
+    if(isMe){
+      x.fillStyle = "rgba(245,209,40,0.28)";
+      x.fillRect(64, y+2, W-128, 46);
+    }
+    x.fillStyle = IC.ink;
+    x.font = `${isMe?"800":"600"} 22px ${BF}`;
+    x.fillText(`${i+1}.  ${fit(x, row.n, 480, 22, isMe?700:500, BF)}`, 84, y+33);
+
+    const d = row.gf - row.ga;
+    const vals = [row.sp, row.w, row.d, row.l, `${row.gf}:${row.ga}`, d>0?"+"+d:d, row.pts];
+    x.textAlign = "center";
+    vals.forEach((v, idx) => {
+      x.font = idx===6 ? `800 28px ${CF}` : `600 21px ${BF}`;
+      x.fillText(String(v), 620 + idx*62, y+33);
+    });
+    x.textAlign = "left";
+    y += 52;
+  });
+
+  y += 24;
+
+  // 3. FINALRUNDE
+  x.fillStyle = IC.ink;
+  x.font = `800 36px ${CF}`;
+  const finSub = finalRank ? ` · SCHLUSSRANG ${finalRank}.` : ` · ${tf.resolved ? "DEFINITIV" : "PROVISORISCH"}`;
+  x.fillText(`3. FINALRUNDE${finSub}`, 56, y+30);
+  y += 48;
+  finalGames.forEach(drawGameRow);
+
+  y += 26;
+
+  // 4. EINSATZZEITEN PRO SPIELER
+  x.fillStyle = IC.ink;
+  x.font = `800 36px ${CF}`;
+  x.fillText(LANG==="en" ? "4. PLAYING TIME PER PLAYER (MINUTES)" : "4. EINSATZZEITEN PRO SPIELER (MINUTEN)", 56, y+30);
+  y += 48;
+
+  x.fillStyle = "#ffffff";
+  rr(x, 56, y, W-112, 50 + players.length*60, 22);
+  x.fill();
+
+  // Table Header
+  x.fillStyle = IC.muted;
+  x.font = `700 18px ${BF}`;
+  x.fillText(LANG==="en" ? "PLAYER" : "SPIELER", 84, y+32);
+  x.textAlign = "center";
+  tg.forEach((g, i) => {
+    x.fillText(g.t, 330 + i*105, y+32);
+  });
+  x.fillText(LANG==="en" ? "FIELD" : "FELD", 770, y+32);
+  x.fillText(LANG==="en" ? "GK" : "TOR", 865, y+32);
+  x.fillText("TOTAL", 965, y+32);
+  x.textAlign = "left";
+  y += 48;
+
+  const maxMin = Math.max(...players.map(p=>p.totalMin), 1);
+
+  players.forEach((p, idx) => {
+    if(idx % 2 === 1){
+      x.fillStyle = "rgba(18,34,28,0.03)";
+      x.fillRect(64, y, W-128, 58);
+    }
+
+    // Player Name
+    x.fillStyle = IC.ink;
+    x.font = `700 24px ${BF}`;
+    x.fillText(p.name, 84, y+38);
+
+    // Per-game minutes
+    x.textAlign = "center";
+    tg.forEach((g, gi) => {
+      const pg = p.perGame[g.id];
+      const cx = 330 + gi*105;
+      if(pg && pg.min > 0){
+        x.fillStyle = pg.gk ? "rgba(245,209,40,0.38)" : "rgba(31,128,74,0.12)";
+        rr(x, cx-36, y+11, 72, 36, 10);
+        x.fill();
+        x.fillStyle = IC.ink;
+        x.font = `700 20px ${BF}`;
+        x.fillText(`${pg.min}'${pg.gk?" 🧤":""}`, cx, y+36);
+      } else {
+        x.fillStyle = "#b0bcb7";
+        x.font = `500 20px ${BF}`;
+        x.fillText("–", cx, y+36);
+      }
+    });
+
+    // Field mins
+    x.fillStyle = IC.muted;
+    x.font = `600 21px ${BF}`;
+    x.fillText(`${p.fieldMin}'`, 770, y+37);
+
+    // GK mins
+    x.fillStyle = p.gkMin > 0 ? "#9a7b00" : IC.muted;
+    x.font = `700 21px ${BF}`;
+    x.fillText(p.gkMin > 0 ? `${p.gkMin}'` : "–", 865, y+37);
+
+    // Total mins pill
+    x.fillStyle = p.totalMin > 0 ? "#13261f" : "rgba(18,34,28,0.1)";
+    rr(x, 922, y+10, 86, 38, 12);
+    x.fill();
+    x.fillStyle = p.totalMin > 0 ? IC.marker : IC.muted;
+    x.font = `800 26px ${CF}`;
+    x.fillText(`${p.totalMin} ${tr("minUnit")}`, 965, y+37);
+
+    x.textAlign = "left";
+    y += 60;
+  });
+
+  // Footer
+  x.textAlign = "center";
+  x.fillStyle = IC.muted;
+  x.font = `600 20px ${BF}`;
+  x.fillText("🧤 = Einsatz als Torwart · Erstellt mit Panthers Coach App", W/2, y+44);
+  x.textAlign = "left";
+
+  return c;
+}
+
+function buildCoachReportText(){
+  const tg = tigGames(), tf = tigFinal(), s = tigStats(), tblA = groupTable("B");
+  const groupGames = tg.filter(g => !!g.grp);
+  const finalGames = tg.filter(g => !g.grp);
+  const players = computePlayerReport();
+  const fmtG = g => {
+    const sw = nameOf(g,"b")===TIG, r = RES[g.id];
+    const opp = sw ? labelOf(g,"a") : labelOf(g,"b");
+    const sc = r ? (sw ? `${r.b}:${r.a}` : `${r.a}:${r.b}`) + (r.pen ? " n.P." : "") : "offen";
+    const sp = getSplitObj(getGamePlan(g.id).split);
+    return `• ${g.t} (F${g.f}, ${g.grp?"Gr. B":g.label}) vs. ${opp}: *${sc}* [Blöcke: ${sp.label}]`;
+  };
+  const lines = [
+    `📊 *TURNIER-PROTOKOLL: FC Thalwil Panthers*`,
+    `Philippe Beuchat Cup · Sa, 28. Nov 2026 · Turnhalle Gramatt`,
+    `Bilanz: ${s.w}S / ${s.d}U / ${s.l}N · Tore: ${s.gf}:${s.ga}`,
+    ``,
+    `*1. HAUPTRUNDE · GRUPPE B*`,
+    ...groupGames.map(fmtG),
+    ``,
+    `*2. TABELLE GRUPPE B*`,
+    ...tblA.rows.map((r, i) => `${i+1}. ${r.n} – ${r.pts} Pkt (${r.gf}:${r.ga})`),
+    ``,
+    `*3. FINALRUNDE*`,
+    ...finalGames.map(fmtG),
+    ``,
+    `*4. EINSATZZEITEN PRO SPIELER*`
+  ];
+  players.forEach(p => {
+    const perG = tg.map(g => `${g.t}: ${p.perGame[g.id].min}'${p.perGame[g.id].gk?"(TW)":""}`).join(", ");
+    lines.push(`• *${p.name}: ${p.totalMin} Min* (Feld ${p.fieldMin}', TW ${p.gkMin}') → ${perG}`);
+  });
+
+  return lines.join("\n");
+}
+
+function buildCoachCSV(){
+  const tg = tigGames();
+  const players = computePlayerReport();
+  const header = LANG==="en"
+    ? ["Player", ...tg.map(g=>`${g.t} (min)`), "Field (min)", "Goalie (min)", "Total (min)"]
+    : ["Spieler", ...tg.map(g=>`${g.t} (Min)`), "Feld (Min)", "Torwart (Min)", "Total (Min)"];
+  const rows = [header.join(";")];
+  players.forEach(p => {
+    rows.push([
+      p.name,
+      ...tg.map(g => p.perGame[g.id].min),
+      p.fieldMin,
+      p.gkMin,
+      p.totalMin
+    ].join(";"));
+  });
+  return rows.join("\n");
+}
+
+async function openCoachReport(){
+  document.getElementById("expBody").innerHTML = `<h2>${tr("repTitle")}</h2><p class="modal-sub">${tr("repSub")}</p><div id="repOut"><p class="expmsg">${tr("repCreating")}</p></div>`;
+  exp.showModal();
+  try{await Promise.all([document.fonts.load(`800 60px "Barlow Condensed"`),document.fonts.load(`700 30px "Plus Jakarta Sans"`)])}catch(e){}
+  const c = drawCoachReportImage();
+  const url = c.toDataURL("image/png");
+  const blob = await new Promise(r=>c.toBlob(r,"image/png"));
+  const file = new File([blob], "panthers-turnier-report.png", {type:"image/png"});
+  const canShare = navigator.canShare && navigator.canShare({files:[file]});
+
+  const out = document.getElementById("repOut");
+  out.innerHTML = `
+    <img class="exppre" src="${url}" alt="Coach Turnier-Report">
+    <div style="display:grid;gap:8px">
+      <button class="btn-save" id="repShareBtn">${canShare ? tr("repShareBtn") : tr("repDlBtn")}</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn-clear" id="repTxtBtn" style="padding:11px;font-weight:700;color:var(--ink)">${tr("repTxtBtn")}</button>
+        <button class="btn-clear" id="repCsvBtn" style="padding:11px;font-weight:700;color:var(--ink)">${tr("repCsvBtn")}</button>
+      </div>
+    </div>
+    <p class="expmsg" id="repMsg">${tr("repTip")}</p>
+  `;
+
+  document.getElementById("repShareBtn").onclick = async()=>{
+    if(canShare){
+      try{ await navigator.share({files:[file], title:"FC Thalwil Panthers · Turnier-Report"}); return; }catch(e){}
+    }
+    const a = document.createElement("a");
+    a.href = url; a.download = "panthers-turnier-report.png"; a.click();
+  };
+
+  document.getElementById("repTxtBtn").onclick = async()=>{
+    try{
+      await navigator.clipboard.writeText(buildCoachReportText());
+      document.getElementById("repMsg").textContent = tr("repCopied");
+    }catch(e){
+      document.getElementById("repMsg").textContent = tr("repCopyErr");
+    }
+  };
+
+  document.getElementById("repCsvBtn").onclick = ()=>{
+    const csvBlob = new Blob(["\uFEFF" + buildCoachCSV()], {type:"text/csv;charset=utf-8;"});
+    const csvUrl = URL.createObjectURL(csvBlob);
+    const a = document.createElement("a");
+    a.href = csvUrl; a.download = "panthers-einsatzzeiten.csv"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(csvUrl), 2000);
+  };
+};
+
+
+
+/* =========================================================
+   TRAINEREINSTELLUNG
+   ========================================================= */
+const coachDlg = document.getElementById("coachDlg");
+function drawCoachSettings(){
+  const warnOpts = [
+    {val:20, lbl:"20s"},
+    {val:15, lbl:"15s"},
+    {val:30, lbl:"30s"},
+    {val:0,  lbl:LANG==="en"?"Off":"Aus"}
+  ];
+  const vibOpts = [
+    {val:true,  lbl:LANG==="en"?"🔔 On":"🔔 An"},
+    {val:false, lbl:LANG==="en"?"🔕 Off":"🔕 Aus"}
+  ];
+  document.getElementById("coachBody").innerHTML = `
+    <h2>${esc(tr("coachTitle"))}</h2>
+    <p class="modal-sub">${esc(tr("coachSub"))}</p>
+
+    <div class="cset-sec">
+      <span class="cset-lbl">${esc(tr("csetMode"))}</span>
+      <div class="cset-grid2">
+        <button type="button" class="cset-opt" data-cset-mode="blocks" aria-pressed="${SUB_MODE==="blocks"}">${esc(tr("modeTeamBlocks"))}</button>
+        <button type="button" class="cset-opt" data-cset-mode="carousel" aria-pressed="${SUB_MODE==="carousel"}">${esc(tr("modeRolling"))}</button>
+      </div>
+    </div>
+
+    <div class="cset-sec">
+      <span class="cset-lbl">${esc(tr("csetSplit"))}</span>
+      <div class="cset-grid4">
+        ${SPLITS.map(sp => `<button type="button" class="cset-opt" data-cset-split="${sp.id}" aria-pressed="${DEFAULT_SPLIT_ID===sp.id}">⏱ ${esc(splitLabel(sp))}</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="cset-sec">
+      <span class="cset-lbl">${esc(tr("csetCar"))}</span>
+      <div class="cset-grid4">
+        ${CAR_SCHEDULES.map(cs => `<button type="button" class="cset-opt" data-cset-car="${cs.id}" aria-pressed="${CAR_SCHED_ID===cs.id}">${esc(carSchedLabel(cs))}</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="cset-sec">
+      <span class="cset-lbl">${esc(tr("csetWarn"))}</span>
+      <div class="cset-grid4">
+        ${warnOpts.map(w => `<button type="button" class="cset-opt" data-cset-warn="${w.val}" aria-pressed="${PRE_WARN_SEC===w.val}">${esc(w.lbl)}</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="cset-sec">
+      <span class="cset-lbl">${esc(tr("csetVib"))}</span>
+      <div class="cset-grid2">
+        ${vibOpts.map(v => `<button type="button" class="cset-opt" data-cset-vib="${v.val}" aria-pressed="${VIB_ENABLED===v.val}">${esc(v.lbl)}</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="cset-sec">
+      <span class="cset-lbl">${esc(tr("csetLang"))}</span>
+      <div class="cset-grid2">
+        <button type="button" class="cset-opt" data-cset-lang="de" aria-pressed="${LANG==="de"}">🇨🇭 Deutsch</button>
+        <button type="button" class="cset-opt" data-cset-lang="en" aria-pressed="${LANG==="en"}">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <div class="cset-sec">
+      <span class="cset-lbl">${esc(tr("csetTheme"))}</span>
+      <div class="cset-grid2">
+        <button type="button" class="cset-opt" data-cset-theme="light" aria-pressed="${(document.documentElement.getAttribute("data-theme")||"")==="light"}">☀️ ${LANG==="en"?"Light":"Hell"}</button>
+        <button type="button" class="cset-opt" data-cset-theme="dark" aria-pressed="${(document.documentElement.getAttribute("data-theme")||"")==="dark"}">🌙 ${LANG==="en"?"Dark":"Dunkel"}</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-save" id="coachSaveCloseBtn">${esc(tr("csetDone"))}</button>
+  `;
+
+  const cb = document.getElementById("coachBody");
+  cb.querySelectorAll("[data-cset-mode]").forEach(btn=>{
+    btn.onclick = ()=>{
+      SUB_MODE = btn.dataset.csetMode;
+      tmrMode = SUB_MODE;
+      localStorage.setItem("pbc26_f3_sub_mode", SUB_MODE);
+      renderSubModeBar();
+      renderList();
+      drawCoachSettings();
+    };
+  });
+  cb.querySelectorAll("[data-cset-split]").forEach(btn=>{
+    btn.onclick = ()=>{
+      DEFAULT_SPLIT_ID = btn.dataset.csetSplit;
+      localStorage.setItem("pbc26_f3_def_split", DEFAULT_SPLIT_ID);
+      drawCoachSettings();
+    };
+  });
+  cb.querySelectorAll("[data-cset-car]").forEach(btn=>{
+    btn.onclick = ()=>{
+      CAR_SCHED_ID = btn.dataset.csetCar;
+      localStorage.setItem("pbc26_f3_car_sched", CAR_SCHED_ID);
+      drawCoachSettings();
+    };
+  });
+  cb.querySelectorAll("[data-cset-warn]").forEach(btn=>{
+    btn.onclick = ()=>{
+      PRE_WARN_SEC = Number(btn.dataset.csetWarn);
+      localStorage.setItem("pbc26_f3_pre_warn", String(PRE_WARN_SEC));
+      drawCoachSettings();
+    };
+  });
+  cb.querySelectorAll("[data-cset-vib]").forEach(btn=>{
+    btn.onclick = ()=>{
+      VIB_ENABLED = btn.dataset.csetVib === "true";
+      localStorage.setItem("pbc26_f3_vib_on", VIB_ENABLED ? "1" : "0");
+      drawCoachSettings();
+    };
+  });
+  cb.querySelectorAll("[data-cset-lang]").forEach(btn=>{
+    btn.onclick = ()=>{
+      LANG = btn.dataset.csetLang;
+      localStorage.setItem("pbc26_f3_lang", LANG);
+      applyLang();
+      renderSubModeBar();
+      renderList();
+      drawCoachSettings();
+    };
+  });
+  cb.querySelectorAll("[data-cset-theme]").forEach(btn=>{
+    btn.onclick = ()=>{
+      const th = btn.dataset.csetTheme;
+      localStorage.setItem("pbc26_f3_theme", th);
+      applyTheme(th);
+      drawCoachSettings();
+    };
+  });
+  document.getElementById("coachSaveCloseBtn").onclick = ()=>coachDlg.close();
+}
+
+
+document.getElementById("coachClose").onclick = ()=>coachDlg.close();
+coachDlg.addEventListener("click", e=>{ if(e.target===coachDlg) coachDlg.close(); });
+
+/* Reset All Data */
+async function resetAllTournamentData(){
+  if(await ask(tr("askResetAll"),tr("askResetAllBtn"))){
+    RES={}; TIM={}; PEN={}; LIN={}; CAR={}; PLAN_GAME_MODE={}; CAR_GAME_SCHED={};
+    saveRes(); saveTim(); savePen(); saveLin(); saveCar(); savePlanGameMode(); saveCarGameSched();
+    renderList();
+  }
+};
+
+applyLang();
+renderList();
+setInterval(renderList, 30000);
+</script>
+</body>
+</html>
