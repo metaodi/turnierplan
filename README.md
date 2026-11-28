@@ -1,54 +1,95 @@
 # Turnierplan
 
-Turnier-Apps (Spielplan, Tabelle, Aufstellung, Timer) für die Hallenturniere der FC Thalwil Junioren.
-Wird per GitHub Action auf GitHub Pages veröffentlicht; die Startseite listet alle Turniere.
+Turnier-Apps (Spielplan, Tabelle, Aufstellung, Wechsel-Timer) für die Hallenturniere der FC Thalwil Junioren.
+Die Turniere werden in einem Admin-Interface erfasst und in Supabase gespeichert; die Startseite listet alle
+veröffentlichten Turniere. Gebaut mit Vite und TypeScript (ohne UI-Framework), ausgeliefert über GitHub Pages.
 
-## Struktur
+- Übersicht: `/` (veröffentlichte Turniere mit Datum, Ort und Google-Maps-Link)
+- Turnier-App: `/turnier.html?t=<slug>`
+- Admin: `/?admin`
 
-```
-turniere.json                 Konfiguration: Liste aller Turniere (erzeugt die Übersichtsseite)
-turniere/                     eine eigenständige HTML-App pro Turnier und Team
-scripts/build.py              baut die Website nach _site/
-scripts/index.template.html   Vorlage der Übersichtsseite
-.github/workflows/deploy.yml  Build + Deploy auf GitHub Pages bei jedem Push auf main
-```
+## Wie es aufgebaut ist
 
-## Neues Turnier hinzufügen
+| Pfad | Inhalt |
+| --- | --- |
+| `src/pages/OverviewPage.ts` | Übersichtsseite |
+| `src/pages/AdminPage.ts` | Admin: Login, Turnierliste, Editor, Generatoren |
+| `src/turnier/app.js`, `app.css`, `turnier.html` | Die Turnier-App. Ursprünglich eine eigenständige HTML-Datei pro Turnier; alle turnierspezifischen Daten kommen jetzt aus der Konfiguration |
+| `src/lib/types.ts` | Datenmodell eines Turniers (`Tournament`, `TournamentConfig`) |
+| `src/lib/tournament.ts` | Umrechnung Konfiguration → App, Validierung |
+| `src/lib/generators.ts` | Spielplan-Generatoren (jeder gegen jeden, Platzierungsspiele, Halbfinals) |
+| `src/data/seed-tournaments.json` | Die ersten drei Turniere (Tigers, Panthers, Pumas, 28.11.2026) |
+| `supabase/migrations/` | Datenbankschema mit Zugriffsregeln (RLS) |
+| `supabase/seed.sql` | Die mitgelieferten Turniere als SQL (aus der JSON-Datei generiert) |
+| `public/turniere/` | Die ursprünglichen HTML-Dateien, damit alte Links weiter funktionieren |
 
-1. HTML-Datei nach `turniere/` legen. Namensschema: `JJJJ-MM-TT-turniername-team.html`
-   (nur Kleinbuchstaben, Ziffern und `-`), z.B. `2027-01-16-thalwil-cup-tigers.html`.
-2. **Wichtig:** In der neuen Datei einen eigenen `localStorage`-Präfix verwenden
-   (z.B. `pbc26_…`, `sohc26_pumas_…`). Alle Seiten laufen unter derselben Domain –
-   bei gleichem Präfix würden sich Resultate/Aufstellungen verschiedener Turniere überschreiben.
-3. Eintrag in `turniere.json` ergänzen:
-   ```json
-   {
-     "datei": "2027-01-16-thalwil-cup-tigers.html",
-     "turnier": "Thalwil Cup",
-     "team": "FC Thalwil Tigers",
-     "kategorie": "Junioren F",
-     "datum": "2027-01-16",
-     "beginn": "09:00",
-     "ort": "Sporthalle Feld",
-     "adresse": "Feldstrasse 1, 8800 Thalwil"
-   }
+Ein Turnier besteht aus Kopfdaten (Turnier, Team, Datum, Ort …) und einer Konfiguration: Kader, Feldpositionen,
+Spielzeit, Blockaufteilungen, Teams und Gruppen, Gruppenspiele, K.o.-Spiele (Teams aus Gruppenrang oder als
+Sieger/Verlierer eines anderen Spiels), Hallenplan und Texte (Deutsch, optional Englisch).
+
+Resultate, Aufstellungen und Timer speichert die App weiterhin **nur im Browser** (localStorage), getrennt pro
+Turnier über den «Speicher-Präfix».
+
+## Supabase einrichten
+
+Es kann ein bestehendes Projekt verwendet werden (z. B. dasjenige der halloween-map): Alle Objekte haben eigene
+Namen (`tournaments`, `turnier_admins`).
+
+1. **Projekt anlegen** (oder bestehendes verwenden) auf supabase.com.
+2. **Schema einspielen:** Im Dashboard unter *SQL Editor* den Inhalt von `supabase/migrations/20261128000000_init.sql` ausführen.
+3. **Bestehende Turniere einspielen (optional):** Inhalt von `supabase/seed.sql` im SQL Editor ausführen.
+4. **Registrierung deaktivieren:** *Authentication → Sign In / Providers → «Allow new users to sign up»* ausschalten.
+5. **Admin-User anlegen:** *Authentication → Users → Add user* (E-Mail + Passwort, «Auto Confirm User» aktivieren).
+   Bei einem gemeinsamen Projekt kann auch ein bestehender User verwendet werden.
+6. **Admin freischalten:** Die User-ID (UUID) kopieren und im SQL Editor ausführen:
+   ```sql
+   insert into public.turnier_admins (user_id) values ('<user-uuid>');
    ```
-   Pflichtfelder: `datei`, `turnier`, `team`, `datum`. Optional: `kategorie`, `beginn`, `ort`, `adresse`.
-   Ort und Adresse werden auf der Übersicht als Google-Maps-Link angezeigt
-   (gesucht wird mit «Ort, Adresse» – ohne Adresse nur mit dem Ort).
-4. Push auf `main` – die Action baut und veröffentlicht automatisch.
+7. **API-Werte** unter *Project Settings → API*: *Project URL* und *anon public key*.
+8. **GitHub:** Im Repository unter *Settings → Secrets and variables → Actions → Variables* die Variablen
+   `VITE_SUPABASE_URL` und `VITE_SUPABASE_ANON_KEY` anlegen, danach die Action «Deploy auf GitHub Pages»
+   erneut laufen lassen (oder etwas auf `main` pushen).
 
-Die Übersicht sortiert nach Datum; vergangene Turniere werden automatisch unter
-«Vergangene Turniere» angezeigt, Turniere vom heutigen Tag erhalten ein «Heute»-Badge.
+Ohne diese Variablen zeigt die Seite die mitgelieferten Turniere aus `src/data/seed-tournaments.json` und das
+Admin-Interface ist deaktiviert.
 
-## Lokal testen
+> **Gratis-Plan:** Supabase pausiert Projekte nach rund einer Woche ohne Zugriffe. Vor einem Turnier im
+> Dashboard prüfen, ob das Projekt aktiv ist.
 
-```sh
-python3 scripts/build.py
-python3 -m http.server -d _site
-# → http://localhost:8000
+### Sicherheitsmodell
+
+- Ohne Login sind nur **veröffentlichte** Turniere lesbar (RLS-Policy `tournaments_public_read`); schreiben ist nicht möglich.
+- Admins (`auth.uid()` steht in `turnier_admins`) dürfen alles. Die Prüfung läuft in der Datenbank, nicht im Client.
+- Unveröffentlichte Turniere sieht nur ein angemeldeter Admin, auch über den Vorschau-Link der App.
+- Der *anon key* darf im Frontend stehen; die Daten schützt RLS.
+- **Achtung Datenschutz:** Der Kader (Vornamen der Kinder) ist Teil des Turniers und damit für alle sichtbar,
+  die den Link eines veröffentlichten Turniers kennen.
+
+## Neues Turnier erfassen
+
+1. `/?admin` öffnen und anmelden.
+2. Am einfachsten ein ähnliches Turnier **duplizieren** – Kader, Texte und Spielmodus werden übernommen.
+3. Datum, Turniername, Ort/Adresse anpassen. Kurzname (Slug) und Speicher-Präfix werden vorgeschlagen.
+4. Teams und Gruppen erfassen (Kürzel + Name, eigenes Team markieren), danach Gruppenspiele und K.o.-Spiele:
+   - **Spielplan generieren …** erzeugt «jeder gegen jeden»; danach mit dem offiziellen Spielplan abgleichen (Zeiten, Felder, Reihenfolge).
+   - **K.o.-Phase generieren …** erzeugt Platzierungsspiele (1. A – 1. B um Rang 1 …) oder Halbfinals mit Final und Spiel um Rang 3.
+5. Speichern, mit **Vorschau** prüfen und dann **veröffentlichen**.
+
+Der Speicher-Präfix sollte nach Turnierbeginn nicht mehr geändert werden, sonst finden die Handys ihre bereits
+erfassten Resultate und Aufstellungen nicht mehr.
+
+## Lokal entwickeln
+
+```bash
+npm install
+cp .env.example .env   # optional; ohne Supabase-Werte laufen Übersicht und App mit den mitgelieferten Turnieren
+npm run dev            # http://localhost:5173
+npm test               # Vitest
+npm run build          # Typecheck + Build nach dist/ (VITE_BASE für Unterpfad, z. B. /turnierplan/)
+npm run seed           # supabase/seed.sql aus src/data/seed-tournaments.json neu erzeugen
 ```
 
-## Einmalige Einrichtung GitHub Pages
+## Deployment
 
-Repository → *Settings* → *Pages* → *Build and deployment* → *Source*: **GitHub Actions**.
+Jeder Push auf `main` startet `.github/workflows/deploy.yml`: Tests, Build und Veröffentlichung auf GitHub Pages
+(*Settings → Pages → Source: GitHub Actions*).
