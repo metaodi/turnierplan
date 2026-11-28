@@ -14,6 +14,7 @@ import html
 import json
 import re
 import shutil
+import urllib.parse
 import sys
 from pathlib import Path
 
@@ -23,7 +24,7 @@ SRC_DIR = ROOT / "turniere"
 TEMPLATE = ROOT / "scripts" / "index.template.html"
 OUT = ROOT / "_site"
 
-REQUIRED = ["datei", "turnier", "team", "datum"]
+REQUIRED = ["datei", "turnier", "team", "datum"]  # optional: kategorie, beginn, ort, adresse
 WOCHENTAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 MONATE = ["Jan", "Feb", "März", "Apr", "Mai", "Juni", "Juli", "Aug", "Sept", "Okt", "Nov", "Dez"]
 
@@ -68,19 +69,30 @@ def fmt_date(d):
     return f"{WOCHENTAGE[d.weekday()]}, {d.day}. {MONATE[d.month - 1]} {d.year}"
 
 
+def maps_url(t):
+    query = ", ".join(x for x in (t.get("ort"), t.get("adresse")) if x)
+    return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(query)
+
+
 def card(t):
     e = html.escape
     meta = [f'<span class="date">{e(fmt_date(t["_date"]))}'
             + (f' · {e(t["beginn"])} Uhr' if t.get("beginn") else "") + "</span>"]
-    if t.get("ort"):
-        meta.append(f'<span class="place">{e(t["ort"])}</span>')
+    if t.get("ort") or t.get("adresse"):
+        label = e(t.get("ort") or t["adresse"])
+        addr = (f'<span class="addr">{e(t["adresse"])}</span>'
+                if t.get("adresse") and t.get("ort") else "")
+        meta.append(
+            f'<a class="place" href="{e(maps_url(t))}" target="_blank" rel="noopener"'
+            f' title="In Google Maps öffnen">'
+            f'<span class="pin" aria-hidden="true">📍</span>{label}{addr}</a>')
     kat = f'<span class="cat">{e(t["kategorie"])}</span>' if t.get("kategorie") else ""
     return (
-        f'<a class="card" href="turniere/{e(t["datei"])}" data-datum="{e(t["datum"])}">'
-        f'<div class="card-main"><span class="team">{e(t["team"])}</span>'
+        f'<article class="card" data-datum="{e(t["datum"])}">'
+        f'<div class="card-main"><a class="team card-link" href="turniere/{e(t["datei"])}">{e(t["team"])}</a>'
         f'<span class="name">{e(t["turnier"])}</span>{kat}</div>'
         f'<div class="card-meta">{"".join(meta)}</div>'
-        f'<span class="chev" aria-hidden="true">›</span></a>'
+        f'<span class="chev" aria-hidden="true">›</span></article>'
     )
 
 

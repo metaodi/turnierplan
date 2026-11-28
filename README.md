@@ -29,10 +29,13 @@ scripts/index.template.html   Vorlage der Übersichtsseite
      "kategorie": "Junioren F",
      "datum": "2027-01-16",
      "beginn": "09:00",
-     "ort": "Sporthalle Feld"
+     "ort": "Sporthalle Feld",
+     "adresse": "Feldstrasse 1, 8800 Thalwil"
    }
    ```
-   Pflichtfelder: `datei`, `turnier`, `team`, `datum`. Optional: `kategorie`, `beginn`, `ort`.
+   Pflichtfelder: `datei`, `turnier`, `team`, `datum`. Optional: `kategorie`, `beginn`, `ort`, `adresse`.
+   Ort und Adresse werden auf der Übersicht als Google-Maps-Link angezeigt
+   (gesucht wird mit «Ort, Adresse» – ohne Adresse nur mit dem Ort).
 4. Push auf `main` – die Action baut und veröffentlicht automatisch.
 
 Die Übersicht sortiert nach Datum; vergangene Turniere werden automatisch unter
