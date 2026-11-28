@@ -1796,7 +1796,7 @@ function drawTime(){
   const t = TIM[cg.id], over = e>=GAMEMS;
   let run = !!(t && t.start);
 
-  // Stop timer automatically at 10:00 (600000 ms)
+  // Timer stoppt automatisch bei Spielende (GAMEMS)
   const isGameSaved = !!(RES[cg.id] && RES[cg.id].saved);
   if(over){
     e = GAMEMS;
