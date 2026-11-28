@@ -1406,11 +1406,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
 }
 .rules-inline h3{margin:0 0 10px;font-size:20px;font-weight:800}
 
+.back-link{order:0;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:6px 12px 6px 9px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.back-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">‹</span> <span id="backLbl">Alle Turniere</span></a>
     <div class="brand">
       <h1>FC Thalwil Pumas</h1>
       <p>Srey On Hallencup 2026 · Junioren F (Jg. 2018/2019)</p>
@@ -1625,6 +1628,7 @@ let LANG = localStorage.getItem("sohc26_pumas_lang") || "de";
 const I18N = {
   de: {
     subHeader: "Srey On Hallencup 2026 · Junioren F (Jg. 2018/2019)",
+    backLink: "Alle Turniere",
     planBtn: "📍 Plan",
     tabTeam: "Pumas & Wechsel",
     tabAll: "Alle Spiele",
@@ -1790,6 +1794,7 @@ const I18N = {
   },
   en: {
     subHeader: "Srey On Hallencup 2026 · Junior F (2018/2019)",
+    backLink: "All tournaments",
     planBtn: "📍 Map",
     tabTeam: "Pumas & Shifts",
     tabAll: "All Games",
@@ -1973,6 +1978,8 @@ function applyLang(){
   document.documentElement.lang = LANG === "en" ? "en" : "de-CH";
   if(langBtn) langBtn.textContent = LANG === "en" ? "DE" : "EN";
   document.querySelector(".brand p").textContent = tr("subHeader");
+  const backLbl = document.getElementById("backLbl");
+  if(backLbl) backLbl.textContent = tr("backLink");
   const nTeam = document.getElementById("navTeamLbl");
   if(nTeam) nTeam.textContent = LANG === "en" ? "Pumas" : "Pumas";
   const nAll = document.getElementById("navAllLbl");

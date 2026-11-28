@@ -1403,11 +1403,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
 }
 .rules-inline h3{margin:0 0 10px;font-size:20px;font-weight:800}
 
+.back-link{order:0;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:6px 12px 6px 9px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.back-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">‹</span> <span id="backLbl">Alle Turniere</span></a>
     <div class="brand">
       <h1>FC Thalwil Panthers</h1>
       <p>Philippe Beuchat Cup · Sa, 28. Nov 2026 · Turnhalle Gramatt</p>
@@ -1608,6 +1611,7 @@ let LANG = localStorage.getItem("pbc26_f3_lang") || "de";
 const I18N = {
   de: {
     subHeader: "Philippe Beuchat Cup · Sa, 28. Nov 2026 · Turnhalle Gramatt",
+    backLink: "Alle Turniere",
     planBtn: "📍 Plan",
     tabTeam: "Panthers & Wechsel",
     tabAll: "Alle Spiele",
@@ -1771,6 +1775,7 @@ const I18N = {
   },
   en: {
     subHeader: "Philippe Beuchat Cup · Sat, Nov 28, 2026 · Gramatt Gym",
+    backLink: "All tournaments",
     planBtn: "📍 Map",
     tabTeam: "Panthers & Shifts",
     tabAll: "All Games",
@@ -1952,6 +1957,8 @@ function applyLang(){
   document.documentElement.lang = LANG === "en" ? "en" : "de-CH";
   if(langBtn) langBtn.textContent = LANG === "en" ? "DE" : "EN";
   document.querySelector(".brand p").textContent = tr("subHeader");
+  const backLbl = document.getElementById("backLbl");
+  if(backLbl) backLbl.textContent = tr("backLink");
   const nTeam = document.getElementById("navTeamLbl");
   if(nTeam) nTeam.textContent = LANG === "en" ? "Panthers" : "Panthers";
   const nAll = document.getElementById("navAllLbl");
