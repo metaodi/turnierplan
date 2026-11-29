@@ -27,11 +27,52 @@ Static multi-page Vite app (TypeScript, no UI framework) backed directly by Supa
 - **Admin** (`src/pages/AdminPage.ts`): plain DOM via `h()` from `src/lib/dom.ts`; editor keeps a mutable draft and re-renders sections with `refresh(key)`. Team rows are converted to `config.teams/groups` in `syncTeams`.
 - **Legacy files** in `public/turniere/` keep old links working; do not edit them.
 
+## App behaviour worth knowing
+
+- The first tab (labelled with `teamShort`, e.g. «Pumas») lists **only the own team's games** (group games + its projected knockout path). «Alle Spiele» lists every game. Cards show both teams in schedule order via `matchupHtml()` (first-named = team A = kick-off/home side), own team highlighted; card scores follow the same order (`a : b`). The score counter dialog instead puts the own team on the left.
+- First-named vs. second-named matters to coaches (kick-off, direction, bibs): `hint(g)` / `dirTribune`/`dirWall` texts depend on `mySide(g)`.
+- Day-of status («live», «Nächstes», done cards, countdown) uses the real clock and `T.date`; screenshots and text comparisons change with the time of day.
+
+## Pitfalls / lessons learned
+
+- **The original app had bugs that the legacy files still contain** (e.g. a win by team B credited 3 points to team A, fixed in `groupStats`). Comparing against `public/turniere/` only proves equivalence, not correctness – check standings/points logic independently.
+- **Postgres functions:** don't `raise` after writing something you want to keep (the whole call rolls back). That is why `set_result` returns `false` on a wrong PIN instead of raising – otherwise the failure counter for rate limiting would never be stored.
+- **Deletes of shared results are tombstones** (`value = null`), never row deletes; otherwise devices with an old local state re-upload them. Admin «reset» therefore updates `value` to null.
+- **Deploy order:** a new migration must be run in Supabase *before* merging code that needs it. With Supabase configured but a table missing, the app treats results as offline/read-only.
+- New `app.js` features: keep it plain JS inside `startApp`; anything tournament-specific must come from `D`/`T`, never hard-coded (team names, group «A», field count, player count, game length, dates).
+
+## Supabase setup & troubleshooting
+
+Claude sessions have **no direct access** to the Supabase project. Provide SQL for the user to run in the Supabase SQL Editor instead.
+
+- GitHub needs Actions **Variables** (not Secrets): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. The workflow reads `vars.*`; check the build log – empty values after `VITE_SUPABASE_URL:` mean the variables are missing.
+- `VITE_SUPABASE_URL` is the bare project URL `https://<ref>.supabase.co` – **no `/rest/v1`**, no trailing slash. Symptom of a wrong URL: login `POST …/rest/v1/auth/v1/token` → 404.
+- `VITE_SUPABASE_ANON_KEY` takes the new **publishable key** (`sb_publishable_…`) or the legacy anon key. Never the secret/service key (bypasses RLS, would be public in the bundle).
+- Login `…/auth/v1/token` → 400 means wrong credentials or unconfirmed email. Useful SQL:
+  ```sql
+  select u.id, u.email, u.email_confirmed_at,
+         exists (select 1 from public.turnier_admins a where a.user_id = u.id) as ist_turnier_admin
+  from auth.users u order by u.created_at desc;
+
+  update auth.users
+  set encrypted_password = extensions.crypt('NeuesPasswort', extensions.gen_salt('bf')),
+      email_confirmed_at = coalesce(email_confirmed_at, now())
+  where id = '<user-id>';
+
+  insert into public.turnier_admins (user_id) values ('<user-id>');
+  ```
+- Free-tier projects pause after about a week without traffic; check before a tournament.
+- Privacy: squad first names are part of the public tournament config.
+
 ## Testing notes
 
 - `src/lib/tournament.test.ts` checks seed validity, derivations and generators.
-- When changing `app.js`, compare against the legacy files in `public/turniere/` (same storage prefixes, so injected localStorage results render the same) and click through lineup, timer, rolling subs, export and report.
+- When changing `app.js`, compare against the legacy files in `public/turniere/` (same storage prefixes, so injected localStorage results render the same) and click through lineup, timer, rolling subs, export and report (Playwright; Chromium is preinstalled).
+- **SQL/RLS:** test migrations against a local Postgres 16 (`/usr/lib/postgresql/16/bin`, run as a non-root user) with a small Supabase stub: roles `anon`/`authenticated`, schema `auth` with `auth.users` and `auth.uid()` reading `current_setting('request.jwt.claim.sub', true)`, and pgcrypto in schema `extensions`. Reset the claim (`set request.jwt.claim.sub = ''`) before testing as anon – it survives `reset role`.
+- **Admin/sync in the browser:** run a second dev server with fake env (`VITE_SUPABASE_URL=http://mock.supabase.test VITE_SUPABASE_ANON_KEY=x npx vite --port 5174 --bypass-lock`) and mock the endpoints with Playwright `context.route` (`/auth/v1/token`, `/rest/v1/tournaments`, `/rest/v1/turnier_admins`, `/rest/v1/tournament_results`, `/rest/v1/tournament_pins`, `/rest/v1/rpc/*`). `.single()`/`.maybeSingle()` send `Accept: application/vnd.pgrst.object+json`.
 
-## Deployment
+## Deployment & workflow
 
-Push to `main` → `.github/workflows/deploy.yml` → GitHub Pages at `/turnierplan/`. Supabase URL/key come from GitHub Actions *Variables*.
+Push to `main` → `.github/workflows/deploy.yml` → GitHub Pages, served at `https://metaodi.ch/turnierplan/` (`VITE_BASE=/turnierplan/`). Supabase URL/key come from GitHub Actions *Variables*.
+
+Small fixes go as separate, focused PRs against `main` (PR titles/descriptions in German). Database changes are new files in `supabase/migrations/` (never edit applied ones); mention in the PR that the user has to run them in the SQL Editor.
