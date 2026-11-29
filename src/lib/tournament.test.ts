@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import seed from '../data/seed-tournaments.json';
 import { addMinutes, generateGroupGames, generatePlacementGames, generateSemifinals, roundRobinRounds } from './generators';
-import { normalizeTime, slugify, toAppData, toAppRolling, toAppSplit, validateTournament } from './tournament';
+import { applyImport, droppedGameNumbers, normalizeTime, slugify, toAppData, toAppRolling, toAppSplit, validateTournament } from './tournament';
 import type { Tournament } from './types';
 
 const tournaments = (seed as Omit<Tournament, 'id'>[]).map((t) => ({ ...t, id: t.slug }) as Tournament);
@@ -97,5 +97,21 @@ describe('Generatoren', () => {
     ]);
     const sf = generateSemifinals(A, B, { start: '16.00', interval: 14, fields: 1, firstNr: 13 });
     expect(sf[3]).toMatchObject({ label: 'Final', place: 1, a: { type: 'winner', game: 13 } });
+  });
+});
+
+describe('JSON-Update', () => {
+  const base = tournaments[0];
+  it('übernimmt Kopf und Konfiguration, behält id, Slug, Präfix und Status', () => {
+    const data = { ...base, id: 'x', slug: 'anderer-slug', storage_prefix: 'anders', published: !base.published, name: 'Neu', config: { ...base.config, positions: ['lw', 'rw'] } } as Partial<Tournament>;
+    const t = applyImport(base, data);
+    expect(t).toMatchObject({ id: base.id, slug: base.slug, storage_prefix: base.storage_prefix, published: base.published, name: 'Neu' });
+    expect(t.config.positions).toEqual(['lw', 'rw']);
+    expect(t.config).not.toBe(data.config);
+  });
+  it('meldet wegfallende Spielnummern', () => {
+    const next = { ...base.config, games: base.config.games.slice(1) };
+    expect(droppedGameNumbers(base.config, next)).toEqual([base.config.games[0].nr]);
+    expect(droppedGameNumbers(base.config, base.config)).toEqual([]);
   });
 });

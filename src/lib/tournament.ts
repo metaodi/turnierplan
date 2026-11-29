@@ -286,3 +286,24 @@ export function emptyConfig(): TournamentConfig {
     texts: { de: {}, en: {} },
   };
 }
+
+/** Kopf- und Konfigurationsfelder, die ein JSON-Update übernimmt */
+const IMPORT_FIELDS = ['name', 'team', 'category', 'date', 'start_time', 'location', 'address'] as const;
+
+/**
+ * JSON-Update für ein bestehendes Turnier: übernimmt Kopfdaten und Konfiguration aus der Datei,
+ * behält aber id, Slug, Speicher-Präfix und Status. So bleiben Link, lokale Daten auf den Handys,
+ * PIN und geteilte Resultate erhalten.
+ */
+export function applyImport(existing: Tournament, data: Partial<Tournament>): Tournament {
+  const out: Tournament = { ...existing, config: structuredClone(data.config ?? existing.config) };
+  for (const k of IMPORT_FIELDS) if (data[k] !== undefined) (out as unknown as Record<string, unknown>)[k] = data[k];
+  return out;
+}
+
+/** Spielnummern, die es im bestehenden Turnier gibt, in der Datei aber nicht mehr (Resultate hängen an `g<nr>`) */
+export function droppedGameNumbers(existing: TournamentConfig, next: TournamentConfig): number[] {
+  const nrs = (c: TournamentConfig) => [...(c.games ?? []), ...(c.knockout ?? [])].map((g) => g.nr);
+  const keep = new Set(nrs(next));
+  return nrs(existing).filter((n) => !keep.has(n)).sort((a, b) => a - b);
+}
