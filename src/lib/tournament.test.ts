@@ -50,6 +50,14 @@ describe('Validierung', () => {
     expect(errs).toContain('Blockaufteilung 5/4 ergibt 9 statt 10 Minuten.');
     expect(errs).toContain('K.o.-Spiel 13: verweist auf unbekanntes K.o.-Spiel 99.');
   });
+
+  it('offizieller Turnierlink: nur http(s)', () => {
+    const t = structuredClone(tournaments[0]);
+    t.config.officialUrl = 'https://www.turnieragenda.ch/de/event/schedule/42209';
+    expect(validateTournament(t)).toEqual([]);
+    t.config.officialUrl = 'javascript:alert(1)';
+    expect(validateTournament(t)).toContain('Offizieller Turnierlink: muss mit http:// oder https:// beginnen.');
+  });
 });
 
 describe('Generatoren', () => {

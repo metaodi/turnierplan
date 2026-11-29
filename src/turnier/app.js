@@ -31,6 +31,12 @@ const HALL = (T.config && T.config.hall) || { fields: 1 };
 const HALL_FIELDS = HALL.fields === 2 ? 2 : 1;
 document.title = `${TEAM_SHORT} Coach · ${T.name}`;
 { const h1 = document.getElementById("teamTitle"); if(h1) h1.textContent = TIG; }
+/* Offizielle Turnierseite (z. B. Spielplan des Veranstalters), nur http(s) */
+{
+  const a = document.getElementById("officialLink");
+  const url = (T.config && T.config.officialUrl) || "";
+  if(a && /^https?:\/\//i.test(url)){ a.href = url; a.hidden = false; }
+}
 const [TY,TM,TD] = D.date.split("-").map(Number);
 const TOURNEY_DAY = new Date(TY,TM-1,TD);
 const DATE_DE = TOURNEY_DAY.toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -138,6 +144,7 @@ const I18N = {
   de: {
     subHeader: "Srey On Hallencup 2026 · Junioren F (Jg. 2018/2019)",
     backLink: "Alle Turniere",
+    officialLink: "Turnierseite",
     planBtn: "📍 Plan",
     tabTeam: "Pumas & Wechsel",
     tabAll: "Alle Spiele",
@@ -304,6 +311,7 @@ const I18N = {
   en: {
     subHeader: "Srey On Hallencup 2026 · Junior F (2018/2019)",
     backLink: "All tournaments",
+    officialLink: "Tournament website",
     planBtn: "📍 Map",
     tabTeam: "Pumas & Shifts",
     tabAll: "All Games",
@@ -535,6 +543,8 @@ function applyLang(){
   document.querySelector(".brand p").textContent = tr("subHeader");
   const backLbl = document.getElementById("backLbl");
   if(backLbl) backLbl.textContent = tr("backLink");
+  const offLbl = document.getElementById("officialLbl");
+  if(offLbl) offLbl.textContent = tr("officialLink");
   const nTeam = document.getElementById("navTeamLbl");
   if(nTeam) nTeam.textContent = TEAM_SHORT;
   const nAll = document.getElementById("navAllLbl");

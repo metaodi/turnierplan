@@ -1395,7 +1395,9 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
 }
 .rules-inline h3{margin:0 0 10px;font-size:20px;font-weight:800}
 
-.back-link{order:0;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:6px 12px 6px 9px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.top-links{order:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.official-link[hidden]{display:none}
+.back-link{display:inline-flex;align-items:center;gap:4px;padding:6px 12px 6px 9px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .back-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* Ladeanzeige / Fehlermeldung beim Start */
