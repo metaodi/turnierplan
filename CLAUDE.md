@@ -37,7 +37,7 @@ Static multi-page Vite app (TypeScript, no UI framework) backed directly by Supa
 
 ## Pitfalls / lessons learned
 
-- **The original app had bugs that the legacy files still contain** (e.g. a win by team B credited 3 points to team A, fixed in `groupStats`). Comparing against `public/turniere/` only proves equivalence, not correctness – check standings/points logic independently.
+- **The original app had bugs that the legacy files still contain** (e.g. a win by team B credited 3 points to team A, fixed in `groupStats`). Points are win 3 / draw 2 / loss 0 for all tournaments (`PTS_WIN`/`PTS_DRAW` in app.js); the legacy files still give 1 for a draw. Comparing against `public/turniere/` only proves equivalence, not correctness – check standings/points logic independently.
 - **Postgres functions:** don't `raise` after writing something you want to keep (the whole call rolls back). That is why `set_result` returns `false` on a wrong PIN instead of raising – otherwise the failure counter for rate limiting would never be stored.
 - **Deletes of shared results are tombstones** (`value = null`), never row deletes; otherwise devices with an old local state re-upload them. Admin «reset» therefore updates `value` to null.
 - **Deploy order:** a new migration must be run in Supabase *before* merging code that needs it. With Supabase configured but a table missing, the app treats results as offline/read-only.
