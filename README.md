@@ -86,6 +86,23 @@ Admin-Interface ist deaktiviert.
    - **K.o.-Phase generieren …** erzeugt Platzierungsspiele (1. A – 1. B um Rang 1 …) oder Halbfinals mit Final und Spiel um Rang 3.
 5. Speichern, mit **Vorschau** prüfen und dann **veröffentlichen**.
 
+Unter **Offizieller Turnierlink** lässt sich die Turnierseite des Veranstalters hinterlegen (z. B. der Spielplan
+auf turnieragenda.ch). Die App zeigt sie oben neben «Alle Turniere» an.
+
+### Mit Claude aus der Turnierwebseite
+
+Im Repository liegt der Claude-Code-Skill `/turnier-import` (`.claude/skills/turnier-import/`). Aufruf z. B.:
+
+```
+/turnier-import https://www.turnieragenda.ch/de/event/schedule/42209 FC Thalwil Pumas, Kurzname Pumas, Kader: Lea, Mia, …
+```
+
+Claude liest den Spielplan, fragt fehlende Angaben nach (eigenes Team, Kader, Spielzeit, Spielform …) und
+erzeugt `imports/<slug>.json`. Geprüft wird sie mit `npm run check-tournament -- imports/<slug>.json`. Die Datei dann im
+Admin über **JSON importieren** übernehmen, prüfen, PIN setzen und speichern. `imports/` wird nicht committet (Kadernamen).
+In Claude-Cloud-Sessions muss der Host der Turnierseite in der Umgebung freigegeben sein; sonst den Spielplan als
+Text, PDF oder Screenshot mitgeben.
+
 Der Speicher-Präfix sollte nach Turnierbeginn nicht mehr geändert werden, sonst finden die Handys ihre bereits
 erfassten Resultate und Aufstellungen nicht mehr.
 

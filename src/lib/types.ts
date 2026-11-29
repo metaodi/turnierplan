@@ -98,6 +98,8 @@ export interface HallConfig {
 }
 
 export interface TournamentConfig {
+  /** Offizielle Turnierseite des Veranstalters (Spielplan, Resultate), http(s) */
+  officialUrl?: string;
   /** Kurzname des eigenen Teams für Navigation und Anzeigen, z. B. «Pumas» */
   teamShort: string;
   /** Code des eigenen Teams in `teams` */

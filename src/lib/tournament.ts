@@ -168,6 +168,16 @@ export function slugify(s: string): string {
     .slice(0, 80);
 }
 
+/** Nur absolute http(s)-Links (kein javascript: o. ä.) */
+export function isHttpUrl(s: string): boolean {
+  try {
+    const u = new URL(s.trim());
+    return u.protocol === 'http:' || u.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
 /** Prüft ein Turnier und liefert verständliche Fehlermeldungen (leer = ok). */
@@ -179,6 +189,7 @@ export function validateTournament(t: Pick<Tournament, 'slug' | 'name' | 'team' 
   if (!SLUG_RE.test(t.slug)) errs.push('Kurzname für die URL (Slug): nur a–z, 0–9 und «-».');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date)) errs.push('Datum fehlt oder ist ungültig.');
   if (!/^[a-z0-9_]{1,40}$/.test(t.storage_prefix)) errs.push('Speicher-Präfix: nur a–z, 0–9 und «_».');
+  if (c.officialUrl && !isHttpUrl(c.officialUrl)) errs.push('Offizieller Turnierlink: muss mit http:// oder https:// beginnen.');
   if (!(c.gameMinutes > 0 && c.gameMinutes <= 60)) errs.push('Spielzeit muss zwischen 1 und 60 Minuten liegen.');
   if (c.squad.length === 0) errs.push('Kader ist leer.');
   if (new Set(c.squad).size !== c.squad.length) errs.push('Kader enthält doppelte Namen.');

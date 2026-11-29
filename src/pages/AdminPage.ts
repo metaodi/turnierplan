@@ -272,6 +272,7 @@ function toInput(d: Draft): TournamentInput {
   const config: TournamentConfig = {
     ...d.config,
     teamShort: d.config.teamShort.trim(),
+    officialUrl: d.config.officialUrl?.trim() || undefined,
     squad: d.config.squad.map((s) => s.trim()).filter(Boolean),
     games: [...d.config.games].map((g) => ({ ...g, time: normalizeTime(g.time) })).sort((a, b) => a.nr - b.nr),
     knockout: [...d.config.knockout].map((g) => ({ ...g, time: normalizeTime(g.time), label: g.label.trim(), labelEn: g.labelEn?.trim() || undefined })).sort((a, b) => a.nr - b.nr),
@@ -415,6 +416,11 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
     textField('Erstes Spiel (Uhrzeit)', d.start_time ?? '', (v) => (d.start_time = v), { type: 'time' }).el,
     textField('Ort', d.location ?? '', (v) => (d.location = v), { placeholder: 'z. B. Turnhalle Gramatt' }).el,
     textField('Adresse', d.address ?? '', (v) => (d.address = v), { placeholder: 'Strasse, PLZ Ort', hint: 'Für den Google-Maps-Link auf der Übersicht.' }).el,
+    textField('Offizieller Turnierlink', d.config.officialUrl ?? '', (v) => (d.config.officialUrl = v), {
+      type: 'url',
+      placeholder: 'https://www.turnieragenda.ch/de/event/schedule/…',
+      hint: 'Spielplan/Resultate des Veranstalters. Erscheint in der App oben neben «Alle Turniere».',
+    }).el,
     slugField.el,
     prefixField.el,
   );
