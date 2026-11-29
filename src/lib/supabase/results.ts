@@ -14,8 +14,11 @@ export async function fetchResults(tournamentId: string): Promise<ResultRow[]> {
 }
 
 export class TooManyAttemptsError extends Error {}
+/** RPC gibt es (noch) nicht: Migration nicht eingespielt */
+export class MissingRpcError extends Error {}
 
-function rpcError(message: string): Error {
+function rpcError(message: string, code?: string): Error {
+  if (code === 'PGRST202' || code === '42883') return new MissingRpcError(message);
   return message.includes('too_many_attempts') ? new TooManyAttemptsError(message) : new Error(message);
 }
 
@@ -37,6 +40,20 @@ export async function resultPinRequired(tournamentId: string): Promise<boolean> 
 export async function setResult(tournamentId: string, pin: string | null, key: string, value: unknown): Promise<boolean> {
   const { data, error } = await requireSupabase().rpc('set_result', { p_tournament_id: tournamentId, p_pin: pin, p_key: key, p_value: value ?? null });
   if (error) throw rpcError(error.message);
+  return data === true;
+}
+
+/** Geteilte Aufstellungen (nur Trainer-Modus). null = kein Zugriff (PIN falsch). */
+export async function fetchLineups(tournamentId: string, pin: string | null): Promise<ResultRow[] | null> {
+  const { data, error } = await requireSupabase().rpc('get_lineups', { p_tournament_id: tournamentId, p_pin: pin });
+  if (error) throw rpcError(error.message, error.code);
+  return data === null ? null : (data as ResultRow[]);
+}
+
+/** Aufstellung schreiben (value null = löschen). false = PIN falsch. */
+export async function setLineup(tournamentId: string, pin: string | null, key: string, value: unknown): Promise<boolean> {
+  const { data, error } = await requireSupabase().rpc('set_lineup', { p_tournament_id: tournamentId, p_pin: pin, p_key: key, p_value: value ?? null });
+  if (error) throw rpcError(error.message, error.code);
   return data === true;
 }
 
