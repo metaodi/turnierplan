@@ -16,7 +16,7 @@ import {
 } from '../lib/supabase/admin';
 import { hasResultPin, resetResults, setResultPin } from '../lib/supabase/results';
 import { supabase } from '../lib/supabase/client';
-import { defaultSplits, emptyConfig, normalizeTime, POSITION_LABELS, slugify, validateTournament } from '../lib/tournament';
+import { applyImport, defaultSplits, droppedGameNumbers, emptyConfig, normalizeTime, POSITION_LABELS, slugify, validateTournament } from '../lib/tournament';
 import {
   OUTFIELD_POSITIONS,
   type KoGame,
@@ -120,9 +120,17 @@ async function renderList(root: HTMLElement): Promise<void> {
     const file = importInput.files?.[0];
     if (!file) return;
     try {
-      const data = JSON.parse(await file.text()) as Partial<Tournament>;
-      if (!data.config || typeof data.config !== 'object') throw new Error('Keine Turnier-Konfiguration gefunden.');
-      renderEditor(root, all, null, data as Tournament);
+      const data = await readImportFile(file);
+      const match = all.find((t) => t.slug === data.slug);
+      const choice = match
+        ? await choiceDialog(
+            'Turnier existiert bereits',
+            `Es gibt schon ein Turnier mit dem Slug «${match.slug}» (${match.team} · ${match.name}). Soll die Datei dieses Turnier aktualisieren oder ein neues Turnier anlegen?`,
+            [['update', 'Bestehendes aktualisieren'], ['new', 'Als neues Turnier']],
+          )
+        : 'new';
+      if (choice === 'update' && match) await startUpdate(root, all, match, data);
+      else if (choice === 'new') renderEditor(root, all, null, data as Tournament);
     } catch (err) {
       showToast(`Import fehlgeschlagen: ${(err as Error).message}`);
     }
@@ -168,6 +176,18 @@ function listRow(root: HTMLElement, all: Tournament[], t: Tournament): HTMLEleme
       pub.disabled = false;
     }
   });
+  const updInput = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr-only', id: `update-file-${t.id}` });
+  const upd = h('label', { for: updInput.id, class: 'btn secondary small', 'aria-label': `${t.team} · ${t.name} mit JSON-Datei aktualisieren` }, 'JSON-Update');
+  updInput.addEventListener('change', async () => {
+    const file = updInput.files?.[0];
+    if (!file) return;
+    try {
+      await startUpdate(root, all, t, await readImportFile(file));
+    } catch (err) {
+      showToast(`Update fehlgeschlagen: ${(err as Error).message}`);
+    }
+    updInput.value = '';
+  });
   const exp = h('button', { type: 'button', class: 'btn secondary small' }, 'JSON');
   exp.setAttribute('aria-label', `${t.team} · ${t.name} als JSON exportieren`);
   exp.addEventListener('click', () => downloadJson(t));
@@ -190,8 +210,43 @@ function listRow(root: HTMLElement, all: Tournament[], t: Tournament): HTMLEleme
     h('td', {}, t.team),
     h('td', {}, h('a', { href: previewUrl(t.slug), target: '_blank', rel: 'noopener' }, t.name), t.category ? h('div', { class: 'field-hint' }, t.category) : null),
     h('td', {}, h('span', { class: t.published ? 'badge ok' : 'badge draft' }, t.published ? 'Veröffentlicht' : 'Entwurf')),
-    h('td', {}, h('div', { class: 'actions' }, edit, copy, pub, exp, del)),
+    h('td', {}, h('div', { class: 'actions' }, edit, copy, pub, upd, updInput, exp, del)),
   );
+}
+
+async function readImportFile(file: File): Promise<Partial<Tournament>> {
+  const data = JSON.parse(await file.text()) as Partial<Tournament>;
+  if (!data.config || typeof data.config !== 'object') throw new Error('Keine Turnier-Konfiguration gefunden.');
+  return data;
+}
+
+/** JSON-Update bestätigen lassen und den Editor des bestehenden Turniers mit den Daten der Datei öffnen */
+async function startUpdate(root: HTMLElement, all: Tournament[], t: Tournament, data: Partial<Tournament>): Promise<void> {
+  const notes = [
+    `Kopfdaten, Spielmodus, Kader, Teams, Spiele, Halle und Texte von «${t.team} · ${t.name}» werden durch die Datei ersetzt.`,
+    'Slug, Speicher-Präfix, Status, Resultat-PIN und eingetragene Resultate bleiben. Wirksam wird das Update erst mit «Speichern».',
+  ];
+  if (data.slug && data.slug !== t.slug) notes.push(`Die Datei hat einen anderen Slug («${data.slug}»); er wird ignoriert.`);
+  const dropped = droppedGameNumbers(t.config, data.config as TournamentConfig);
+  if (dropped.length) notes.push(`Achtung: Spiel ${dropped.join(', ')} fehlt in der Datei. Resultate dazu werden nicht mehr angezeigt.`);
+  if (!(await confirmDialog('Mit JSON aktualisieren?', notes.join(' '), 'Weiter zum Editor'))) return;
+  renderEditor(root, all, t, data);
+}
+
+/** Dialog mit mehreren Antworten; löst mit dem gewählten Wert oder `null` (abgebrochen) auf. */
+function choiceDialog<T extends string>(title: string, message: string, options: [T, string][]): Promise<T | null> {
+  return new Promise((resolve) => {
+    let result: T | null = null;
+    const buttons = options.map(([value, label], i) => {
+      const b = h('button', { type: 'button', class: i === 0 ? 'btn' : 'btn secondary' }, label);
+      b.addEventListener('click', () => ((result = value), dialog.close()));
+      return b;
+    });
+    const cancel = h('button', { type: 'button', class: 'btn secondary', autofocus: true }, 'Abbrechen');
+    const dialog = openDialog(title, h('div', {}, h('p', {}, message), h('div', { class: 'actions' }, ...buttons, cancel)));
+    cancel.addEventListener('click', () => dialog.close());
+    dialog.el.addEventListener('close', () => resolve(result));
+  });
 }
 
 function downloadJson(t: Tournament): void {
@@ -355,7 +410,9 @@ const textToSplits = (t: string) =>
 
 function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament | null, template: Partial<Tournament> | null): void {
   const isNew = !existing;
-  const d = toDraft(existing ?? template);
+  /** JSON-Update: bestehendes Turnier mit den Daten einer Datei */
+  const isUpdate = !!existing && !!template;
+  const d = toDraft(existing && template ? applyImport(existing, template) : existing ?? template);
   if (isNew) {
     // Kopie/Import: neues Datum erzwingen, Speicherplatz nicht mit dem Original teilen
     d.published = false;
@@ -694,7 +751,7 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
   const section = (id: string, title: string, ...body: Node[]) => h('section', { class: 'edit-section', id }, h('h2', {}, title), ...body);
   root.replaceChildren(
     page(
-      h('p', { class: 'field-hint' }, isNew ? (template ? 'Kopie bzw. Import – Datum, Kader und Spielplan anpassen.' : 'Neues Turnier') : `Bearbeiten: ${existing.team} · ${existing.name}`),
+      h('p', { class: 'field-hint' }, isNew ? (template ? 'Kopie bzw. Import – Datum, Kader und Spielplan anpassen.' : 'Neues Turnier') : isUpdate ? `JSON-Update für ${existing.team} · ${existing.name} – Änderungen prüfen und speichern. Noch ist nichts gespeichert.` : `Bearbeiten: ${existing.team} · ${existing.name}`),
       h(
         'nav',
         { class: 'admin-nav', 'aria-label': 'Abschnitte' },

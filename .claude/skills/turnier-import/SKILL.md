@@ -97,5 +97,9 @@ zusammenfassen:
 - Annahmen und Unsicherheiten (geschätzte Spielzeit, Feldzuordnung, Slot-Interpretation)
 - Pfad der Datei und die nächsten Schritte: Datei herunterladen → Admin «JSON importieren» →
   prüfen → Resultat-PIN setzen → «Veröffentlicht» anhaken → speichern
+- Gibt es das Turnier schon (gleicher Slug in der Turnierliste): im Admin «JSON-Update» in der
+  Zeile des Turniers (oder «JSON importieren» → «Bestehendes aktualisieren»). Das ersetzt Kopfdaten
+  und Konfiguration, behält Slug, Speicher-Präfix, Status, PIN und Resultate. Spielnummern
+  nicht ändern, wenn schon Resultate eingetragen sind (Resultate hängen an `g<nr>`).
 
 Die Datei nicht committen.
