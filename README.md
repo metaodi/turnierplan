@@ -28,9 +28,11 @@ Spielzeit, Blockaufteilungen, Teams und Gruppen, Gruppenspiele, K.o.-Spiele (Tea
 Sieger/Verlierer eines anderen Spiels), Hallenplan und Texte (Deutsch, optional Englisch).
 
 **Resultate** (inkl. Penalty-Entscheide in der Tabelle) werden in Supabase gespeichert und sind für alle sichtbar,
-die das Turnier öffnen (Abgleich alle 15 Sekunden). **Eintragen** kann nur, wer in der App den **Resultat-PIN** des
-Turniers eingibt, oder ein angemeldeter Admin. Der PIN wird im Admin pro Turnier gesetzt. Ohne Verbindung bleiben
-Änderungen auf dem Handy und werden nachgeschickt.
+die das Turnier öffnen (Abgleich alle 15 Sekunden). Der **Trainer-PIN** ist optional und wird im Admin pro Turnier
+gesetzt. **Mit PIN** fragt die App beim Öffnen danach: Mit PIN (oder als angemeldeter Admin) gibt es den
+**Trainer-Modus** mit Aufstellungen, Timer, Trainerwerkzeugen und Resultat-Eingabe; «Nur ansehen» zeigt Spielplan,
+Resultate und Tabelle (z. B. für Eltern). **Ohne PIN** haben alle mit dem Link den Trainer-Modus. Ohne Verbindung
+bleiben Änderungen auf dem Handy und werden nachgeschickt.
 
 Aufstellungen, Wechselpläne und Timer bleiben **nur im Browser** (localStorage), getrennt pro Turnier über den
 «Speicher-Präfix».
@@ -68,7 +70,8 @@ Admin-Interface ist deaktiviert.
 - Admins (`auth.uid()` steht in `turnier_admins`) dürfen alles. Die Prüfung läuft in der Datenbank, nicht im Client.
 - Unveröffentlichte Turniere sieht nur ein angemeldeter Admin, auch über den Vorschau-Link der App.
 - Resultate (`tournament_results`) sind lesbar, wenn das Turnier veröffentlicht ist. Schreiben geht nur über die
-  RPC `set_result`, die den PIN prüft (Admins ohne PIN). Der PIN liegt nur als bcrypt-Hash in `tournament_pins`,
+  RPC `set_result`, die den PIN prüft (Admins ohne PIN; ist kein PIN gesetzt, darf jeder in veröffentlichte Turniere
+  schreiben, `result_pin_required` sagt der App, ob ein PIN nötig ist). Der PIN liegt nur als bcrypt-Hash in `tournament_pins`,
   das ohne Login nicht lesbar ist. Nach 10 Fehlversuchen in 10 Minuten wird jede PIN-Prüfung abgelehnt.
 - Gelöschte bzw. zurückgesetzte Resultate bleiben als Löscheintrag (`value = null`) stehen, damit Geräte mit altem
   Stand sie nicht wieder hochladen.

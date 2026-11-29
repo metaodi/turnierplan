@@ -56,6 +56,9 @@ let LIN = load(P+"_lin2");
    Penalty-Entscheide einer Gruppe als "pen:<Gruppe>". Ohne Supabase bleibt alles lokal. */
 const SHARED = !!(S && S.enabled);
 const canEditRes = () => !SHARED || S.canEdit();
+/* Nur-Lese-Ansicht (z. B. Eltern): ohne Trainer-PIN keine Aufstellung, kein Timer, keine Trainerwerkzeuge */
+const viewOnly = () => SHARED && !S.canEdit();
+const lineupAttr = id => viewOnly() ? `tabindex="-1" aria-disabled="true"` : `data-lineup="${id}"`;
 let SYNCED = {}; // Schlüssel → JSON des zuletzt bekannten Serverstands
 function sharedState(){
   const o = {};
@@ -798,14 +801,14 @@ function renderList(){
       const s = st[g.id];
       const r = RES[g.id];
       const isFinished = !!(r && r.saved) || s === "done";
-      let a="–",b="–",scls="",ssub=tr("timerGoals");
+      let a="–",b="–",scls="",ssub=viewOnly()?(LANG==="en"?"Result":"Resultat"):tr("timerGoals");
       if(r){a=r.a;b=r.b;scls=r.saved?"saved":"draft";ssub=r.saved?(r.a===r.b&&r.pen?(LANG==="en"?"pens":"n. P."):tr("saved")):"live"}
 
       if(isFinished){
         const penTag = r && r.saved && r.a===r.b && r.pen ? " n.P." : "";
         h += `
         <div class="gcard glass done">
-          <button class="gmain-done" data-lineup="${g.id}" title="Aufstellung ansehen">
+          <button class="gmain-done" ${lineupAttr(g.id)} ${viewOnly()?"":`title="Aufstellung ansehen"`}>
             <span class="gtime-sm">${g.t}</span>
             <span class="gopp-sm">${matchupHtml(g)}</span>
           </button>
@@ -829,14 +832,14 @@ function renderList(){
               ${!g.grp ? `<span class="chip">${gameLabel(g)}</span>` : ""}
               ${chip}
             </div>
-            <button class="plan-top-btn ${hasLineup?"planned":""}" data-lineup="${g.id}">${esc(hasLineup ? tr("editLineupBtn") : tr("planMatchBtn"))}</button>
+            ${viewOnly() ? "" : `<button class="plan-top-btn ${hasLineup?"planned":""}" data-lineup="${g.id}">${esc(hasLineup ? tr("editLineupBtn") : tr("planMatchBtn"))}</button>`}
           </div>
           <div class="gcard-body">
-            <button class="gmain" data-lineup="${g.id}">
+            <button class="gmain" ${lineupAttr(g.id)}>
               <div class="gopp">${matchupHtml(g)}</div>
               <div class="ghint">${hint(g)}</div>
             </button>
-            <button class="score-pill ${scls}" data-score="${g.id}" aria-label="Torzähler & Timer Spiel ${g.nr}">
+            <button class="score-pill ${scls}" data-score="${g.id}" aria-label="${viewOnly()?"Resultat":"Torzähler & Timer"} Spiel ${g.nr}">
               ${a} : ${b}
               <small>${ssub}</small>
             </button>
@@ -881,7 +884,7 @@ function renderList(){
   L.querySelectorAll("[data-penreset]").forEach(b=>b.onclick=()=>{delete PEN[b.dataset.penreset];savePen();renderList()});
   const mPin = document.getElementById("morePinBtn");
   if(mPin) mPin.onclick = async ()=>{
-    if(S.isAdmin()) return;
+    if(S.isAdmin() || !S.pinRequired()) return;
     if(canEditRes()){
       if(await ask(LANG==="en" ? "Lock result entry on this device?" : "Resultat-Eingabe auf diesem Gerät sperren?", LANG==="en" ? "Lock" : "Sperren")){ S.lock(); renderList(); }
     } else openPinDialog(()=>renderList());
@@ -907,10 +910,11 @@ function moreTabHtml(){
         <div class="more-card-left">
           <div class="more-ico">${canEditRes() ? "🔓" : "🔒"}</div>
           <div>
-            <b>${LANG==="en" ? "Enter results" : "Resultate eintragen"}</b>
+            <b>${LANG==="en" ? "Coach mode" : "Trainer-Modus"}</b>
             <span>${S.isAdmin() ? (LANG==="en" ? "Unlocked as admin" : "Freigeschaltet als Admin")
+              : !S.pinRequired() ? (LANG==="en" ? "No PIN set · everyone with the link can edit" : "Kein PIN gesetzt · alle mit dem Link können bearbeiten")
               : canEditRes() ? (LANG==="en" ? "Unlocked on this device · tap to lock" : "Auf diesem Gerät freigeschaltet · Tippen zum Sperren")
-              : (LANG==="en" ? "Results are shared with everyone · PIN required" : "Resultate sehen alle · Eintragen nur mit PIN")}</span>
+              : (LANG==="en" ? "View only · enter the coach PIN for lineups and results" : "Nur ansehen · mit Trainer-PIN Aufstellungen und Resultate")}</span>
           </div>
         </div>
         <span class="more-chev">›</span>
@@ -926,7 +930,7 @@ function moreTabHtml(){
         <span class="more-chev">›</span>
       </button>
 
-      <button type="button" class="more-card glass" id="moreCoachBtn">
+      ${viewOnly() ? "" : `<button type="button" class="more-card glass" id="moreCoachBtn">
         <div class="more-card-left">
           <div class="more-ico">⚙️</div>
           <div>
@@ -935,7 +939,7 @@ function moreTabHtml(){
           </div>
         </div>
         <span class="more-chev">›</span>
-      </button>
+      </button>`}
 
       <button type="button" class="more-card glass" id="moreExportBtn">
         <div class="more-card-left">
@@ -948,7 +952,7 @@ function moreTabHtml(){
         <span class="more-chev">›</span>
       </button>
 
-      <button type="button" class="more-card glass" id="moreReportBtn">
+      ${viewOnly() ? "" : `<button type="button" class="more-card glass" id="moreReportBtn">
         <div class="more-card-left">
           <div class="more-ico">📊</div>
           <div>
@@ -957,7 +961,7 @@ function moreTabHtml(){
           </div>
         </div>
         <span class="more-chev">›</span>
-      </button>
+      </button>`}
 
       ${rulesList().length ? `<div class="rules-inline glass">
         <h3>📋 ${esc(tr("rulesTitle"))}</h3>
@@ -1993,7 +1997,7 @@ function drawCounter(){
     : r ? tr("stateDraft") : tr("stateNew");
 
   let tmr = "";
-  if(tig){
+  if(tig && !viewOnly()){
     const plan = getGamePlan(cg.id);
     const sp = getSplitObj(plan.split);
     const cs = getCarSched(cg.id);
@@ -2047,14 +2051,14 @@ function drawCounter(){
       ${pen}
       ${ro ? `<p class="cstate">${r ? (r.saved ? (LANG==="en"?"Final result":"Schlussresultat") : (LANG==="en"?"Live score":"Live-Spielstand")) : (LANG==="en"?"No result yet":"Noch kein Resultat")}${r && r.saved && r.a===r.b && r.pen ? (LANG==="en"?" · after penalties":" · nach Penaltyschiessen") : ""}</p>
       <p class="ro-note">${esc(roNote())}</p>
-      <button class="btn-clear pin-open" type="button">🔒 ${LANG==="en"?"Enter PIN":"PIN eingeben"}</button>` : `
+      <button class="btn-clear pin-open" type="button">🔒 ${LANG==="en"?"Enter coach PIN":"Trainer-PIN eingeben"}</button>` : `
       <p class="cstate">${state}</p>
       <button class="btn-save" id="cntSave" ${needPen&&!cur.pen?"disabled":""}>${tr("saveRes")}</button>
       ${r ? `<button class="delbtn" id="cntDel">${tr("delRes")}</button>` : ""}`}
     </div>
   `;
 
-  if(tig){
+  if(tig && !viewOnly()){
     drawTime();
     document.getElementById("tmrOpenPlanBtn").onclick = ()=>{
       const targetGid = cg.id;
@@ -3188,22 +3192,22 @@ async function resetAllTournamentData(){
    ========================================================= */
 function roNote(){
   return LANG==="en"
-    ? "Results are entered by the coaches. Enter the tournament PIN to record results."
-    : "Resultate tragen die Trainer ein. Mit dem Turnier-PIN kannst du selbst eintragen.";
+    ? "Results are entered by the coaches. With the coach PIN you can record results and plan lineups."
+    : "Resultate tragen die Trainer ein. Mit dem Trainer-PIN kannst du selbst eintragen und Aufstellungen planen.";
 }
 
-function openPinDialog(onSuccess){
+function openPinDialog(onSuccess, atStart=false){
   const dlg = document.getElementById("pinDlg");
   const form = document.getElementById("pinForm");
   const input = document.getElementById("pinInput");
   const msg = document.getElementById("pinMsg");
-  dlg.querySelector("h2").textContent = LANG==="en" ? "Enter results" : "Resultate eintragen";
-  document.getElementById("pinLbl").textContent = LANG==="en" ? "Tournament PIN" : "Turnier-PIN";
+  dlg.querySelector("h2").textContent = LANG==="en" ? "Coach mode" : "Trainer-Modus";
+  document.getElementById("pinLbl").textContent = LANG==="en" ? "Coach PIN" : "Trainer-PIN";
   document.getElementById("pinHint").textContent = LANG==="en"
-    ? "You get the PIN from the tournament admin. It is stored on this device."
-    : "Den PIN erhältst du vom Turnier-Admin. Er wird auf diesem Gerät gespeichert.";
+    ? "With the coach PIN you can plan lineups, use the timer and enter results. You get it from the tournament admin; it is stored on this device. Without PIN you can view the schedule, results and table."
+    : "Mit dem Trainer-PIN planst du Aufstellungen, nutzt den Timer und trägst Resultate ein. Du erhältst ihn vom Turnier-Admin; er wird auf diesem Gerät gespeichert. Ohne PIN siehst du Spielplan, Resultate und Tabelle.";
   document.getElementById("pinOk").textContent = LANG==="en" ? "Unlock" : "Freischalten";
-  document.getElementById("pinCancel").textContent = tr("cancel");
+  document.getElementById("pinCancel").textContent = atStart ? (LANG==="en" ? "View only" : "Nur ansehen") : tr("cancel");
   input.value = ""; msg.textContent = "";
   form.onsubmit = async e=>{
     e.preventDefault();
@@ -3250,5 +3254,15 @@ if(SHARED){
     }
   }, ()=>{ renderSyncBar(); if(tab==="more") renderList(); });
   renderSyncBar();
+  // Beim Öffnen nach dem Trainer-PIN fragen; «Nur ansehen» wird pro Gerät gemerkt (später im Tab «Mehr» freischalten)
+  const viewKey = P+"_view_only";
+  let viewChosen = false;
+  try { viewChosen = localStorage.getItem(viewKey) === "1"; } catch(e) {}
+  if(viewOnly() && !viewChosen){
+    const pinDlg = document.getElementById("pinDlg");
+    const remember = ()=>{ if(viewOnly()) try { localStorage.setItem(viewKey, "1"); } catch(e) {} };
+    pinDlg.addEventListener("close", remember, { once: true });
+    openPinDialog(()=>renderList(), true);
+  }
 }
 }

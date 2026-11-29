@@ -26,6 +26,13 @@ export async function checkResultPin(tournamentId: string, pin: string | null): 
   return data === true;
 }
 
+/** Braucht das Turnier einen PIN zum Eintragen? Ohne PIN darf jeder mit dem Link eintragen. */
+export async function resultPinRequired(tournamentId: string): Promise<boolean> {
+  const { data, error } = await requireSupabase().rpc('result_pin_required', { p_tournament_id: tournamentId });
+  if (error) throw rpcError(error.message);
+  return data !== false;
+}
+
 /** Schreibt ein Resultat (value null = löschen). false = PIN falsch. */
 export async function setResult(tournamentId: string, pin: string | null, key: string, value: unknown): Promise<boolean> {
   const { data, error } = await requireSupabase().rpc('set_result', { p_tournament_id: tournamentId, p_pin: pin, p_key: key, p_value: value ?? null });
