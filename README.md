@@ -34,8 +34,10 @@ gesetzt. **Mit PIN** fragt die App beim Öffnen danach: Mit PIN (oder als angeme
 Resultate und Tabelle (z. B. für Eltern). **Ohne PIN** haben alle mit dem Link den Trainer-Modus. Ohne Verbindung
 bleiben Änderungen auf dem Handy und werden nachgeschickt.
 
-Aufstellungen, Wechselpläne und Timer bleiben **nur im Browser** (localStorage), getrennt pro Turnier über den
-«Speicher-Präfix».
+**Aufstellungen und Wechselpläne** (Blöcke/Karussell, Wechselintervall) werden im Trainer-Modus ebenfalls in Supabase
+gespeichert, damit mehrere Trainer auf ihren Geräten dasselbe sehen. Lesen und schreiben geht nur mit Trainer-PIN
+(bzw. ohne gesetzten PIN für alle mit dem Link); in der Nur-Lese-Ansicht werden sie nicht geladen. Timer und der
+laufende Karussell-Stand bleiben **nur im Browser** (localStorage), getrennt pro Turnier über den «Speicher-Präfix».
 
 ## Supabase einrichten
 

@@ -103,7 +103,7 @@ if(SHARED && S.initial) applyRemote(S.initial);
 const saveRes=()=>{ store(P+"_res",RES); pushChanges(); };
 const saveTim=()=>store(P+"_tim",TIM);
 const savePen=()=>{ store(P+"_pen",PEN); pushChanges(); };
-const saveLin=()=>store(P+"_lin2",LIN);
+const saveLin=()=>{ store(P+"_lin2",LIN); pushLineups(); };
 let CAR = load(P+"_car");
 const saveCar=()=>store(P+"_car",CAR);
 let tmrMode = "blocks"; // "blocks" | "carousel"
@@ -591,7 +591,7 @@ const CAR_SCHEDULES = [
 let SUB_MODE = localStorage.getItem(P+"_sub_mode") || "blocks"; // "blocks" | "carousel"
 let CAR_SCHED_ID = localStorage.getItem(P+"_car_sched") || CAR_SCHEDULES[0].id;
 let CAR_GAME_SCHED = load(P+"_car_game_sched");
-const saveCarGameSched = ()=>store(P+"_car_game_sched", CAR_GAME_SCHED);
+const saveCarGameSched = ()=>{ store(P+"_car_game_sched", CAR_GAME_SCHED); pushLineups(); };
 let DEFAULT_SPLIT_ID = localStorage.getItem(P+"_def_split") || SPLITS[0].id;
 let PRE_WARN_SEC = Number(localStorage.getItem(P+"_pre_warn") ?? 20);
 let VIB_ENABLED = (localStorage.getItem(P+"_vib_on") ?? "1") === "1";
@@ -1198,7 +1198,45 @@ function switchLineupGame(delta, animated=true){
 }
 
 let PLAN_GAME_MODE = load(P+"_plan_game_mode");
-const savePlanGameMode = ()=>store(P+"_plan_game_mode", PLAN_GAME_MODE);
+const savePlanGameMode = ()=>{ store(P+"_plan_game_mode", PLAN_GAME_MODE); pushLineups(); };
+
+/* Geteilte Aufstellungen (nur Trainer-Modus, siehe sync.ts): pro Spiel "lin:<id>" (Aufstellung),
+   "mode:<id>" (Blöcke/Karussell) und "sched:<id>" (Wechselintervall). Timer und laufendes Karussell bleiben lokal. */
+let LSYNCED = {};
+const LIN_KINDS = { lin: ()=>LIN, mode: ()=>PLAN_GAME_MODE, sched: ()=>CAR_GAME_SCHED };
+function lineupState(){
+  const o = {};
+  Object.entries(LIN_KINDS).forEach(([kind,get])=>Object.keys(get()).forEach(gid=>o[kind+":"+gid]=get()[gid]));
+  return o;
+}
+function pushLineups(){
+  if(!SHARED || !S.lineupsShared()) return;
+  const cur = lineupState();
+  new Set([...Object.keys(cur), ...Object.keys(LSYNCED)]).forEach(k=>{
+    const v = cur[k] ?? null, j = JSON.stringify(v);
+    if(j !== LSYNCED[k]){ LSYNCED[k] = j; S.push(k, v); }
+  });
+}
+/* Serverstand der Aufstellungen übernehmen; lokale Einträge, die der Server nicht kennt, werden hochgeladen */
+function applyRemoteLineups(state){
+  let changed = false;
+  state.forEach((v,k)=>{
+    if(S.isPending(k)) return;
+    const i = k.indexOf(":"), kind = k.slice(0,i), gid = k.slice(i+1);
+    if(!LIN_KINDS[kind]) return;
+    const j = JSON.stringify(v ?? null), obj = LIN_KINDS[kind]();
+    LSYNCED[k] = j;
+    if(JSON.stringify(obj[gid] ?? null) !== j){
+      changed = true;
+      if(v == null) delete obj[gid]; else obj[gid] = v;
+      // Karussell aus der alten Aufstellung verwerfen, solange es noch nicht läuft
+      if(kind === "lin" && CAR[gid] && (CAR[gid].lastTickMs||0) === 0){ delete CAR[gid]; saveCar(); }
+    }
+  });
+  store(P+"_lin2",LIN); store(P+"_plan_game_mode",PLAN_GAME_MODE); store(P+"_car_game_sched",CAR_GAME_SCHED);
+  pushLineups();
+  return changed;
+}
 function getGamePlanMode(gid){
   return (gid && PLAN_GAME_MODE[gid]) || SUB_MODE;
 }
@@ -3181,8 +3219,12 @@ async function resetAllTournamentData(){
   if(await ask(tr("askResetAll"),tr("askResetAllBtn"))){
     // Geteilte Resultate bleiben bestehen (zurücksetzen nur im Admin)
     if(!SHARED){ RES={}; PEN={}; saveRes(); savePen(); }
-    TIM={}; LIN={}; CAR={}; PLAN_GAME_MODE={}; CAR_GAME_SCHED={};
-    saveTim(); saveLin(); saveCar(); savePlanGameMode(); saveCarGameSched();
+    // Geteilte Aufstellungen bleiben bestehen (sonst wären sie auch auf den Geräten der anderen Trainer weg)
+    TIM={}; CAR={}; saveTim(); saveCar();
+    if(!(SHARED && S.lineupsShared())){
+      LIN={}; PLAN_GAME_MODE={}; CAR_GAME_SCHED={};
+      saveLin(); savePlanGameMode(); saveCarGameSched();
+    }
     renderList();
   }
 };
@@ -3239,6 +3281,7 @@ function renderSyncBar(){
   bar.hidden = !txt;
 }
 
+if(SHARED && S.initialLineups) applyRemoteLineups(S.initialLineups);
 applyLang();
 renderList();
 setInterval(renderList, 30000);
@@ -3252,7 +3295,12 @@ if(SHARED){
       cur = r ? {a:r.a, b:r.b, pen:r.pen||null} : {a:0, b:0, pen:null};
       drawCounter();
     }
-  }, ()=>{ renderSyncBar(); if(tab==="more") renderList(); });
+  }, ()=>{ renderSyncBar(); if(tab==="more") renderList(); }, state=>{
+    if(!applyRemoteLineups(state)) return;
+    renderList();
+    // Offene Aufstellung (nicht im Bearbeiten-Modus) mit dem neuen Stand nachführen
+    if(lineupDlg.open && !isEditingLineup && lg){ draftPlan = getGamePlan(lg.id); drawLineup(); }
+  });
   renderSyncBar();
   // Beim Öffnen nach dem Trainer-PIN fragen; «Nur ansehen» wird pro Gerät gemerkt (später im Tab «Mehr» freischalten)
   const viewKey = P+"_view_only";
