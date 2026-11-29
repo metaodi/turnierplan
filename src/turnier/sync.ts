@@ -2,13 +2,14 @@
  * Geteilte Resultate: Abgleich zwischen der Turnier-App (localStorage) und Supabase.
  *
  * - Lesen: alle; die App fragt alle 15 s (nur solange sichtbar) den Stand ab.
- * - Schreiben: nur mit Resultat-PIN des Turniers oder als angemeldeter Admin.
+ * - Schreiben: ohne gesetzten PIN alle mit dem Link, sonst nur mit Resultat-PIN des Turniers
+ *   oder als angemeldeter Admin.
  * - Offline: Änderungen landen in einer Warteschlange (localStorage) und werden
  *   nachgeschickt, sobald wieder Verbindung besteht.
  */
 import { currentUserId, isAdmin as isAdminUser } from '../lib/supabase/admin';
 import { supabase } from '../lib/supabase/client';
-import { checkResultPin, fetchResults, setResult, TooManyAttemptsError } from '../lib/supabase/results';
+import { checkResultPin, fetchResults, resultPinRequired, setResult, TooManyAttemptsError } from '../lib/supabase/results';
 import type { Tournament } from '../lib/types';
 
 export type UnlockResult = 'ok' | 'wrong' | 'locked' | 'offline';
@@ -18,6 +19,8 @@ export interface ResultSync {
   enabled: boolean;
   canEdit(): boolean;
   isAdmin(): boolean;
+  /** false: kein PIN gesetzt, jeder mit dem Link darf eintragen */
+  pinRequired(): boolean;
   /** Anzahl noch nicht übertragener Änderungen */
   pendingCount(): number;
   /** false, wenn der letzte Abgleich fehlgeschlagen ist */
@@ -56,6 +59,7 @@ export async function createResultSync(t: Tournament): Promise<ResultSync> {
       enabled: false,
       canEdit: () => true,
       isAdmin: () => false,
+      pinRequired: () => false,
       pendingCount: () => 0,
       online: () => true,
       initial: null,
@@ -69,8 +73,11 @@ export async function createResultSync(t: Tournament): Promise<ResultSync> {
 
   const pinKey = `${t.storage_prefix}_result_pin`;
   const queueKey = `${t.storage_prefix}_sync_pending`;
+  const requiredKey = `${t.storage_prefix}_pin_required`;
   let pin = lsGet(pinKey);
   let admin = false;
+  // Unbekannt (offline, Migration fehlt): wie bisher PIN verlangen
+  let pinRequired = lsGet(requiredKey) !== '0';
   let isOnline = true;
   let onRemote: (state: Map<string, unknown>) => void = () => {};
   let onStatus: () => void = () => {};
@@ -85,8 +92,18 @@ export async function createResultSync(t: Tournament): Promise<ResultSync> {
     admin = false;
   }
 
+  async function refreshPinRequired(): Promise<void> {
+    try {
+      pinRequired = await resultPinRequired(t.id);
+      lsSet(requiredKey, pinRequired ? null : '0');
+    } catch {
+      /* offline oder Migration fehlt: letzten Stand behalten */
+    }
+  }
+  if (!admin) await refreshPinRequired();
+
   // Gespeicherten PIN prüfen (z. B. wenn der Admin ihn inzwischen geändert hat)
-  if (pin && !admin) {
+  if (pin && !admin && pinRequired) {
     try {
       if (!(await checkResultPin(t.id, pin))) {
         pin = null;
@@ -105,7 +122,7 @@ export async function createResultSync(t: Tournament): Promise<ResultSync> {
     isOnline = false;
   }
 
-  const canEdit = () => admin || !!pin;
+  const canEdit = () => admin || !pinRequired || !!pin;
   let flushing = false;
 
   async function flush(): Promise<void> {
@@ -115,9 +132,13 @@ export async function createResultSync(t: Tournament): Promise<ResultSync> {
       for (const [key, value] of [...queue]) {
         const ok = await setResult(t.id, admin ? null : pin, key, value);
         if (!ok) {
-          // PIN ungültig geworden: sperren, Änderungen bleiben in der Warteschlange
+          // PIN ungültig geworden bzw. inzwischen ein PIN gesetzt: sperren, Änderungen bleiben in der Warteschlange
           pin = null;
           lsSet(pinKey, null);
+          if (!pinRequired) {
+            pinRequired = true;
+            lsSet(requiredKey, null);
+          }
           break;
         }
         if (queue.get(key) === value) queue.delete(key);
@@ -136,6 +157,8 @@ export async function createResultSync(t: Tournament): Promise<ResultSync> {
   }
 
   async function poll(): Promise<void> {
+    // Ohne Freischaltung nachschauen, ob der Admin den PIN inzwischen entfernt hat (bzw. gesetzt, siehe flush)
+    if (!admin && !pin && pinRequired) await refreshPinRequired();
     await flush();
     try {
       const state = toMap(await fetchResults(t.id));
@@ -151,6 +174,7 @@ export async function createResultSync(t: Tournament): Promise<ResultSync> {
     enabled: true,
     canEdit,
     isAdmin: () => admin,
+    pinRequired: () => pinRequired,
     pendingCount: () => queue.size,
     online: () => isOnline,
     initial,

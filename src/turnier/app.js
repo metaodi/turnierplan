@@ -881,7 +881,7 @@ function renderList(){
   L.querySelectorAll("[data-penreset]").forEach(b=>b.onclick=()=>{delete PEN[b.dataset.penreset];savePen();renderList()});
   const mPin = document.getElementById("morePinBtn");
   if(mPin) mPin.onclick = async ()=>{
-    if(S.isAdmin()) return;
+    if(S.isAdmin() || !S.pinRequired()) return;
     if(canEditRes()){
       if(await ask(LANG==="en" ? "Lock result entry on this device?" : "Resultat-Eingabe auf diesem Gerät sperren?", LANG==="en" ? "Lock" : "Sperren")){ S.lock(); renderList(); }
     } else openPinDialog(()=>renderList());
@@ -909,6 +909,7 @@ function moreTabHtml(){
           <div>
             <b>${LANG==="en" ? "Enter results" : "Resultate eintragen"}</b>
             <span>${S.isAdmin() ? (LANG==="en" ? "Unlocked as admin" : "Freigeschaltet als Admin")
+              : !S.pinRequired() ? (LANG==="en" ? "Anyone with the link can enter results" : "Alle mit dem Link können Resultate eintragen")
               : canEditRes() ? (LANG==="en" ? "Unlocked on this device · tap to lock" : "Auf diesem Gerät freigeschaltet · Tippen zum Sperren")
               : (LANG==="en" ? "Results are shared with everyone · PIN required" : "Resultate sehen alle · Eintragen nur mit PIN")}</span>
           </div>

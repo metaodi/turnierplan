@@ -485,9 +485,9 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
 
   /* --- Resultate: PIN --- */
   let newPin = '';
-  const pinStatus = h('p', { class: 'field-hint', role: 'status' }, existing ? 'Prüfe, ob ein PIN gesetzt ist …' : 'Noch kein PIN gesetzt.');
+  const pinStatus = h('p', { class: 'field-hint', role: 'status' }, existing ? 'Prüfe, ob ein PIN gesetzt ist …' : 'Noch kein PIN gesetzt: Alle mit dem Link können Resultate eintragen.');
   const pinField = textField('Neuer Resultat-PIN', '', (v) => (newPin = v.trim()), {
-    hint: 'Mindestens 4 Zeichen. Wer den PIN in der App eingibt, kann Resultate für alle eintragen und ändern. Leer lassen = unverändert.',
+    hint: 'Optional, mindestens 4 Zeichen. Wer den PIN in der App eingibt, kann Resultate für alle eintragen und ändern. Ohne PIN kann das jeder mit dem Link. Leer lassen = unverändert.',
   });
   pinField.input.setAttribute('autocomplete', 'off');
   pinField.input.setAttribute('inputmode', 'numeric');
@@ -496,13 +496,13 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
   const showPinState = (set: boolean) => {
     pinStatus.textContent = set
       ? 'Ein PIN ist gesetzt. Trainer mit PIN können Resultate eintragen; alle anderen sehen sie nur.'
-      : 'Kein PIN gesetzt: Resultate können nur angemeldete Admins eintragen.';
+      : 'Kein PIN gesetzt: Alle mit dem Link können Resultate eintragen und ändern (sobald das Turnier veröffentlicht ist).';
     removePin.hidden = !set;
   };
   if (existing) {
     hasResultPin(existing.id).then(showPinState, () => (pinStatus.textContent = 'PIN-Status konnte nicht geladen werden (Migration für Resultate eingespielt?).'));
     removePin.addEventListener('click', async () => {
-      if (!(await confirmDialog('PIN entfernen?', 'Danach können nur noch angemeldete Admins Resultate eintragen.', 'PIN entfernen'))) return;
+      if (!(await confirmDialog('PIN entfernen?', 'Danach können alle mit dem Link Resultate eintragen und ändern.', 'PIN entfernen'))) return;
       try {
         await setResultPin(existing.id, '');
         showPinState(false);
