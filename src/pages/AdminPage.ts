@@ -224,7 +224,7 @@ async function readImportFile(file: File): Promise<Partial<Tournament>> {
 async function startUpdate(root: HTMLElement, all: Tournament[], t: Tournament, data: Partial<Tournament>): Promise<void> {
   const notes = [
     `Kopfdaten, Spielmodus, Kader, Teams, Spiele, Halle und Texte von «${t.team} · ${t.name}» werden durch die Datei ersetzt.`,
-    'Slug, Speicher-Präfix, Status, Resultat-PIN und eingetragene Resultate bleiben. Wirksam wird das Update erst mit «Speichern».',
+    'Slug, Speicher-Präfix, Status, Trainer-PIN und eingetragene Resultate bleiben. Wirksam wird das Update erst mit «Speichern».',
   ];
   if (data.slug && data.slug !== t.slug) notes.push(`Die Datei hat einen anderen Slug («${data.slug}»); er wird ignoriert.`);
   const dropped = droppedGameNumbers(t.config, data.config as TournamentConfig);
@@ -485,9 +485,9 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
 
   /* --- Resultate: PIN --- */
   let newPin = '';
-  const pinStatus = h('p', { class: 'field-hint', role: 'status' }, existing ? 'Prüfe, ob ein PIN gesetzt ist …' : 'Noch kein PIN gesetzt: Alle mit dem Link können Resultate eintragen.');
-  const pinField = textField('Neuer Resultat-PIN', '', (v) => (newPin = v.trim()), {
-    hint: 'Optional, mindestens 4 Zeichen. Wer den PIN in der App eingibt, kann Resultate für alle eintragen und ändern. Ohne PIN kann das jeder mit dem Link. Leer lassen = unverändert.',
+  const pinStatus = h('p', { class: 'field-hint', role: 'status' }, existing ? 'Prüfe, ob ein PIN gesetzt ist …' : 'Noch kein PIN gesetzt: Alle mit dem Link haben den Trainer-Modus (Aufstellungen, Timer, Resultate).');
+  const pinField = textField('Neuer Trainer-PIN', '', (v) => (newPin = v.trim()), {
+    hint: 'Optional, mindestens 4 Zeichen. Die App fragt beim Öffnen danach: Mit PIN gibt es den Trainer-Modus (Aufstellungen, Timer, Resultate für alle eintragen), ohne PIN nur die Ansicht. Ist kein PIN gesetzt, haben alle mit dem Link den Trainer-Modus. Leer lassen = unverändert.',
   });
   pinField.input.setAttribute('autocomplete', 'off');
   pinField.input.setAttribute('inputmode', 'numeric');
@@ -495,14 +495,14 @@ function renderEditor(root: HTMLElement, all: Tournament[], existing: Tournament
   const resetBtn = h('button', { type: 'button', class: 'btn danger small', hidden: !existing }, 'Alle Resultate zurücksetzen');
   const showPinState = (set: boolean) => {
     pinStatus.textContent = set
-      ? 'Ein PIN ist gesetzt. Trainer mit PIN können Resultate eintragen; alle anderen sehen sie nur.'
-      : 'Kein PIN gesetzt: Alle mit dem Link können Resultate eintragen und ändern (sobald das Turnier veröffentlicht ist).';
+      ? 'Ein PIN ist gesetzt. Trainer mit PIN haben den Trainer-Modus; alle anderen sehen Spielplan, Resultate und Tabelle nur an.'
+      : 'Kein PIN gesetzt: Alle mit dem Link haben den Trainer-Modus und können Resultate eintragen und ändern (sobald das Turnier veröffentlicht ist).';
     removePin.hidden = !set;
   };
   if (existing) {
     hasResultPin(existing.id).then(showPinState, () => (pinStatus.textContent = 'PIN-Status konnte nicht geladen werden (Migration für Resultate eingespielt?).'));
     removePin.addEventListener('click', async () => {
-      if (!(await confirmDialog('PIN entfernen?', 'Danach können alle mit dem Link Resultate eintragen und ändern.', 'PIN entfernen'))) return;
+      if (!(await confirmDialog('PIN entfernen?', 'Danach haben alle mit dem Link den Trainer-Modus und können Resultate eintragen und ändern.', 'PIN entfernen'))) return;
       try {
         await setResultPin(existing.id, '');
         showPinState(false);

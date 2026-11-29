@@ -28,9 +28,11 @@ Spielzeit, Blockaufteilungen, Teams und Gruppen, Gruppenspiele, K.o.-Spiele (Tea
 Sieger/Verlierer eines anderen Spiels), Hallenplan und Texte (Deutsch, optional Englisch).
 
 **Resultate** (inkl. Penalty-Entscheide in der Tabelle) werden in Supabase gespeichert und sind für alle sichtbar,
-die das Turnier öffnen (Abgleich alle 15 Sekunden). Der **Resultat-PIN** ist optional und wird im Admin pro Turnier
-gesetzt. **Ohne PIN** kann jeder mit dem Link Resultate eintragen. **Mit PIN** kann das nur, wer in der App den PIN
-eingibt, oder ein angemeldeter Admin. Ohne Verbindung bleiben Änderungen auf dem Handy und werden nachgeschickt.
+die das Turnier öffnen (Abgleich alle 15 Sekunden). Der **Trainer-PIN** ist optional und wird im Admin pro Turnier
+gesetzt. **Mit PIN** fragt die App beim Öffnen danach: Mit PIN (oder als angemeldeter Admin) gibt es den
+**Trainer-Modus** mit Aufstellungen, Timer, Trainerwerkzeugen und Resultat-Eingabe; «Nur ansehen» zeigt Spielplan,
+Resultate und Tabelle (z. B. für Eltern). **Ohne PIN** haben alle mit dem Link den Trainer-Modus. Ohne Verbindung
+bleiben Änderungen auf dem Handy und werden nachgeschickt.
 
 Aufstellungen, Wechselpläne und Timer bleiben **nur im Browser** (localStorage), getrennt pro Turnier über den
 «Speicher-Präfix».
