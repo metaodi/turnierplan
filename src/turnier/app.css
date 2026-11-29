@@ -1372,6 +1372,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
   transition:transform .12s;
 }
 .more-card:active{transform:scale(.98)}
+a.more-card{text-decoration:none;color:inherit;box-sizing:border-box}
 .more-card-left{display:flex;align-items:center;gap:12px;min-width:0}
 .more-ico{
   width:40px;

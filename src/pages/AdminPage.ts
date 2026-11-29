@@ -48,6 +48,21 @@ export async function renderAdminPage(root: HTMLElement): Promise<void> {
     root.replaceChildren(page(h('p', { role: 'alert' }, 'Die Berechtigung konnte nicht geprüft werden.')));
     return;
   }
+  // Direktlink aus der Turnier-App: ?admin&edit=<slug> öffnet gleich den Editor
+  const params = new URLSearchParams(location.search);
+  const editSlug = params.get('edit');
+  if (editSlug) {
+    params.delete('edit');
+    history.replaceState(null, '', `${location.pathname}?${params.toString().replace(/=(&|$)/g, '$1')}`);
+    try {
+      const all = await fetchAllTournaments();
+      const t = all.find((x) => x.slug === editSlug);
+      if (t) return renderEditor(root, all, t, null);
+      showToast(`Turnier «${editSlug}» nicht gefunden.`);
+    } catch {
+      /* Liste zeigt den Fehler */
+    }
+  }
   await renderList(root);
 }
 

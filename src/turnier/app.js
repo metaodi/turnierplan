@@ -963,6 +963,17 @@ function moreTabHtml(){
         <span class="more-chev">›</span>
       </button>`}
 
+      ${SHARED && !viewOnly() ? `<a class="more-card glass" id="moreAdminLink" href="./?admin&edit=${encodeURIComponent(T.slug)}">
+        <div class="more-card-left">
+          <div class="more-ico">🛠️</div>
+          <div>
+            <b>${LANG==="en" ? "Edit tournament" : "Turnier bearbeiten"}</b>
+            <span>${S.isAdmin() ? (LANG==="en" ? "Open in the admin" : "Im Admin öffnen") : (LANG==="en" ? "Admin login required" : "Admin-Login nötig")}</span>
+          </div>
+        </div>
+        <span class="more-chev">›</span>
+      </a>` : ""}
+
       ${rulesList().length ? `<div class="rules-inline glass">
         <h3>📋 ${esc(tr("rulesTitle"))}</h3>
         <div class="rule-grid">
